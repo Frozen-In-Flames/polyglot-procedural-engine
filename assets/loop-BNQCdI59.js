@@ -1,0 +1,1 @@
+const t=.016666666666666666,h=5;function k(){return{acc:0,tick:0}}function p(c,e,i,n=h){const r=Math.min(Math.max(e,0),n*t);c.acc+=r;let o=0;for(;o<n&&c.acc>=t;)i(t,c.tick),c.tick+=1,c.acc-=t,o+=1;const a=c.acc/t;return a<0?0:a>1?1:a}export{t as T,k as m,p as s};
