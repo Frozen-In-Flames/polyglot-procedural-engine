@@ -3,6 +3,69 @@
 All notable changes to the Polyglot Procedural Engine (PPE). The live demo at
 https://frozen-in-flames.github.io/polyglot-procedural-engine/ tracks the latest release.
 
+## [3.5.0] - Spatial Web Desktop: panels as raymarched geometry (2026-11-29)
+
+**Why.** The engine's demos each prove one claim about procedural
+worlds; none yet proved that the raymarcher can host an
+interface. A desktop arrangement of windows is the natural test:
+if panels are real scene geometry, they pick, focus, drag,
+occlude and shade like anything else in the world, and the
+content on them can be the engine's own live output instead of
+pictures of output. This release builds that scene honestly:
+five panels in the SDF tree, live procedural content on every
+face, and window management as scene state under the same
+seed-plus-sheet determinism as Director mode. It is a demo
+scene, not an operating system, and the copy says so wherever
+the scene is described.
+
+**What.** New module `src/scene/desktop.ts`, two new SDF
+operators in `src/math/sdf.ts`, and a new demo page
+`desktop.html`:
+
+- `roundBox` (SDF primitive): the classical rounded-box
+  distance, a true distance (Lipschitz 1), with CPU evaluation
+  and GLSL codegen, graded against an independent reference
+  evaluation at 400 sampled points.
+- `rotateY` (SDF operator): rotation about the Y axis as an
+  isometry; distances and the child's Lipschitz bound pass
+  through unchanged, graded by distance invariance.
+- `marchRay` gains a `normals: false` opt: hosts whose surfaces
+  carry closed-form normals can skip the six difference
+  evaluations per hit. Default behavior is unchanged.
+- The desktop scene: five rounded-box panels (console, files,
+  paint, text, motion) on a seeded arc over a ground plane and
+  a generated star field. The console panel typesets real
+  engine state in a procedural 3x5 microfont; the files panel
+  draws a seeded folder tree as nested geometry (one thin box
+  per entry); the paint panel holds pointer strokes as data
+  and reads them back as surface emission; the text panel
+  typesets lines generated from the scene's own data; the
+  motion panel plays a procedural motion field, a pure
+  function of the tick.
+- Window management in 3D: picking by marching the panel SDFs,
+  focus as a move toward the viewer plus brightening, drag in
+  the panel's plane with clamped offsets, collapse to the
+  header band in place, close as removal from the field, and a
+  DOM dock that reopens panels.
+- The scene sheet (`ppe-desktop-sheet` v1): the arrangement as
+  a seed plus sparse timestamped panel events, with a pure
+  evaluator (`evaluateDesktopSheet`) and total, coercion-free
+  validation in the parser and the evaluator alike. The demo
+  records interactions onto the sheet and replays them to the
+  identical digest.
+
+**Verification.** New suite `test/desktop.test.ts` (17 tests):
+the two operators against independent references; layout and
+digest determinism; picking through panel centers; the
+negative controls (a ray between panels selects none, a closed
+panel leaves the field, a corrupted sheet is rejected by the
+parser and by the evaluator); focus/drag/collapse transitions;
+tree rows counted in the SDF geometry; microfont coverage and
+unambiguity; paint emission locality; motion determinism; and
+sheet replay equality, digest for digest. Full identity suite:
+711/711 TypeScript tests passing; the project build is clean.
+
+
 ## [3.4.0] - Director mode: takes of a seeded world (2026-11-23)
 
 **Why.** The engine is fully procedural and deterministic: a world

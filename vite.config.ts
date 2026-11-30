@@ -16,6 +16,7 @@ export default defineConfig({
         director: 'demo/director.html',
         import: 'demo/import.html',
         deadramp: 'demo/deadramp.html',
+        desktop: 'demo/desktop.html',
       },
     },
   },

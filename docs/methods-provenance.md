@@ -105,11 +105,13 @@ This is the consolidated set, trimmed to what the engine uses. Status marks: ✔
 
 **Field:** $f:\mathbb R^3\to\mathbb R$ with $|f(\mathbf x)|\le \operatorname{dist}(\mathbf x,\partial\Omega)$, negative inside. A field that never overestimates distance is all the marcher needs.
 
-**Primitives:** sphere $\|\mathbf p\|-r$. Box, with $\mathbf q=|\mathbf p|-\mathbf b$: $\ \|\max(\mathbf q,0)\|+\min(\max(q_x,q_y,q_z),0)$.
+**Primitives:** sphere $\|\mathbf p\|-r$. Box, with $\mathbf q=|\mathbf p|-\mathbf b$: $\ \|\max(\mathbf q,0)\|+\min(\max(q_x,q_y,q_z),0)$. Rounded box (v3.5.0) ✔, same $\mathbf q$ with rounding radius $r$: $\|\max(\mathbf q,0)\|+\min(\max(q_x,q_y,q_z),0)-r$, a true distance, graded against an independent reference evaluation in `test/desktop.test.ts`.
 
 **Operators:** union $\min(a,b)$, intersect $\max(a,b)$, subtract $\max(a,-b)$, and
 
 $$\operatorname{smin}(a,b)=\min(a,b)-\tfrac k4h^2,\quad h=\tfrac{\max(k-|a-b|,0)}{k}$$
+
+Rotation about Y (v3.5.0) ✔: evaluate the child at $R_y(-a)\,\mathbf p$; an isometry, so distances and the child's Lipschitz bound pass through unchanged (graded by distance invariance in `test/desktop.test.ts`).
 
 **Lipschitz bounds** ✔ (zero violations on all five compositions):
 

@@ -74,6 +74,20 @@ export { makeGridTerrain, raycastTerrain, marchTerrain } from './scene/terrain-f
 export type { GridTerrainField, TerrainHit, TerrainMarchOpts, TerrainMarchResult } from './scene/terrain-field.js';
 export { makeLivingWorld, LIVING_CHARACTER_PARAMS, LIVING_EMISSION_PARAMS, LIVING_EMISSION_TINT, LIVING_WATCH_SIGMA } from './scene/living.js';
 export type { LivingWorld, LivingWorldConfig, LivingView, LivingMarchOpts } from './scene/living.js';
+export {
+  DESKTOP_PANELS, DESKTOP_TITLES, DESKTOP_CAMERA, DESKTOP_SHEET_FORMAT, DESKTOP_SHEET_VERSION,
+  PANEL_WIDTH, PANEL_HEIGHT, PANEL_DEPTH, HEADER_HEIGHT, GROUND_MAT, GLYPHS, TEXT_COLS, TEXT_ROWS,
+  PAINT_PALETTE, MAX_TREE_ROWS,
+  desktopLayout, makeDesktopState, desktopPanelTransform, panelLocal, desktopSdf,
+  marchDesktop, pickDesktopPanel, buildFolderTree, flattenFolderTree,
+  consoleLines, textLines, sampleTextLit, motionColor, samplePaintEmission, samplePaintColor,
+  desktopSkyColor, shadeDesktop, applyDesktopEvent, sortDesktopEvents,
+  parseDesktopSheet, serializeDesktopSheet, evaluateDesktopSheet, desktopDigest,
+} from './scene/desktop.js';
+export type {
+  DesktopPanelId, PanelTransform, FolderNode, FolderRow, DesktopPanelState, PaintStroke,
+  DesktopState, DesktopStats, DesktopEvent, DesktopSheet,
+} from './scene/desktop.js';
 export { makeEmissionField, emissionQuadrature, integrateEmission, EMISSION_STEPS_PER_MINOR, EMISSION_MAX_SAMPLES } from './scene/emission-field.js';
 export type { EmissionParams, ResolvedEmissionParams, EmissionCoords, EmissionField, EmissionIntegrateOpts, EmissionQuadrature, EmissionIntegral } from './scene/emission-field.js';
 export type { GridLayer, EmissionLayer, MarchPolicy, MarchStats } from './scene/layers.js';

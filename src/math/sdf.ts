@@ -17,6 +17,7 @@ export type SdfValue = number | { uniform: string };
 export type SdfNode =
   | { kind: 'sphere'; r: SdfValue; c?: Vec3; mat?: number }
   | { kind: 'box'; b: Vec3; c?: Vec3; mat?: number }
+  | { kind: 'roundBox'; b: Vec3; r: SdfValue; c?: Vec3; mat?: number }
   | { kind: 'torus'; R: SdfValue; r: SdfValue; c?: Vec3; mat?: number }
   | { kind: 'capsule'; a: Vec3; b: Vec3; r: SdfValue; mat?: number }
   | { kind: 'plane'; n: Vec3; h: number; mat?: number }
@@ -29,6 +30,7 @@ export type SdfNode =
   | { kind: 'twist'; k: SdfValue; child: SdfNode }
   | { kind: 'displace'; amp: SdfValue; freq: SdfValue; seed: number; child: SdfNode }
   | { kind: 'translate'; t: Vec3; child: SdfNode }
+  | { kind: 'rotateY'; a: number; child: SdfNode }
   | { kind: 'scale'; s: SdfValue; child: SdfNode }
   | { kind: 'scale3'; s: Vec3; child: SdfNode };
 
@@ -120,6 +122,22 @@ export function evalSdf(node: SdfNode, p: Vec3, u: Uniforms = {}): SdfHit {
       const d = Math.sqrt(ax * ax + ay * ay + az * az) + Math.min(Math.max(qx, Math.max(qy, qz)), 0);
       return primitive(node, d);
     }
+    case 'roundBox': {
+      // Rounded box, the classical form: b is the half-extent of the
+      // sharp core, r the rounding radius, so the total half-extent
+      // is b + r on every axis. q = |p| - b folds space into the
+      // first octant; outside the core the distance is the length of
+      // the positive part, inside it is the deepest axis penetration,
+      // and subtracting r rounds every edge and corner uniformly.
+      // A true distance (Lipschitz 1).
+      const q = sub(p, node.c);
+      const b = node.b;
+      const qx = Math.abs(q[0]) - b[0], qy = Math.abs(q[1]) - b[1], qz = Math.abs(q[2]) - b[2];
+      const ax = Math.max(qx, 0), ay = Math.max(qy, 0), az = Math.max(qz, 0);
+      const d = Math.sqrt(ax * ax + ay * ay + az * az)
+        + Math.min(Math.max(qx, Math.max(qy, qz)), 0) - val(node.r, u);
+      return primitive(node, d);
+    }
     case 'torus': {
       const q = sub(p, node.c);
       const R = val(node.R, u), r = val(node.r, u);
@@ -203,6 +221,15 @@ export function evalSdf(node: SdfNode, p: Vec3, u: Uniforms = {}): SdfHit {
     }
     case 'translate':
       return evalSdf(node.child, sub(p, node.t), u);
+    case 'rotateY': {
+      // Rotation about the Y axis by angle a (the geometry turns by
+      // +a; the sample point turns by -a). An isometry: distances and
+      // the child's Lipschitz bound pass through unchanged.
+      // R_y(-a) * p = (cos a * px - sin a * pz, py, sin a * px + cos a * pz).
+      const ca = Math.cos(node.a), sa = Math.sin(node.a);
+      const q: Vec3 = [ca * p[0] - sa * p[2], p[1], sa * p[0] + ca * p[2]];
+      return evalSdf(node.child, q, u);
+    }
     case 'scale': {
       const s = val(node.s, u) || 1;
       const h = evalSdf(node.child, [p[0] / s, p[1] / s, p[2] / s], u);
@@ -237,6 +264,7 @@ export function collectUniforms(node: SdfNode, out: Set<string> = new Set()): Se
   };
   switch (node.kind) {
     case 'sphere': grab(node.r); break;
+    case 'roundBox': grab(node.r); break;
     case 'torus': grab(node.R); grab(node.r); break;
     case 'capsule': grab(node.r); break;
     case 'smoothUnion': grab(node.k); node.children.forEach(c => collectUniforms(c, out)); break;
@@ -249,6 +277,7 @@ export function collectUniforms(node: SdfNode, out: Set<string> = new Set()): Se
     case 'subtract': collectUniforms(node.a, out); collectUniforms(node.b, out); break;
     case 'repeat': node.c.forEach(grab); collectUniforms(node.child, out); break;
     case 'translate': collectUniforms(node.child, out); break;
+    case 'rotateY': collectUniforms(node.child, out); break;
   }
   return out;
 }
@@ -312,6 +341,13 @@ function emitNode(node: SdfNode, pExpr: string): { code: string; out: string } {
       const q = node.c ? `abs(${pExpr} - ${glslVec(node.c)}) - ${glslVec(node.b)}` : `abs(${pExpr}) - ${glslVec(node.b)}`;
       return {
         code: `vec3 ${t}q = ${q};\nvec2 ${t} = vec2(length(max(${t}q, 0.0)) + min(max(${t}q.x, max(${t}q.y, ${t}q.z)), 0.0), ${mat(node)});`,
+        out: t,
+      };
+    }
+    case 'roundBox': {
+      const q = node.c ? `abs(${pExpr} - ${glslVec(node.c)}) - ${glslVec(node.b)}` : `abs(${pExpr}) - ${glslVec(node.b)}`;
+      return {
+        code: `vec3 ${t}q = ${q};\nvec2 ${t} = vec2(length(max(${t}q, 0.0)) + min(max(${t}q.x, max(${t}q.y, ${t}q.z)), 0.0) - ${glslVal(node.r)}, ${mat(node)});`,
         out: t,
       };
     }
@@ -394,6 +430,15 @@ function emitNode(node: SdfNode, pExpr: string): { code: string; out: string } {
       const inner = emitNode(node.child, `(${pExpr} - ${glslVec(node.t)})`);
       return { code: inner.code + `\nvec2 ${t} = ${inner.out};`, out: t };
     }
+    case 'rotateY': {
+      const qp = `${t}qp`;
+      const inner = emitNode(node.child, qp);
+      const a = fnum(node.a);
+      return {
+        code: `vec3 ${qp} = vec3(cos(${a}) * ${pExpr}.x - sin(${a}) * ${pExpr}.z, ${pExpr}.y, sin(${a}) * ${pExpr}.x + cos(${a}) * ${pExpr}.z);\n${inner.code}\nvec2 ${t} = ${inner.out};`,
+        out: t,
+      };
+    }
     case 'scale': {
       const inner = emitNode(node.child, `(${pExpr} / ${glslVal(node.s)})`);
       return { code: `${inner.code}\nvec2 ${t} = vec2(${inner.out}.x * ${glslVal(node.s)}, ${inner.out}.y);`, out: t };
@@ -444,12 +489,12 @@ export function sdfToGlsl(node: SdfNode): { glsl: string; uniforms: string[] } {
 // that it never tunnels on warped or displaced fields.
 //
 // Per-operator bounds (L_f = bound of the child field):
-// - Primitives (sphere, box, torus, capsule, plane): 1 (true SDF).
+// - Primitives (sphere, box, roundBox, torus, capsule, plane): 1 (true SDF).
 // - union/intersect/subtract (min/max): max(L_a, L_b).
 // - smoothUnion (polynomial smin): max(L_a, L_b). The blend gradient is a
 //   convex combination of the children's gradients, so the bound stays
 //   max(L_a, L_b), never the sum.
-// - translate: L_f. Uniform scale s: L_f (f(p/s)*s is the exact field).
+// - translate: L_f. rotateY: L_f (an isometry). Uniform scale s: L_f (f(p/s)*s is the exact field).
 // - twist (angle k*y): L_f * (1 + |k| * r_max). LOCAL form at point p:
 //   L(p) = L_f * (1 + |k| * sqrt(px^2 + pz^2)). The global bound needs
 //   r_max, the largest radial distance in the marched box: a bounded-region
@@ -486,6 +531,7 @@ export function lipschitzBound(node: SdfNode, u: Uniforms = {}, opts: LipschitzO
   switch (node.kind) {
     case 'sphere':
     case 'box':
+    case 'roundBox':
     case 'torus':
     case 'capsule':
     case 'plane':
@@ -509,6 +555,9 @@ export function lipschitzBound(node: SdfNode, u: Uniforms = {}, opts: LipschitzO
       return Math.max(la, lb);
     }
     case 'translate':
+      return lipschitzBound(node.child, u, opts);
+    case 'rotateY':
+      // An isometry: the child's bound passes through unchanged.
       return lipschitzBound(node.child, u, opts);
     case 'scale':
       return lipschitzBound(node.child, u, opts);
@@ -584,6 +633,11 @@ export function marchRay(
     allowUnsafeOmega?: boolean;
     /** Angular pixel size (radians) for distance-scaled epsilon. */
     pixelAngle?: number;
+    /** Compute the hit normal (six extra field evaluations).
+     *  Default true. Hosts whose surfaces carry closed-form
+     *  normals (planes, rounded boxes) may pass false and shade
+     *  analytically; the hit then reports normal: null. */
+    normals?: boolean;
   } = {},
 ): MarchResult {
   const rl = Math.hypot(rd[0], rd[1], rd[2]);
@@ -610,7 +664,8 @@ export function marchRay(
     const p: Vec3 = [ro[0] + rd[0] * t, ro[1] + rd[1] * t, ro[2] + rd[2] * t];
     const h = evalSdf(node, p, u);
     if (h.d < eps) {
-      return { hit: true, dist: t, mat: h.mat, pos: p, normal: sdfNormal(node, p, u), steps: i + 1 };
+      const normal = opts.normals === false ? null : sdfNormal(node, p, u);
+      return { hit: true, dist: t, mat: h.mat, pos: p, normal, steps: i + 1 };
     }
     t += h.d * omega;
     if (t > maxDist) break;
