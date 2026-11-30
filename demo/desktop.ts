@@ -11,13 +11,15 @@
 // the performance on the panels can be saved, loaded and replayed
 // exactly, digest for digest.
 import {
-  DESKTOP_PANELS, DESKTOP_TITLES, DESKTOP_CAMERA, PANEL_DEPTH,
+  DESKTOP_PANELS, DESKTOP_TITLES, PANEL_DEPTH,
   PANEL_HEIGHT, HEADER_HEIGHT, PAINT_PALETTE,
   makeDesktopState, desktopLayout, desktopSdf, shadeDesktop, pickDesktopPanel, panelLocal,
   desktopPanelTransform, applyDesktopEvent, parseDesktopSheet,
   serializeDesktopSheet, evaluateDesktopSheet, desktopDigest,
+  desktopArrangementForAspect, desktopCameraForAspect,
   cameraBasis, makeLoop, stepLoop,
   type DesktopState, type DesktopEvent, type DesktopPanelId, type DesktopSheet,
+  type DesktopArrangement, type DesktopCamera, type DesktopFrameRect,
   type SdfNode, type Vec3, type LoopState,
 } from '../src/index.js';
 
@@ -26,6 +28,10 @@ const statusEl = document.getElementById('status') as HTMLDivElement;
 const logEl = document.getElementById('world-log') as HTMLPreElement;
 const dockEl = document.getElementById('dock') as HTMLDivElement;
 const listEl = document.getElementById('panel-list') as HTMLUListElement;
+const hudEl = document.getElementById('hud') as HTMLDivElement;
+const sideEl = document.getElementById('side') as HTMLDivElement;
+const hintEl = document.getElementById('hint') as HTMLDivElement;
+const menuBtn = document.getElementById('menu-open') as HTMLButtonElement;
 const seedInput = document.getElementById('seed') as HTMLInputElement;
 const btnReset = document.getElementById('btn-reset') as HTMLButtonElement;
 const btnSave = document.getElementById('btn-save') as HTMLButtonElement;
@@ -43,7 +49,9 @@ function setStatus(msg: string): void {
 type Mode = 'live' | 'replaying';
 let mode: Mode = 'live';
 let seed = Number(seedInput.value) || 20261129;
-let state: DesktopState = makeDesktopState(seed);
+let arrangement: DesktopArrangement = desktopArrangementForAspect(
+  window.innerWidth / window.innerHeight);
+let state: DesktopState = makeDesktopState(seed, arrangement);
 let loop: LoopState = makeLoop();
 let liveEvents: DesktopEvent[] = [];
 let replaySheet: DesktopSheet | null = null;
@@ -65,7 +73,8 @@ function commit(ev: DesktopEvent): void {
 
 function rebuild(newSeed: number): void {
   seed = newSeed;
-  state = makeDesktopState(seed);
+  arrangement = desktopArrangementForAspect(window.innerWidth / window.innerHeight);
+  state = makeDesktopState(seed, arrangement);
   loop = makeLoop();
   liveEvents = [];
   replaySheet = null;
@@ -73,34 +82,125 @@ function rebuild(newSeed: number): void {
   btnReplay.disabled = true;
   expectedDigest = null;
   replayNote = '';
+  refitView(true);
   refreshDock();
   refreshList();
 }
 
+/** The sheet of the current performance: v2, carrying the
+ *  arrangement it is being performed under. */
+function currentSheet(): DesktopSheet {
+  return {
+    format: 'ppe-desktop-sheet',
+    version: 2,
+    seed,
+    arrangement: state.arrangement,
+    durationTicks: state.tick,
+    events: liveEvents,
+  };
+}
+
 // ---------------------------------------------------------------------------
-// Camera and rays (fixed rig at desktop reading distance).
+// Camera and rays: the fitted camera (v3.5.1). The engine fits
+// the camera to the viewport aspect and to the frame rectangle
+// this page's own overlays leave free, so the whole arrangement
+// is inside the frame and clear of the HUD cards at any window
+// shape. The fit is recomputed when the rectangle changes
+// (resize, cards opened or closed); crossing into the other
+// viewport class re-evaluates the recorded performance under
+// the other arrangement, same seed, same events.
 // ---------------------------------------------------------------------------
-const CAM_POS = DESKTOP_CAMERA.pos;
-const CAM_TARGET = DESKTOP_CAMERA.target;
-const FOV = DESKTOP_CAMERA.fovY;
+const overlayEls = [hudEl, sideEl, dockEl, hintEl, menuBtn];
+
+function windowAspect(): number {
+  return window.innerWidth / window.innerHeight;
+}
+
+/** The frame rectangle, in NDC, that the overlays leave free:
+ *  top-anchored overlays (the two cards, the menu button) bound
+ *  it from above, bottom-anchored ones (dock, hint) from below. */
+function frameRect(): DesktopFrameRect {
+  const W = window.innerWidth, H = window.innerHeight;
+  let topPx = 0, bottomPx = 0;
+  for (const el of overlayEls) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    if (r.top < H / 2) topPx = Math.max(topPx, r.bottom);
+    else bottomPx = Math.max(bottomPx, H - r.top);
+  }
+  const GAP = 10, M = 0.03;
+  let top = 1 - (2 * (topPx + GAP)) / H;
+  let bottom = -1 + (2 * (bottomPx + GAP)) / H;
+  if (top - bottom < 0.5) {
+    // The overlays cover most of the frame: frame to the full
+    // window rather than a sliver between them.
+    top = 1 - M;
+    bottom = -1 + M;
+  }
+  return { left: -1 + M, right: 1 - M, bottom, top };
+}
+
+let view: DesktopCamera = desktopCameraForAspect(state, windowAspect(), frameRect());
+let viewKey = '';
+function refitView(force = false): void {
+  const aspect = windowAspect();
+  const rect = frameRect();
+  const key = [
+    aspect.toFixed(4), rect.left.toFixed(3), rect.right.toFixed(3),
+    rect.bottom.toFixed(3), rect.top.toFixed(3), state.arrangement, state.seed,
+  ].join('|');
+  if (!force && key === viewKey) return;
+  viewKey = key;
+  view = desktopCameraForAspect(state, aspect, rect);
+}
+
+/** The viewport crossed into the other class: re-evaluate the
+ *  recorded performance under the new arrangement. */
+function reframeForAspect(): void {
+  const next = desktopArrangementForAspect(windowAspect());
+  if (next === state.arrangement) {
+    refitView(true);
+    return;
+  }
+  arrangement = next;
+  const events = (mode === 'replaying' && replaySheet) ? replaySheet.events : liveEvents;
+  const tick = state.tick;
+  mode = 'live';
+  replaySheet = null;
+  expectedDigest = null;
+  replayNote = '';
+  state = evaluateDesktopSheet({ ...currentSheet(), arrangement: next, events }, tick);
+  liveEvents = [...events];
+  btnReplay.disabled = liveEvents.length === 0;
+  frameTree = desktopSdf(state);
+  refitView(true);
+  refreshDock();
+  refreshList();
+  setStatus(`viewport crossed into the ${next} class: the same performance, re-evaluated under the ${next} arrangement.`);
+}
+window.addEventListener('resize', reframeForAspect);
 
 function rayFor(nx: number, ny: number, aspect: number): { ro: Vec3; rd: Vec3 } {
-  const basis = cameraBasis({ pos: CAM_POS, target: CAM_TARGET, fovY: FOV, aspect });
-  const tanF = Math.tan(FOV / 2);
+  const basis = cameraBasis({ pos: view.pos, target: view.target, fovY: view.fovY, aspect });
+  const tanF = Math.tan(view.fovY / 2);
+  // Invert the lens shift: the pixel at NDC (nx, ny) sees the
+  // scene point whose unshifted projection is (nx - shiftX,
+  // ny - shiftY).
+  const ux = nx - view.shiftX, uy = ny - view.shiftY;
   const d: Vec3 = [
-    basis.fwd[0] + basis.right[0] * nx * tanF * aspect + basis.up[0] * ny * tanF,
-    basis.fwd[1] + basis.right[1] * nx * tanF * aspect + basis.up[1] * ny * tanF,
-    basis.fwd[2] + basis.right[2] * nx * tanF * aspect + basis.up[2] * ny * tanF,
+    basis.fwd[0] + basis.right[0] * ux * tanF * aspect + basis.up[0] * uy * tanF,
+    basis.fwd[1] + basis.right[1] * ux * tanF * aspect + basis.up[1] * uy * tanF,
+    basis.fwd[2] + basis.right[2] * ux * tanF * aspect + basis.up[2] * uy * tanF,
   ];
   const dl = Math.hypot(d[0], d[1], d[2]) || 1;
-  return { ro: CAM_POS, rd: [d[0] / dl, d[1] / dl, d[2] / dl] };
+  return { ro: view.pos, rd: [d[0] / dl, d[1] / dl, d[2] / dl] };
 }
 
 function pointerRay(e: PointerEvent): { ro: Vec3; rd: Vec3 } {
   // The offscreen render is stretched to the window, so a client
   // point maps to the same fraction of the render; the frustum
   // aspect is the render's, not the window's.
-  const [W, H] = RES_LEVELS[resIdx];
+  const [W, H] = resSize;
   const nx = (2 * e.clientX) / window.innerWidth - 1;
   const ny = 1 - (2 * e.clientY) / window.innerHeight;
   return rayFor(nx, ny, W / H);
@@ -181,16 +281,10 @@ function refreshList(): void {
 btnReset.onclick = () => {
   const v = Number(seedInput.value);
   rebuild(Number.isInteger(v) ? v : seed);
-  setStatus('desktop rebuilt from the seed. Same seed, same arc, same tree.');
+  setStatus(`desktop rebuilt from the seed. Same seed, same ${arrangement}, same tree.`);
 };
 btnSave.onclick = () => {
-  const sheet: DesktopSheet = {
-    format: 'ppe-desktop-sheet',
-    version: 1,
-    seed,
-    durationTicks: state.tick,
-    events: liveEvents,
-  };
+  const sheet = currentSheet();
   const blob = new Blob([serializeDesktopSheet(sheet)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -218,13 +312,7 @@ sheetFile.addEventListener('change', async () => {
 });
 btnReplay.onclick = () => {
   if (mode === 'replaying') return;
-  const sheet: DesktopSheet = replaySheet ?? {
-    format: 'ppe-desktop-sheet',
-    version: 1,
-    seed,
-    durationTicks: state.tick,
-    events: liveEvents,
-  };
+  const sheet: DesktopSheet = replaySheet ?? currentSheet();
   expectedDigest = desktopDigest(state);
   replaySheet = sheet;
   replayTick = 0;
@@ -326,7 +414,7 @@ window.addEventListener('pointermove', (e) => {
   // The effective center is layout + offset + focus lift (+ the
   // collapse shift on Y). Solve for the offset that puts the
   // center at startCenter + pointer displacement.
-  const layout = desktopLayout(seed)[drag.panel];
+  const layout = desktopLayout(seed, state.arrangement)[drag.panel];
   const ps = state.panels.find(p => p.id === drag!.panel)!;
   const lift: Vec3 = state.focused === drag.panel
     ? [n[0] * 0.38, 0, n[2] * 0.38] : [0, 0, 0];
@@ -370,17 +458,27 @@ window.addEventListener('pointerup', () => {
 const off = document.createElement('canvas');
 const offCtx = off.getContext('2d') as CanvasRenderingContext2D;
 const viewCtx = canvas.getContext('2d') as CanvasRenderingContext2D;
-const RES_LEVELS: Array<[number, number]> = [
-  [320, 180], [256, 144], [192, 108], [160, 90],
-];
+// Resolution levels are heights; the width follows the window
+// aspect, so the render's frustum is the window's frustum (the
+// v3.5.0 levels were fixed 16:9 and stretched, which is part of
+// why the arc overflowed the frame it was graded in).
+const RES_HEIGHTS = [180, 144, 108, 90];
 let resIdx = 1;
+let resSize: [number, number] = [256, 144];
 let img: ImageData | null = null;
 let renderMs = 0;
 let raysLastFrame = 0;
 let cachedDigest = desktopDigest(state);
 
+function computeResSize(): [number, number] {
+  const h = RES_HEIGHTS[resIdx];
+  const w = Math.max(48, Math.min(640, Math.round(h * windowAspect())));
+  return [w, h];
+}
+
 function ensureSize(): void {
-  const [w, h] = RES_LEVELS[resIdx];
+  resSize = computeResSize();
+  const [w, h] = resSize;
   if (off.width !== w || off.height !== h) {
     off.width = w;
     off.height = h;
@@ -396,7 +494,7 @@ function ensureSize(): void {
 
 function render(): void {
   ensureSize();
-  const [W, H] = RES_LEVELS[resIdx];
+  const [W, H] = resSize;
   if (!img) return;
   const t0 = performance.now();
   frameTree = desktopSdf(state);
@@ -441,8 +539,9 @@ function render(): void {
 let frameNo = 0;
 let slowFrames = 0;
 function hud(): void {
+  refitView();
   cachedDigest = desktopDigest(state);
-  const [W, H] = RES_LEVELS[resIdx];
+  const [W, H] = resSize;
   const lines = [
     `mode ${mode.toUpperCase()} · tick ${state.tick} (60 Hz)`,
     `seed ${seed}`,
@@ -493,7 +592,7 @@ function frame(): void {
   if (frameNo % 6 === 0) hud();
   if (renderMs > 70) {
     slowFrames++;
-    if (slowFrames >= 20 && resIdx < RES_LEVELS.length - 1) {
+    if (slowFrames >= 20 && resIdx < RES_HEIGHTS.length - 1) {
       resIdx++;
       slowFrames = 0;
     }
@@ -506,5 +605,6 @@ function frame(): void {
 
 refreshDock();
 refreshList();
-setStatus('ready: the arc is built from the seed. Click the paint panel and draw; the console panel is reporting this scene back at itself.');
+refitView(true);
+setStatus(`ready: the ${arrangement} is built from the seed and framed to this window. Click the paint panel and draw; the console panel is reporting this scene back at itself.`);
 frame();

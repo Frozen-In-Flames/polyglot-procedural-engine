@@ -76,16 +76,19 @@ export { makeLivingWorld, LIVING_CHARACTER_PARAMS, LIVING_EMISSION_PARAMS, LIVIN
 export type { LivingWorld, LivingWorldConfig, LivingView, LivingMarchOpts } from './scene/living.js';
 export {
   DESKTOP_PANELS, DESKTOP_TITLES, DESKTOP_CAMERA, DESKTOP_SHEET_FORMAT, DESKTOP_SHEET_VERSION,
+  DESKTOP_SHEET_FRAMING_VERSION, DESKTOP_ARC_MIN_ASPECT, DESKTOP_MIN_PANEL_NDC, DESKTOP_FRAME_DEFAULT,
   PANEL_WIDTH, PANEL_HEIGHT, PANEL_DEPTH, HEADER_HEIGHT, GROUND_MAT, GLYPHS, TEXT_COLS, TEXT_ROWS,
   PAINT_PALETTE, MAX_TREE_ROWS,
-  desktopLayout, makeDesktopState, desktopPanelTransform, panelLocal, desktopSdf,
+  desktopLayout, desktopArrangementForAspect, makeDesktopState, desktopPanelTransform, panelLocal, desktopSdf,
   marchDesktop, pickDesktopPanel, buildFolderTree, flattenFolderTree,
   consoleLines, textLines, sampleTextLit, motionColor, samplePaintEmission, samplePaintColor,
-  desktopSkyColor, shadeDesktop, applyDesktopEvent, sortDesktopEvents,
+  desktopSkyColor, shadeDesktop, projectDesktopPoint, desktopProjectedBounds, desktopCameraForAspect,
+  applyDesktopEvent, sortDesktopEvents,
   parseDesktopSheet, serializeDesktopSheet, evaluateDesktopSheet, desktopDigest,
 } from './scene/desktop.js';
 export type {
-  DesktopPanelId, PanelTransform, FolderNode, FolderRow, DesktopPanelState, PaintStroke,
+  DesktopPanelId, DesktopArrangement, DesktopCamera, DesktopFrameRect,
+  PanelTransform, FolderNode, FolderRow, DesktopPanelState, PaintStroke,
   DesktopState, DesktopStats, DesktopEvent, DesktopSheet,
 } from './scene/desktop.js';
 export { makeEmissionField, emissionQuadrature, integrateEmission, EMISSION_STEPS_PER_MINOR, EMISSION_MAX_SAMPLES } from './scene/emission-field.js';

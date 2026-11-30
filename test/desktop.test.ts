@@ -24,6 +24,12 @@
 //   - a corrupted scene sheet (unknown panel, non-finite offset,
 //     negative tick, unknown event type, out-of-range paint point)
 //     is rejected by the parser and by the evaluator.
+//   - the v3.5.0 fixed camera fails the frame check at the
+//     aspects v3.5.1 fits (framing is graded against the rig it
+//     replaced, not just asserted of the new one).
+//   - the arc, fitted at a phone aspect, falls under the
+//     legibility floor the stack is graded to hold (the stack
+//     exists because the measurement says so).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -34,14 +40,16 @@ import type { Vec3 } from '../src/math/vec.js';
 import { Pcg32 } from '../src/math/determinism.js';
 import { buildRaymarchFragment } from '../src/render/raymarch.js';
 import {
-  DESKTOP_PANELS, DESKTOP_CAMERA, HEADER_HEIGHT, PANEL_HEIGHT,
-  GLYPHS, desktopLayout, makeDesktopState, desktopPanelTransform,
+  DESKTOP_PANELS, DESKTOP_CAMERA, HEADER_HEIGHT, PANEL_HEIGHT, PANEL_DEPTH,
+  DESKTOP_FRAME_DEFAULT, DESKTOP_MIN_PANEL_NDC,
+  GLYPHS, desktopLayout, desktopArrangementForAspect, makeDesktopState, desktopPanelTransform,
   desktopSdf, marchDesktop, pickDesktopPanel, panelLocal,
   buildFolderTree, flattenFolderTree, consoleLines, textLines,
   sampleTextLit, motionColor, samplePaintEmission,
+  projectDesktopPoint, desktopProjectedBounds, desktopCameraForAspect,
   applyDesktopEvent, parseDesktopSheet, serializeDesktopSheet,
   evaluateDesktopSheet, desktopDigest,
-  type DesktopEvent, type DesktopSheet, type DesktopState,
+  type DesktopCamera, type DesktopEvent, type DesktopSheet, type DesktopState,
 } from '../src/scene/desktop.js';
 
 const SEED = 20261129;
@@ -402,4 +410,215 @@ test('desktop: the whole scene is a valid raymarcher scene', () => {
   assert.ok(Number.isFinite(lipschitzBound(tree)), 'the composed bound is known');
   const res = marchDesktop(st, DESKTOP_CAMERA.pos, toward(DESKTOP_CAMERA.pos, [0, 1.5, -2.4]));
   assert.ok(res.hit, 'the reference marcher sees the scene from the camera');
+});
+
+// ---------------------------------------------------------------------------
+// Framing (v3.5.1): the arrangement by viewport class, and the
+// camera fit that keeps every panel inside the frame.
+// ---------------------------------------------------------------------------
+
+/** One panel's eight box corners in world space, computed here
+ *  from the transform (independent of the engine's fit code). */
+function panelCornersOf(state: DesktopState, id: (typeof DESKTOP_PANELS)[number]): Vec3[] {
+  const t = desktopPanelTransform(state, id);
+  const ca = Math.cos(t.yaw), sa = Math.sin(t.yaw);
+  const out: Vec3[] = [];
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+    const lx = sx * t.width / 2, ly = sy * t.height / 2, lz = sz * PANEL_DEPTH / 2;
+    out.push([
+      t.center[0] + ca * lx + sa * lz,
+      t.center[1] + ly,
+      t.center[2] - sa * lx + ca * lz,
+    ]);
+  }
+  return out;
+}
+
+/** Assert every panel's projected bounds fall inside the rect,
+ *  in the base arrangement and with each panel focused. */
+function assertAllPanelsInside(
+  state: DesktopState, cam: DesktopCamera, aspect: number,
+  rect: { left: number; right: number; bottom: number; top: number },
+): void {
+  const eps = 1e-6;
+  const variants: DesktopState[] = [state];
+  for (const id of DESKTOP_PANELS) variants.push({ ...state, focused: id });
+  for (const st of variants) {
+    for (const id of DESKTOP_PANELS) {
+      for (const c of panelCornersOf(st, id)) {
+        const [nx, ny, z] = projectDesktopPoint(cam, aspect, c);
+        assert.ok(z > 0, `${id} corner is in front of the camera`);
+        assert.ok(nx >= rect.left - eps && nx <= rect.right + eps,
+          `${id} corner ndcX ${nx} inside [${rect.left}, ${rect.right}] at aspect ${aspect}`);
+        assert.ok(ny >= rect.bottom - eps && ny <= rect.top + eps,
+          `${id} corner ndcY ${ny} inside [${rect.bottom}, ${rect.top}] at aspect ${aspect}`);
+      }
+    }
+  }
+}
+
+/** The smallest projected height of any panel under a camera. */
+function minPanelNdcHeight(state: DesktopState, cam: DesktopCamera, aspect: number): number {
+  let min = Infinity;
+  for (const id of DESKTOP_PANELS) {
+    let mn = Infinity, mx = -Infinity;
+    for (const c of panelCornersOf(state, id)) {
+      const [, ny] = projectDesktopPoint(cam, aspect, c);
+      mn = Math.min(mn, ny); mx = Math.max(mx, ny);
+    }
+    min = Math.min(min, mx - mn);
+  }
+  return min;
+}
+
+test('desktop framing: the arrangement follows the viewport class', () => {
+  assert.strictEqual(desktopArrangementForAspect(1919 / 998), 'arc');
+  assert.strictEqual(desktopArrangementForAspect(16 / 9), 'arc');
+  assert.strictEqual(desktopArrangementForAspect(1.05), 'arc');
+  assert.strictEqual(desktopArrangementForAspect(1.0), 'stack');
+  assert.strictEqual(desktopArrangementForAspect(390 / 844), 'stack');
+  assert.throws(() => desktopArrangementForAspect(0), /aspect/);
+  assert.throws(() => desktopArrangementForAspect(Number.NaN), /aspect/);
+});
+
+test('desktop framing: the stack is a column facing the viewer, clear of the ground', () => {
+  const a = desktopLayout(SEED, 'stack');
+  assert.strictEqual(JSON.stringify(a), JSON.stringify(desktopLayout(SEED, 'stack')),
+    'same seed, byte-identical stack');
+  assert.notStrictEqual(JSON.stringify(a), JSON.stringify(desktopLayout(SEED, 'arc')),
+    'the stack is not the arc');
+  let prevY = Infinity;
+  for (const id of DESKTOP_PANELS) {
+    const t = a[id];
+    assert.ok(Math.abs(t.center[0]) <= 0.02, `${id} stands on the column axis`);
+    assert.strictEqual(t.yaw, 0, `${id} faces the viewer squarely`);
+    assert.ok(t.center[1] < prevY, `${id} hangs below the panel above it`);
+    prevY = t.center[1];
+    assert.ok(t.center[1] - t.height / 2 > 0, `${id} clears the ground plane`);
+  }
+});
+
+test('desktop framing: every panel fits the frame at desktop and phone aspects', () => {
+  const cases: Array<[number, 'arc' | 'stack']> = [
+    [1919 / 998, 'arc'], [16 / 9, 'arc'], [4 / 3, 'arc'], [1.05, 'arc'],
+    [1.0, 'stack'], [0.75, 'stack'], [390 / 844, 'stack'],
+  ];
+  for (const [aspect, arrangement] of cases) {
+    const st = makeDesktopState(SEED, arrangement);
+    const cam = desktopCameraForAspect(st, aspect);
+    assertAllPanelsInside(st, cam, aspect, DESKTOP_FRAME_DEFAULT);
+    // The fit is a pure function: same inputs, same camera.
+    assert.strictEqual(
+      JSON.stringify(desktopCameraForAspect(st, aspect)), JSON.stringify(cam),
+      `fit is deterministic at aspect ${aspect}`);
+    // The aggregate bounds the engine reports agree.
+    const b = desktopProjectedBounds(st, cam, aspect);
+    assert.ok(b && b.minX >= DESKTOP_FRAME_DEFAULT.left - 1e-6
+      && b.maxX <= DESKTOP_FRAME_DEFAULT.right + 1e-6
+      && b.minY >= DESKTOP_FRAME_DEFAULT.bottom - 1e-6
+      && b.maxY <= DESKTOP_FRAME_DEFAULT.top + 1e-6,
+    `aggregate bounds inside the frame at aspect ${aspect}`);
+  }
+});
+
+test('desktop framing: the v3.5.0 fixed camera fails the frame check (negative control)', () => {
+  const fixed: DesktopCamera = {
+    pos: DESKTOP_CAMERA.pos, target: DESKTOP_CAMERA.target,
+    fovY: DESKTOP_CAMERA.fovY, shiftX: 0, shiftY: 0,
+  };
+  const st = makeDesktopState(SEED);
+  // At the desktop aspect of the defect report, the outer panels
+  // cross the frame edge: the check the fit passes, the shipped
+  // rig fails.
+  const b = desktopProjectedBounds(st, fixed, 1919 / 998);
+  assert.ok(b && (b.minX < DESKTOP_FRAME_DEFAULT.left || b.maxX > DESKTOP_FRAME_DEFAULT.right),
+    'the fixed rig overflows the frame at 1919x998');
+  const b169 = desktopProjectedBounds(st, fixed, 16 / 9);
+  assert.ok(b169 && b169.minX < -1 && b169.maxX > 1,
+    'at the render aspect the outer panels leave the frame entirely');
+  const bPhone = desktopProjectedBounds(st, fixed, 390 / 844);
+  assert.ok(bPhone && bPhone.maxX > 3, 'at phone aspect the arc is far outside the frame');
+});
+
+test('desktop framing: the arc falls under the legibility floor at phone aspect; the stack holds it', () => {
+  const phone = 390 / 844;
+  const arc = makeDesktopState(SEED, 'arc');
+  const arcH = minPanelNdcHeight(arc, desktopCameraForAspect(arc, phone), phone);
+  assert.ok(arcH < DESKTOP_MIN_PANEL_NDC,
+    `fitted arc panel height ${arcH} is under the floor ${DESKTOP_MIN_PANEL_NDC}`);
+  const stack = makeDesktopState(SEED, 'stack');
+  const stackH = minPanelNdcHeight(stack, desktopCameraForAspect(stack, phone), phone);
+  assert.ok(stackH > DESKTOP_MIN_PANEL_NDC,
+    `fitted stack panel height ${stackH} holds the floor`);
+  // At the landscape boundary the arc is still a reading surface.
+  const wide = makeDesktopState(SEED, 'arc');
+  const wideH = minPanelNdcHeight(wide, desktopCameraForAspect(wide, 1.05), 1.05);
+  assert.ok(wideH > DESKTOP_MIN_PANEL_NDC,
+    `fitted arc panel height ${wideH} at aspect 1.05 holds the floor`);
+});
+
+test('desktop framing: a caller-supplied frame rect is honored', () => {
+  // The demo's desktop case: HUD cards across the top and a dock
+  // at the bottom leave a rect like this one.
+  const rect = { left: -0.97, right: 0.97, bottom: -0.82, top: 0.13 };
+  const st = makeDesktopState(SEED, 'arc');
+  const cam = desktopCameraForAspect(st, 1919 / 998, rect);
+  assertAllPanelsInside(st, cam, 1919 / 998, rect);
+  assert.throws(
+    () => desktopCameraForAspect(st, 1919 / 998, { left: 0.5, right: 0.4, bottom: -1, top: 1 }),
+    /frame rect/);
+});
+
+test('desktop sheet v2: the arrangement is carried, replayed, and keyed into the digest', () => {
+  const v2: DesktopSheet = {
+    format: 'ppe-desktop-sheet',
+    version: 2,
+    seed: SEED,
+    arrangement: 'stack',
+    durationTicks: 100,
+    events: scriptedSheet().events,
+  };
+  const parsed = parseDesktopSheet(JSON.parse(serializeDesktopSheet(v2)));
+  assert.strictEqual(parsed.version, 2);
+  assert.strictEqual(parsed.arrangement, 'stack');
+  const evaluated = evaluateDesktopSheet(parsed, 100);
+  assert.strictEqual(evaluated.arrangement, 'stack');
+  // The evaluated desktop stands in the stack: the console
+  // panel sits at its stack layout position plus the sheet's
+  // drag offset ([0.25, -0.1, 0] at tick 20).
+  const stackBase = desktopLayout(SEED, 'stack').console;
+  const consoleT = desktopPanelTransform(evaluated, 'console');
+  assert.ok(Math.abs(consoleT.center[0] - (stackBase.center[0] + 0.25)) < 1e-12
+    && Math.abs(consoleT.center[1] - (stackBase.center[1] - 0.1)) < 1e-12
+    && Math.abs(consoleT.center[2] - stackBase.center[2]) < 1e-12,
+  'the evaluated console panel stands at its stack position, dragged by the sheet');
+  const folded = makeDesktopState(SEED, 'stack');
+  for (const ev of parsed.events) applyDesktopEvent(folded, ev);
+  folded.tick = 100;
+  assert.strictEqual(desktopDigest(evaluated), desktopDigest(folded),
+    'v2 evaluation and live folding agree, digest for digest');
+  // The same performance under the other arrangement is a
+  // different desktop, and the digest says so.
+  const arcFold = makeDesktopState(SEED, 'arc');
+  for (const ev of parsed.events) applyDesktopEvent(arcFold, ev);
+  arcFold.tick = 100;
+  assert.notStrictEqual(desktopDigest(evaluated), desktopDigest(arcFold));
+  // v1 sheets still parse and evaluate, as the arc.
+  const v1 = parseDesktopSheet(JSON.parse(serializeDesktopSheet(scriptedSheet())));
+  assert.strictEqual(v1.arrangement, 'arc');
+  assert.strictEqual(evaluateDesktopSheet(v1, 100).arrangement, 'arc');
+  // Corruptions of the new fields fail in the parser.
+  const good = serializeDesktopSheet(v2);
+  const corrupt = (mutate: (o: Record<string, unknown>) => void): string => {
+    const o = JSON.parse(good) as Record<string, unknown>;
+    mutate(o);
+    return JSON.stringify(o);
+  };
+  assert.throws(() => parseDesktopSheet(JSON.parse(corrupt(o => { o.arrangement = 'grid'; }))),
+    /unknown arrangement/);
+  assert.throws(() => parseDesktopSheet(JSON.parse(corrupt(o => { o.version = 3; }))),
+    /unsupported version/);
+  assert.throws(() => parseDesktopSheet(JSON.parse(corrupt(o => {
+    o.version = 1; o.arrangement = 'stack';
+  }))), /version 1/);
 });

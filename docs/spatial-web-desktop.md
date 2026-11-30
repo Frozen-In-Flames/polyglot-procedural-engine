@@ -1,4 +1,4 @@
-# Spatial Web Desktop (v3.5.0)
+# Spatial Web Desktop (v3.5.1)
 
 A desktop arrangement of window-like panels as real geometry in
 the SDF raymarcher: five rounded-box panels on a seeded arc at
@@ -82,12 +82,63 @@ axis; the rounded box's own gradient, which is also how the
 files rows shade), so the demo shades analytically and saves
 the six difference evaluations per hit.
 
+## Framing: the arrangement and the camera (v3.5.1)
+
+v3.5.0 framed the scene with one fixed camera rig. A browser
+click-through at 1919x998 found the arc wider than the frame:
+the outer panels (console, motion) ran off the left and right
+edges and under the page's HUD cards. The framing is now a
+function of the viewport, in two parts.
+
+**The arrangement is a viewport class.** `desktopLayout`
+takes an arrangement: `arc` (the original shallow arc) for
+aspects at or above 1.05, and `stack` below it: the five
+panels in a vertical column facing the viewer, console on
+top, clear of the ground plane. The rule is a measurement,
+not a taste: fitted to a portrait frame, an arc panel's
+projected height falls with the aspect and crosses the
+legibility floor (`DESKTOP_MIN_PANEL_NDC`, 0.14 of the frame
+height in NDC units) before phone aspects (0.11 at 390x844),
+while the stack holds 0.32 at every narrow aspect and fills
+a tall frame the arc would leave mostly empty. The
+arrangement is part of the evaluated state: sheet v2 carries
+it, the digest keys on it, and the same seed under the same
+viewport class reproduces the same desktop. Sheet v1 still
+parses and evaluates, as the arc it always implied. In the
+demo, crossing the class boundary by resizing re-evaluates
+the recorded performance under the new arrangement: same
+seed, same events, new class.
+
+**The camera is a pure fit, not state.** The camera never
+enters the digest. `desktopCameraForAspect(state, aspect,
+rect)` stands the camera on its arrangement's view axis at
+the smallest distance at which every panel corner (the base
+arrangement, and each panel focused in turn, the largest a
+panel gets without a drag) projects inside a frame
+rectangle, then centers the projected bounds in that
+rectangle with a lens shift. The rectangle is the host's to
+give: the demo measures the region its own DOM overlays
+leave free (cards from above, dock and hint from below), so
+panels are framed clear of the HUD as well as inside the
+window. The demo's render resolution follows the window
+aspect too; the v3.5.0 levels were fixed 16:9 and stretched,
+which is part of why the graded frame and the shown frame
+disagreed.
+
 ## Honest limits
 
 - Panel titles and body text render in-scene through the
   microfont (the procedural glyph path the build set out to
   prove); the dock and control panels are DOM HUD, as in every
   shipped demo.
+- The fit frames the arrangement as built and as focused. A
+  drag is the user's own move and can carry a panel partly
+  out of frame, as a dragged window leaves a screen edge;
+  the drag clamps bound how far.
+- On narrow windows the page loads with its HUD cards
+  closed, so the stack gets the frame; the cards return from
+  the Menu button, and the camera refits to the rectangle
+  they leave when they open.
 - Layout state is seed-defined only: no localStorage
   persistence. A saved sheet is the persistence story, and it
   is described as what it is.

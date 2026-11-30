@@ -42,11 +42,29 @@
 // and rotateY, unioned), so its Lipschitz bound is exactly 1 and
 // the marcher may step the full field value; the composed bound
 // is graded in the suite.
+//
+// Framing (v3.5.1): the arrangement is a function of the seed
+// and a viewport class. Wide viewports get the arc; narrow
+// ones (portrait phones) get a stacked column, because the
+// arc's panels shrink with the aspect, fall under the
+// legibility floor graded in the suite at phone aspects, and
+// leave a tall frame mostly empty, while the stack holds its
+// panel height at every narrow aspect. The class is part of
+// the evaluated state and of sheet v2, so a sheet replays
+// under the arrangement it was recorded with.
+// The camera itself is a view concern, not state: a pure fit
+// (desktopCameraForAspect) that places the camera on its view
+// axis at the smallest distance whose projection of every panel
+// corner, in the base arrangement and under each focus, falls
+// inside a caller-supplied frame rectangle, centered there by
+// a lens shift. Hosts pass the rectangle their own overlays
+// leave free, so panels are never framed underneath HUD cards.
 import type { Vec3 } from '../math/vec.js';
 import {
   marchRay, hash3, valueNoise3,
   type SdfNode, type MarchResult,
 } from '../math/sdf.js';
+import { cameraBasis } from '../render/raymarch.js';
 import { Pcg32 } from '../math/determinism.js';
 
 // ---------------------------------------------------------------------------
@@ -77,6 +95,45 @@ const ARC_ANGLES = [-1.0, -0.5, 0, 0.5, 1.0];
 /** Material id of the ground plane (panels take 0..4 in role order). */
 export const GROUND_MAT = 5;
 
+/** The two arrangements a desktop can take, by viewport class.
+ *  'arc' is the original shallow arc. 'stack' is a vertical
+ *  column facing the viewer, for narrow viewports: at portrait
+ *  aspects the arc fits the frame only from a camera distance
+ *  where a panel's projected height falls under
+ *  DESKTOP_MIN_PANEL_NDC (graded in the suite), while the stack
+ *  keeps every panel legible. The names state the geometry. */
+export type DesktopArrangement = 'arc' | 'stack';
+
+/** Aspect at or above which the arc is the arrangement.
+ *  Below it the stack takes over. 1.05 is the landscape
+ *  boundary: at it, the fitted arc holds one panel at 0.21
+ *  of the frame height (NDC units, graded in the suite), and
+ *  that height only falls as the frame narrows, crossing the
+ *  legibility floor before portrait phone aspects (0.11 at
+ *  390x844). The stack holds 0.32 at every aspect below the
+ *  boundary, and fills a tall frame the arc would leave
+ *  mostly empty. */
+export const DESKTOP_ARC_MIN_ASPECT = 1.05;
+
+/** Legibility floor: the smallest projected height of one
+ *  panel, in NDC units (the frame is 2 tall), at which the
+ *  face is still a reading surface rather than a thumbnail.
+ *  The arrangement rule above is this floor applied to the
+ *  arc; the suite grades both sides of it. */
+export const DESKTOP_MIN_PANEL_NDC = 0.14;
+
+/** The viewport class of an aspect ratio (width / height). */
+export function desktopArrangementForAspect(aspect: number): DesktopArrangement {
+  if (!Number.isFinite(aspect) || aspect <= 0) {
+    throw new Error(`desktop: aspect must be a positive finite number, got ${aspect}`);
+  }
+  return aspect >= DESKTOP_ARC_MIN_ASPECT ? 'arc' : 'stack';
+}
+
+const STACK_PITCH = 1.04;
+const STACK_CENTER_Y = 2.62;
+const STACK_Z = -1.4;
+
 export const DESKTOP_CAMERA: { pos: Vec3; target: Vec3; fovY: number } = {
   pos: [0, 1.55, 2.7],
   target: [0, 1.42, -2.0],
@@ -91,15 +148,37 @@ export interface PanelTransform {
   height: number;
 }
 
-/** The seeded base layout: five panels on a shallow arc facing the
- *  viewer, jittered by the seed (angle, height, radius). Pure. */
-export function desktopLayout(seed: number): Record<DesktopPanelId, PanelTransform> {
+/** The seeded base layout under an arrangement: five panels
+ *  on a shallow arc facing the viewer ('arc'), or in a vertical
+ *  column facing the viewer ('stack'), jittered by the seed
+ *  (angle, height, radius on the arc; across, height, depth in
+ *  the stack, from the same draw sequence). Pure. */
+export function desktopLayout(
+  seed: number, arrangement: DesktopArrangement = 'arc',
+): Record<DesktopPanelId, PanelTransform> {
   const rng = new Pcg32((seed ^ 0x5eed) >>> 0);
   const out = {} as Record<DesktopPanelId, PanelTransform>;
   DESKTOP_PANELS.forEach((id, i) => {
-    const angle = ARC_ANGLES[i] + (rng.unit() * 2 - 1) * 0.015;
-    const radius = ARC_RADIUS + (rng.unit() * 2 - 1) * 0.08;
-    const y = ARC_CENTER[1] + (rng.unit() * 2 - 1) * 0.05;
+    const j1 = rng.unit() * 2 - 1;
+    const j2 = rng.unit() * 2 - 1;
+    const j3 = rng.unit() * 2 - 1;
+    if (arrangement === 'stack') {
+      out[id] = {
+        center: [
+          j1 * 0.015,
+          STACK_CENTER_Y + (DESKTOP_PANELS.length - 1) / 2 * STACK_PITCH
+            - i * STACK_PITCH + j3 * 0.05,
+          STACK_Z + j2 * 0.08,
+        ],
+        yaw: 0,
+        width: PANEL_WIDTH,
+        height: PANEL_HEIGHT,
+      };
+      return;
+    }
+    const angle = ARC_ANGLES[i] + j1 * 0.015;
+    const radius = ARC_RADIUS + j2 * 0.08;
+    const y = ARC_CENTER[1] + j3 * 0.05;
     out[id] = {
       center: [
         ARC_CENTER[0] + Math.sin(angle) * radius,
@@ -206,6 +285,11 @@ export interface PaintStroke {
 
 export interface DesktopState {
   seed: number;
+  /** The arrangement the layout is evaluated under: part of
+   *  the evaluated state, carried by sheet v2, and keyed into
+   *  the digest, so the same seed under the same viewport
+   *  class reproduces the same desktop. */
+  arrangement: DesktopArrangement;
   tick: number;
   panels: DesktopPanelState[];
   focused: DesktopPanelId | null;
@@ -228,12 +312,16 @@ export const PAINT_PALETTE: Vec3[] = [
 
 const LOG_CAP = 32;
 
-export function makeDesktopState(seed: number): DesktopState {
+export function makeDesktopState(seed: number, arrangement: DesktopArrangement = 'arc'): DesktopState {
   if (!Number.isInteger(seed)) {
     throw new Error(`desktop: seed must be an integer, got ${seed}`);
   }
+  if (arrangement !== 'arc' && arrangement !== 'stack') {
+    throw new Error(`desktop: unknown arrangement ${String(arrangement)}`);
+  }
   return {
     seed,
+    arrangement,
     tick: 0,
     panels: DESKTOP_PANELS.map(id => ({
       id, open: true, collapsed: false, offset: [0, 0, 0] as Vec3,
@@ -255,7 +343,7 @@ function panelState(state: DesktopState, id: DesktopPanelId): DesktopPanelState 
  *  seeded base + drag offset + focus lift, height collapsed to
  *  the header band when collapsed (top edge stays in place). */
 export function desktopPanelTransform(state: DesktopState, id: DesktopPanelId): PanelTransform {
-  const base = desktopLayout(state.seed)[id];
+  const base = desktopLayout(state.seed, state.arrangement)[id];
   const ps = panelState(state, id);
   const center: Vec3 = [
     base.center[0] + ps.offset[0],
@@ -338,7 +426,11 @@ export function desktopSdf(state: DesktopState): SdfNode {
 export function marchDesktop(
   state: DesktopState, ro: Vec3, rd: Vec3, tree: SdfNode = desktopSdf(state),
 ): MarchResult {
-  return marchRay(tree, ro, rd, {}, { lipschitz: 1, maxDist: 10, eps: 2.5e-3, normals: false });
+  // maxDist reaches past the farthest fitted camera: the
+  // framing fit (desktopCameraForAspect) may stand the camera
+  // well back on narrow aspects, and the march must still see
+  // the whole arrangement from there.
+  return marchRay(tree, ro, rd, {}, { lipschitz: 1, maxDist: 24, eps: 2.5e-3, normals: false });
 }
 
 /**
@@ -529,7 +621,7 @@ export function textLines(state: DesktopState): string[] {
   return [
     'THE DESKTOP IS A FUNCTION',
     `OF SEED ${state.seed}`,
-    'FIVE PANELS STAND IN AN ARC',
+    state.arrangement === 'stack' ? 'FIVE PANELS IN A STACK' : 'FIVE PANELS STAND IN AN ARC',
     'EACH ONE IS A ROUNDED BOX',
     'IN THE ENGINE RAYMARCHER',
     'THE CONSOLE REPORTS TRUTH',
@@ -781,6 +873,184 @@ export function shadeDesktop(
 }
 
 // ---------------------------------------------------------------------------
+// Framing: the camera as a pure function of the arrangement and
+// the viewport. The camera is a view concern, never state: it
+// does not enter the digest, and a sheet replays under whatever
+// camera the host's current viewport fits.
+// ---------------------------------------------------------------------------
+
+/** A fitted camera: the rig the host renders and picks with.
+ *  shiftX/shiftY are a lens shift in NDC units: the projection
+ *  of a point is its pinhole NDC plus the shift, so a host's
+ *  ray for a pixel at NDC (nx, ny) is built from
+ *  (nx - shiftX, ny - shiftY). */
+export interface DesktopCamera {
+  pos: Vec3;
+  target: Vec3;
+  fovY: number;
+  shiftX: number;
+  shiftY: number;
+}
+
+/** A rectangle in NDC space (the frame is [-1, 1] on both
+ *  axes) that the arrangement must be framed inside. Hosts
+ *  shrink it to the region their own overlays leave free. */
+export interface DesktopFrameRect {
+  left: number;
+  right: number;
+  bottom: number;
+  top: number;
+}
+
+/** The default frame: the full viewport with a small margin. */
+export const DESKTOP_FRAME_DEFAULT: DesktopFrameRect = {
+  left: -0.94, right: 0.94, bottom: -0.94, top: 0.94,
+};
+
+/** Project a world point through a fitted camera at an aspect:
+ *  [ndcX, ndcY, viewDepth]. The same math the demo's ray
+ *  construction inverts, so what is graded here is what the
+ *  page shows. */
+export function projectDesktopPoint(cam: DesktopCamera, aspect: number, p: Vec3): Vec3 {
+  const basis = cameraBasis({ pos: cam.pos, target: cam.target, fovY: cam.fovY, aspect });
+  const vx = p[0] - cam.pos[0], vy = p[1] - cam.pos[1], vz = p[2] - cam.pos[2];
+  const z = vx * basis.fwd[0] + vy * basis.fwd[1] + vz * basis.fwd[2];
+  const x = vx * basis.right[0] + vy * basis.right[1] + vz * basis.right[2];
+  const y = vx * basis.up[0] + vy * basis.up[1] + vz * basis.up[2];
+  const tanF = Math.tan(cam.fovY / 2);
+  return [x / (z * tanF * aspect) + cam.shiftX, y / (z * tanF) + cam.shiftY, z];
+}
+
+/** Fit padding on each panel box, in world units: the files
+ *  rows stand proud of the face (PANEL_DEPTH / 2 + 0.016), so
+ *  the graded box is a little deeper than the panel box. */
+const FIT_PAD = 0.02;
+
+/** The eight corners of a panel's box under a transform. */
+function panelCorners(t: PanelTransform): Vec3[] {
+  const ca = Math.cos(t.yaw), sa = Math.sin(t.yaw);
+  const hw = t.width / 2 + FIT_PAD, hh = t.height / 2 + FIT_PAD, hd = PANEL_DEPTH / 2 + FIT_PAD;
+  const out: Vec3[] = [];
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+    const lx = sx * hw, ly = sy * hh, lz = sz * hd;
+    out.push([
+      t.center[0] + ca * lx + sa * lz,
+      t.center[1] + ly,
+      t.center[2] - sa * lx + ca * lz,
+    ]);
+  }
+  return out;
+}
+
+/** The states the fit must hold for: the base arrangement, and
+ *  the base arrangement with each panel focused in turn (focus
+ *  steps a panel toward the viewer, so it is the largest each
+ *  panel gets without a drag). Built fresh from the seed, so
+ *  closed or dragged panels in a live state do not shrink the
+ *  frame the dock would reopen them into. */
+function fitStates(state: DesktopState): DesktopState[] {
+  const base = makeDesktopState(state.seed, state.arrangement);
+  const out = [base];
+  for (const id of DESKTOP_PANELS) out.push({ ...base, focused: id });
+  return out;
+}
+
+/** The projected bounds of the whole arrangement under a
+ *  camera: every panel corner of every fit state, or null if
+ *  any corner sits at or behind the camera plane. */
+export function desktopProjectedBounds(
+  state: DesktopState, cam: DesktopCamera, aspect: number,
+): { minX: number; maxX: number; minY: number; maxY: number } | null {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const st of fitStates(state)) {
+    for (const id of DESKTOP_PANELS) {
+      for (const c of panelCorners(desktopPanelTransform(st, id))) {
+        const [nx, ny, z] = projectDesktopPoint(cam, aspect, c);
+        if (z <= 0.05) return null;
+        minX = Math.min(minX, nx); maxX = Math.max(maxX, nx);
+        minY = Math.min(minY, ny); maxY = Math.max(maxY, ny);
+      }
+    }
+  }
+  return { minX, maxX, minY, maxY };
+}
+
+/** The base rig of an arrangement, before fitting: the arc's
+ *  shipped rig, or the stack's, standing the same distance in
+ *  front of the column's center with the same slight downward
+ *  tilt. */
+function baseRig(arrangement: DesktopArrangement): { pos: Vec3; target: Vec3; fovY: number } {
+  if (arrangement === 'stack') {
+    return {
+      pos: [0, STACK_CENTER_Y + 0.13, STACK_Z + 4.1],
+      target: [0, STACK_CENTER_Y, STACK_Z],
+      fovY: DESKTOP_CAMERA.fovY,
+    };
+  }
+  return DESKTOP_CAMERA;
+}
+
+/**
+ * Fit the camera for a viewport: the camera stands on its
+ * arrangement's view axis (the line from the rig target
+ * through the rig position) at the smallest distance at which
+ * the arrangement's projected bounds fit the frame
+ * rectangle's size, and a lens shift then centers those
+ * bounds in the rectangle. Pure in (seed, arrangement,
+ * aspect, rect): the same viewport always fits the same
+ * camera, and where the shipped rig already fits, the fit
+ * returns it (distance factor 1, shift from centering only).
+ */
+export function desktopCameraForAspect(
+  state: DesktopState, aspect: number,
+  rect: DesktopFrameRect = DESKTOP_FRAME_DEFAULT,
+): DesktopCamera {
+  if (!Number.isFinite(aspect) || aspect <= 0) {
+    throw new Error(`desktop: aspect must be a positive finite number, got ${aspect}`);
+  }
+  if (!(rect.right > rect.left) || !(rect.top > rect.bottom)
+    || ![rect.left, rect.right, rect.bottom, rect.top].every(Number.isFinite)) {
+    throw new Error('desktop: frame rect must be finite with right > left and top > bottom');
+  }
+  const base = baseRig(state.arrangement);
+  const rigAt = (k: number): DesktopCamera => ({
+    pos: [
+      base.target[0] + (base.pos[0] - base.target[0]) * k,
+      base.target[1] + (base.pos[1] - base.target[1]) * k,
+      base.target[2] + (base.pos[2] - base.target[2]) * k,
+    ],
+    target: base.target,
+    fovY: base.fovY,
+    shiftX: 0,
+    shiftY: 0,
+  });
+  const sizeFits = (k: number): boolean => {
+    const b = desktopProjectedBounds(state, rigAt(k), aspect);
+    return b !== null
+      && (b.maxX - b.minX) <= (rect.right - rect.left)
+      && (b.maxY - b.minY) <= (rect.top - rect.bottom);
+  };
+  let k = 1;
+  if (!sizeFits(1)) {
+    let hi = 2;
+    while (!sizeFits(hi) && hi < 512) hi *= 2;
+    let lo = 1;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (sizeFits(mid)) hi = mid; else lo = mid;
+    }
+    k = hi;
+  }
+  const cam = rigAt(k);
+  const b = desktopProjectedBounds(state, cam, aspect);
+  if (b) {
+    cam.shiftX = (rect.left + rect.right) / 2 - (b.minX + b.maxX) / 2;
+    cam.shiftY = (rect.bottom + rect.top) / 2 - (b.minY + b.maxY) / 2;
+  }
+  return cam;
+}
+
+// ---------------------------------------------------------------------------
 // Events and the scene sheet (the Director discipline, applied to
 // panel interactions): a sheet is the seed plus sparse timestamped
 // events; evaluation is a pure fold; validation is total and
@@ -796,14 +1066,23 @@ export type DesktopEvent =
 
 export interface DesktopSheet {
   format: 'ppe-desktop-sheet';
-  version: 1;
+  /** v1: seed plus events, the arc implied. v2 adds the
+   *  arrangement the performance was recorded under, so a
+   *  sheet replays in the viewport class it was made in. A v1
+   *  sheet still parses and evaluates, as the arc. */
+  version: 1 | 2;
   seed: number;
+  /** Absent means 'arc' (the v1 default). The parser fills it
+   *  in, so an evaluated sheet always carries it. */
+  arrangement?: DesktopArrangement;
   durationTicks: number;
   events: DesktopEvent[];
 }
 
 export const DESKTOP_SHEET_FORMAT = 'ppe-desktop-sheet';
 export const DESKTOP_SHEET_VERSION = 1;
+/** The sheet version that carries the arrangement. */
+export const DESKTOP_SHEET_FRAMING_VERSION = 2;
 
 const EVENT_TYPES: readonly string[] = ['focus', 'drag', 'collapse', 'open', 'paint'];
 const DRAG_CLAMPS: [number, number][] = [[-1.2, 1.2], [-0.55, 0.55], [-0.45, 0.45]];
@@ -956,8 +1235,17 @@ export function parseDesktopSheet(data: unknown): DesktopSheet {
   if (o.format !== DESKTOP_SHEET_FORMAT) {
     throw new Error(`desktop sheet: format must be "${DESKTOP_SHEET_FORMAT}"`);
   }
-  if (o.version !== DESKTOP_SHEET_VERSION) {
+  if (o.version !== DESKTOP_SHEET_VERSION && o.version !== DESKTOP_SHEET_FRAMING_VERSION) {
     throw new Error(`desktop sheet: unsupported version ${String(o.version)}`);
+  }
+  let arrangement: DesktopArrangement = 'arc';
+  if (o.version === DESKTOP_SHEET_FRAMING_VERSION) {
+    if (o.arrangement !== 'arc' && o.arrangement !== 'stack') {
+      throw new Error(`desktop sheet: unknown arrangement ${String(o.arrangement)}`);
+    }
+    arrangement = o.arrangement;
+  } else if (o.arrangement !== undefined && o.arrangement !== 'arc') {
+    throw new Error('desktop sheet: a version 1 sheet has no arrangement but the arc');
   }
   if (!Number.isInteger(o.seed)) throw new Error('desktop sheet: seed must be an integer');
   if (!Number.isInteger(o.durationTicks) || (o.durationTicks as number) < 0) {
@@ -976,16 +1264,20 @@ export function parseDesktopSheet(data: unknown): DesktopSheet {
   });
   return {
     format: DESKTOP_SHEET_FORMAT,
-    version: DESKTOP_SHEET_VERSION,
+    version: o.version as 1 | 2,
     seed: o.seed as number,
+    arrangement,
     durationTicks: o.durationTicks as number,
     events: sortDesktopEvents(events),
   };
 }
 
-/** Serialize a sheet to canonical JSON (events sorted). */
+/** Serialize a sheet to canonical JSON (events sorted). A v1
+ *  sheet serializes as v1 (no arrangement field); a v2 sheet
+ *  carries its arrangement. */
 export function serializeDesktopSheet(sheet: DesktopSheet): string {
   const canonical: DesktopSheet = { ...sheet, events: sortDesktopEvents([...sheet.events]) };
+  if (canonical.version === DESKTOP_SHEET_VERSION) delete canonical.arrangement;
   return JSON.stringify(canonical, null, 2);
 }
 
@@ -1001,7 +1293,7 @@ export function evaluateDesktopSheet(sheet: DesktopSheet, tick: number): Desktop
   if (!Number.isInteger(tick) || tick < 0) {
     throw new Error(`desktop: evaluate tick must be a non-negative integer, got ${tick}`);
   }
-  const state = makeDesktopState(sheet.seed);
+  const state = makeDesktopState(sheet.seed, sheet.arrangement ?? 'arc');
   const events = sortDesktopEvents([...sheet.events]);
   for (const ev of events) {
     if (ev.tick > tick) break;
@@ -1016,7 +1308,9 @@ export function evaluateDesktopSheet(sheet: DesktopSheet, tick: number): Desktop
  *  World's digest). Bit-identical across runs of the same seed
  *  and sheet. */
 export function desktopDigest(state: DesktopState): string {
-  const parts: string[] = [`seed=${state.seed}`, `tick=${state.tick}`];
+  const parts: string[] = [
+    `seed=${state.seed}`, `arrangement=${state.arrangement}`, `tick=${state.tick}`,
+  ];
   for (const p of state.panels) {
     parts.push(
       `${p.id}:${p.open ? 1 : 0}${p.collapsed ? 1 : 0}:`

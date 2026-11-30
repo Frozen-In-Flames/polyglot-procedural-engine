@@ -3,6 +3,68 @@
 All notable changes to the Polyglot Procedural Engine (PPE). The live demo at
 https://frozen-in-flames.github.io/polyglot-procedural-engine/ tracks the latest release.
 
+## [3.5.1] - Spatial Web Desktop: responsive framing (2026-11-29)
+
+**Why.** v3.5.0 framed the desktop with one fixed camera rig.
+A real-browser click-through at 1919x998 found the five-panel
+arc wider than the viewport: the console panel ran off the
+left edge and under the info card, the motion panel off the
+right edge and under the state card. On a portrait phone the
+same rig put the outer panels at four times the frame width.
+A scene whose claim is that panels behave like real geometry
+has to frame like it too: everything visible, at the shape
+of the window it is actually shown in.
+
+**What.**
+
+- Two arrangements, by viewport class: the arc for aspects
+  at or above 1.05, and a new `stack` arrangement below it
+  (five panels in a vertical column facing the viewer). The
+  class boundary is a measurement: an arc panel's fitted
+  height falls with aspect and crosses the legibility floor
+  (0.14 of frame height) before phone aspects (0.11 at
+  390x844); the stack holds 0.32 at every narrow aspect.
+- The arrangement is evaluated state: `desktopLayout` takes
+  it, `DesktopState` carries it, the digest keys on it, and
+  the scene sheet goes to v2 to record it. Sheet v1 still
+  parses and evaluates as the arc. The arc layout itself is
+  byte-identical to v3.5.0.
+- `desktopCameraForAspect`: a pure camera fit. The camera
+  stands on the arrangement's view axis at the smallest
+  distance whose projection of every panel corner (base
+  arrangement and each focus state) fits a caller-supplied
+  frame rectangle, centered there by a lens shift. The demo
+  supplies the rectangle its own DOM overlays leave free, so
+  panels frame clear of the HUD cards; it also renders at
+  the window's aspect instead of a fixed 16:9 stretch, and
+  re-evaluates the performance under the new arrangement
+  when a resize crosses the class boundary.
+- `marchDesktop` maxDist rises from 10 to 24, so the march
+  still sees the whole arrangement from the farthest fitted
+  camera.
+- The demo page: the state log is shorter, and narrow
+  windows load with the HUD cards closed (the Menu button
+  restores them) with the state card as a bottom sheet.
+
+**Verification.** Seven new tests in `test/desktop.test.ts`
+grade the arrangement rule, the stack layout, the fit at
+seven aspects (1919x998, 16:9, 4:3, 1.05, 1.0, 0.75,
+390x844) with every panel's projected bounds inside the
+frame, a caller-supplied rect, and sheet v2 replay. Two
+negative controls pin the claims: the v3.5.0 fixed camera
+fails the same frame check at the same aspects, and the
+fitted arc at 390x844 falls under the legibility floor the
+fitted stack holds. Totals: 723 tests, all passing; the
+project build is clean. The production demo build was
+exercised headlessly through the page's own code paths at
+both defect-report sizes: at 1919x998 every panel corner
+lands inside the rectangle the CSS-budgeted card extents
+leave free, and a marched frame shows all five panels with
+their screen bounds clear of every edge; at 390x844 the
+stack does the same in the portrait frame. The files served
+from the live demo URL were then confirmed byte-identical
+to that verified production build.
+
 ## [3.5.0] - Spatial Web Desktop: panels as raymarched geometry (2026-11-29)
 
 **Why.** The engine's demos each prove one claim about procedural

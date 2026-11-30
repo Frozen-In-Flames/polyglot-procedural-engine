@@ -41,7 +41,7 @@
       #world-log {
         background: #0b1220; border: 1px solid #1e293b; border-radius: 8px;
         padding: 8px; font-size: 10.5px; line-height: 1.5; color: #a5f3fc;
-        max-height: 220px; overflow-y: auto; white-space: pre-wrap; margin: 8px 0 0;
+        max-height: 132px; overflow-y: auto; white-space: pre-wrap; margin: 8px 0 0;
       }
       #dock {
         position: fixed; bottom: 44px; left: 50%; transform: translateX(-50%); z-index: 10;
@@ -82,13 +82,27 @@
         background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px;
         padding: 4px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
       }
+      /* Portrait and narrow windows: the cards become full-width
+         sheets (the state card moves to a bottom sheet above the
+         dock), and the page loads with them closed (see the
+         script below), so the stacked arrangement gets the frame
+         and the cards return from the Menu button on demand. */
+      @media (max-width: 760px) {
+        #hud { top: 8px; left: 8px; right: 8px; max-width: none; }
+        #side {
+          top: auto; bottom: 148px; left: 8px; right: 8px; width: auto;
+          max-height: 32vh;
+        }
+        #dock { flex-wrap: wrap; justify-content: center; max-width: 94vw; bottom: 44px; }
+        #menu-open { top: 8px; left: 8px; }
+      }
     </style>
   </head>
   <body>
     <div id="app"><canvas id="scene"></canvas></div>
     <div id="hud" class="panel">
       <button class="panel-close" type="button" aria-label="Close panel">✕</button>
-      <h1>SPATIAL WEB DESKTOP<span id="ver">v3.5.0</span></h1>
+      <h1>SPATIAL WEB DESKTOP<span id="ver">v3.5.1</span></h1>
       <p><span class="zero">zero asset dependence:</span> five panels stand in the raymarched scene as geometry, each showing content the engine generates live. This is a procedural demo scene, not an operating system: no kernel, no processes, no file system.</p>
       <ul id="pipeline">
         <li><span>Panels</span><span>rounded-box SDF, raymarched</span></li>
@@ -140,6 +154,13 @@
           panels.forEach(function (p) { p.style.display = ''; });
           refresh();
         });
+        // Narrow windows load with the cards closed: the scene
+        // gets the whole frame, and the Menu button (shown by
+        // refresh) brings the cards back.
+        if (window.innerWidth <= 760) {
+          panels.forEach(function (p) { p.style.display = 'none'; });
+          refresh();
+        }
       })();
     </script>
     <script type="module" src="./desktop.ts"></script>
