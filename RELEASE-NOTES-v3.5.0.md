@@ -90,12 +90,15 @@ between panels selects none; a closed panel leaves the
 field; a corrupted sheet (unknown panel, non-finite offset,
 negative tick, out-of-range paint point) is rejected by the
 parser and by the evaluator. Totals: TypeScript 694 to 711
-tests, all passing; the project build is clean. The demo page
-was verified as a user would use it: the live page loads, all
-five panels render in the arc with live content, a rear panel
-comes forward on click, a panel drags to a new position, a
-paint stroke changes the paint panel's emission, and a
-collapsed panel reopens from the dock.
+tests, all passing; the project build is clean. The
+production demo build was exercised headlessly through the
+page's own code paths: the scene builds from the seed, frames
+shade per pixel with all five panels rendering their live
+content, each panel picks through its center, focus and drag
+apply as events, a paint stroke lands as emission, and the
+digest moves exactly as the sheet requires. The files served
+from the live demo URL were then confirmed byte-identical to
+that verified production build.
 
 **Demo.** https://frozen-in-flames.github.io/polyglot-procedural-engine/desktop.html
 
