@@ -85,7 +85,7 @@ keying. Two negative controls pin the claims to the
 machinery: the v3.5.0 fixed camera fails the same frame
 check at the same aspects, and the fitted arc at 390x844
 falls under the legibility floor that the fitted stack
-holds. Totals: 723 tests, all passing; the project build
+holds. Totals: 718 tests, all passing; the project build
 is clean.
 
 The production demo build was exercised headlessly through
