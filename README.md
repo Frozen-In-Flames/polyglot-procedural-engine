@@ -20,9 +20,9 @@ All demonstrations run in the browser; no installation is required.
 - [Import](https://frozen-in-flames.github.io/polyglot-procedural-engine/import.html): GeoJSON city data and OBJ/glTF models converted into the engine's procedural representation.
 - [DeadRamp Building](https://frozen-in-flames.github.io/polyglot-procedural-engine/deadramp.html): one build record from the DeadRamp Base catalog, converted by the same city converter and regenerated as a procedural district.
 
-## Current state (v1.4.1, October 2026)
+## Current state (v3.5.1, November 2026)
 
-The V10 "math-first" series is shipped, v1.0.0 through v1.4.1:
+The V10 "math-first" series shipped v1.0.0 through v1.4.1 in October 2026:
 
 - **v1.0.0** - Math-first MVP: SDF library (CPU + GLSL codegen), WebGL2 raymarcher, inverse solvers, tuning deck, semantic sliders.
 - **v1.0.1** - Under-relaxed sphere tracing, per-operator Lipschitz docs, solver upgrade paths.
@@ -32,7 +32,20 @@ The V10 "math-first" series is shipped, v1.0.0 through v1.4.1:
 - **v1.4.0** - Game feel: fixed-timestep (1/60) loop, SDF capsule character controller, deterministic input replay (bit-identical).
 - **v1.4.1** - Validation deltas: world-frame error-state filter (no reset), SH irradiance clamped at zero, GGX visibility-form audit.
 
-**Tests:** 443/443 TypeScript tests green (identity suite; tests are written before implementation, and a version tags only when the suite is green). Python suite 87/87 at v1.0.0.
+The engine kept shipping after v1.4.1. The current release is v3.5.1:
+
+- **v1.5.0 to v1.8.1** - JIT inverse rendering, TEV functional materials, robust estimation upgrades, dimensional layering (2D, 2.5D, 3D, 4D in one field of view).
+- **v2.0.0 to v2.0.8** - Dev flexibility (building games with just math), shader compile contract tests, per-cell grid heights, terrain distance field, Wald basin re-map, XPBD contact solver, interval Lipschitz guaranteed step, cross-language tick parity, emission field layer.
+- **v3.0.0** - Living worlds.
+- **v3.1.0 / v3.2.0** - Inverse city import; OBJ and glTF city import.
+- **v3.3.0** - The vecmath core: the classic eight, consolidated.
+- **v3.4.0** - Director mode: takes of a seeded world (see Live demonstrations).
+- **v3.5.0** - Spatial Web Desktop: panels as raymarched geometry.
+- **v3.5.1** - Spatial Web Desktop: responsive framing (arc and stack arrangements by viewport class).
+
+Per-version detail is in `CHANGELOG.md` and the `RELEASE-NOTES-v*.md` files.
+
+**Tests:** 718/718 TypeScript tests green (identity suite; tests are written before implementation, and a version tags only when the suite is green). Verified by running `npm test` on the v3.5.1 tree on 6 December 2026. Python suite 87/87 at v1.0.0.
 
 **Validation:** every formula is marked ✔ (validated against an independent reference) or ○ (from memory, untested) in `docs/methods-provenance.md` §5, the canonical ledger. Owner-supplied oracle scripts live in `docs/oracles/`; the ○ marks are the open validation list, worked in priority order.
 
@@ -54,7 +67,7 @@ The V10 "math-first" series is shipped, v1.0.0 through v1.4.1:
 - `src/` - TypeScript core: `math/`, `scene/`, `geo/`, `material/`, `render/`,
   `xr/`, `audio/`, `game/` (fixed-timestep loop, character controller, replay),
   `inverse/` (solvers, forward model), `bridge/` (provider interfaces + WASM loader)
-- `test/` - identity suite (443 tests), including oracle ports
+- `test/` - identity suite (718 tests), including oracle ports
 - `docs/` - `methods-provenance.md` (validation ledger), `oracles/` (owner-supplied reference scripts), `mvp.md`, per-version design notes
 - `native/gen/` - C++ procedural core (`gen.hpp`/`gen.cpp`), `build-wasm.sh`
 - `dotnet/` - C# ScriptProvider
@@ -66,7 +79,7 @@ The V10 "math-first" series is shipped, v1.0.0 through v1.4.1:
 
 ```bash
 npm install
-npm test               # full identity suite (443 tests), must be green
+npm test               # full identity suite (718 tests), must be green
 npm run build          # type-check the TS core
 
 # C++ -> WASM (needs emsdk: source ~/emsdk/emsdk_env.sh)
