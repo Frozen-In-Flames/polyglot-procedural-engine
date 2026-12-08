@@ -79,7 +79,7 @@ jobs:
   # languages, and the full package (including the visionOS
   # provider) is built for its declared platform.
   swift-providers:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Compile the audio driver contract and run its parity driver
