@@ -70,7 +70,7 @@ private class SplitMix64(seed: Long) {
         state += -0x61c8864680b583ebL // 0x9E3779B97F4A7C15 as signed
         var z = state
         z = (z xor (z ushr 30)) * -0x40a7b892e31b1a47L // 0xBF58476D1CE4E5B9
-        z = (z xor (z ushr 27)) * 0x94d049bb133111ebL
+        z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L // 0x94D049BB133111EB as signed
         return z xor (z ushr 31)
     }
     fun nextDouble(): Double = (next() ushr 11).toULong().toDouble() / (1L shl 53).toDouble()

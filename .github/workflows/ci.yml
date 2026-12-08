@@ -26,3 +26,83 @@ jobs:
         run: npm run build
       - name: Identity suite (pretest compiles, then node --test)
         run: npm test
+
+  # The C# provider, built and run in its host (ScoreGen references
+  # XrEngine.Providers). The regenerated score for the canonical
+  # seed must equal the committed demo artifact exactly.
+  dotnet-score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build the provider library
+        run: dotnet build dotnet/XrEngine.Providers -c Release
+      - name: Run the host and compare against the committed score
+        run: |
+          dotnet run --project dotnet/ScoreGen -c Release -- 20261010 > /tmp/csharp-score.json
+          python3 -c "
+          import json
+          a = json.load(open('/tmp/csharp-score.json'))
+          b = json.load(open('demo/public/gen/csharp-score.json'))
+          assert a == b, 'regenerated C# score differs from the committed artifact'
+          print('C# score parity OK:', len(a['events']), 'events')"
+
+  # The Kotlin provider: compiles with kotlinc and runs its score
+  # parity driver. Each language composes a different layer of the
+  # score, so the check is the shared contract (canonical loop
+  # duration, event schema, determinism), not identical events.
+  kotlin-score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install the Kotlin compiler
+        run: |
+          curl -sSL https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip -o /tmp/kotlinc.zip
+          unzip -q /tmp/kotlinc.zip -d /tmp
+      - name: Compile the provider and the parity driver
+        run: /tmp/kotlinc/bin/kotlinc kotlin/src/main/kotlin -include-runtime -d /tmp/kotlin-score.jar
+      - name: Run the parity driver and check the shared contract
+        run: |
+          java -jar /tmp/kotlin-score.jar > /tmp/kotlin-score-1.json
+          java -jar /tmp/kotlin-score.jar > /tmp/kotlin-score-2.json
+          diff /tmp/kotlin-score-1.json /tmp/kotlin-score-2.json
+          python3 scripts/score_parity_check.py /tmp/kotlin-score-1.json
+
+  # The Swift providers on a Mac runner: the audio driver's shared
+  # contract is compiled with swiftc and checked like the other
+  # languages, and the full package (including the visionOS
+  # provider) is built for its declared platform.
+  swift-providers:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the audio driver contract and run its parity driver
+        run: |
+          swiftc swift/Sources/XrEngineProviders/XrAudioDriver.swift swift/ScoreParityMain.swift -o /tmp/swift-score
+          /tmp/swift-score > /tmp/swift-score-1.json
+          /tmp/swift-score > /tmp/swift-score-2.json
+          diff /tmp/swift-score-1.json /tmp/swift-score-2.json
+          python3 scripts/score_parity_check.py /tmp/swift-score-1.json
+      - name: Build the full package for visionOS
+        working-directory: swift
+        run: xcodebuild build -scheme XrEngineProviders -destination 'generic/platform=visionOS' -skipMacroValidation
+
+  # Cross-language tick parity: the C++ runner's per-tick digests
+  # must match the golden trace. (The TypeScript and Python runners
+  # are enforced by test/tick-parity.test.ts in the test job.)
+  cpp-tick-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the C++ parity runner
+        run: |
+          g++ -std=c++17 -O2 -ffp-contract=off -o /tmp/parity-runner parity/runner.cpp
+          /tmp/parity-runner > /tmp/digests.txt
+          diff /tmp/digests.txt parity/golden.tsv
+          echo "C++ tick parity OK"
