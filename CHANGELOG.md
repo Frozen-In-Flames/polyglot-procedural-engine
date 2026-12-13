@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.12.0] - 2026-12-12
+
+### Added
+- Completeness audit (`AUDIT-2026-12-12.md`): ranked gaps versus
+  Unity/Unreal/Godot/Blender/Quake-class expectations, video gaps
+  included. Top four implemented this release.
+- Navigation/AI (`src/ai/`): A* over occupancy grids, nav built from
+  level brushes, line-of-sight smoothing, steering agents.
+- Animation runtime (`src/anim/`): clip sampling, pose blending,
+  crossfade state machine, analytic two-bone IK, procedural gait.
+- Multiplayer core (`src/net/`): deterministic lockstep with input
+  delay, checksum desync detection, rollback snapshot ring,
+  transport-agnostic packets, loopback transport.
+- Publishing (`src/publish/`): sealed project format with checksum,
+  save slots, single-file playable HTML export (zero network),
+  honest store checklists.
+- Guided steps: animate, companions, multiplayer (optional, relevance
+  ordered); finalize exports the playable bundle.
+- Demo `complete.html`: all four systems running together.
+
+Why: features proven separately are not a finished game. Characters
+must move, NPCs must arrive, peers must stay in sync, and finalize
+must produce an artifact a player can open.
+
 All notable changes to the Polyglot Procedural Engine (PPE). The live demo at
 https://frozen-in-flames.github.io/polyglot-procedural-engine/ tracks the latest release.
 

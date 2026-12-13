@@ -20,6 +20,7 @@ export default defineConfig({
         blenderInverse: 'demo/blender-inverse.html',
         voice: 'demo/voice.html',
         guide: 'demo/guide.html',
+        complete: 'demo/complete.html',
       },
     },
   },

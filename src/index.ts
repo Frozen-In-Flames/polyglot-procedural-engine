@@ -107,3 +107,9 @@ export type { DeadRampBuildRecord, DeadRampManifestEntry, LayoutBuilding } from 
 export * as blender from './blender/index.js';
 export * as voice from './voice/index.js';
 export * as guide from './guide/index.js';
+export * as ai from './ai/index.js';
+export * as anim from './anim/index.js';
+export * as net from './net/index.js';
+export * as publish from './publish/index.js';
+
+export * as interop from './interop/index.js';
