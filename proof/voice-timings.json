@@ -1,0 +1,45 @@
+{
+ "total": 22.039062500000004,
+ "sentences": [
+  {
+   "text": "This voice is synthesized. It is my voice.",
+   "start": 0.4,
+   "dur": 3.211
+  },
+  {
+   "text": "Kindling is now the default voice.",
+   "start": 3.961,
+   "dur": 2.583
+  },
+  {
+   "text": "Characters speak with my voice.",
+   "start": 6.893,
+   "dur": 2.351
+  },
+  {
+   "text": "Worlds speak with my voice.",
+   "start": 9.594,
+   "dur": 1.521
+  },
+  {
+   "text": "Upload your own voice model.",
+   "start": 11.465,
+   "dur": 1.931
+  },
+  {
+   "text": "Assign it to your character.",
+   "start": 13.746,
+   "dur": 2.087
+  },
+  {
+   "text": "Consent is required. Uploads stay local.",
+   "start": 16.183,
+   "dur": 2.995
+  },
+  {
+   "text": "Proof first, then publish.",
+   "start": 19.528,
+   "dur": 1.561
+  }
+ ]
+}

@@ -18,6 +18,7 @@ export default defineConfig({
         deadramp: 'demo/deadramp.html',
         desktop: 'demo/desktop.html',
         blenderInverse: 'demo/blender-inverse.html',
+        voice: 'demo/voice.html',
       },
     },
   },

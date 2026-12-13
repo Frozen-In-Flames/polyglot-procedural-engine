@@ -1,0 +1,2 @@
+This voice is synthesized. It is my voice. Kindling is now the default voice. Characters speak with my voice. Worlds speak with my voice. Upload your own voice model. Assign it to your character. Consent is required. Uploads stay local. Proof first, then publish.
+Voice: Aries Drake Hilton synthesized voice, Kindling learned renderer, natural pitch. Labeled synthesized.

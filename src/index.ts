@@ -105,3 +105,4 @@ export { layoutFromDeadRampBuild, DEADRAMP_FOOTPRINT_SCALE, DEADRAMP_HEIGHT_SCAL
 export type { DeadRampBuildRecord, DeadRampManifestEntry, LayoutBuilding } from './scene/deadramp.js';
 
 export * as blender from './blender/index.js';
+export * as voice from './voice/index.js';
