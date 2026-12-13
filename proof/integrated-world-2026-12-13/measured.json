@@ -1,0 +1,1158 @@
+{
+  "capture": "headless Chromium SwiftShader software GL, real WASD/mouse/button input via CDP, 86 captured frames over 65.8s, encoded at 6 fps",
+  "states": {
+    "0": {
+      "player": {
+        "position": [
+          0,
+          0,
+          34
+        ],
+        "heading": 3.141592653589793,
+        "stamina": 1,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "position": [
+            4.980744336133315,
+            0,
+            -79.7200947099516
+          ],
+          "heading": -0.36856405053012226,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0,
+          "posePhase": 4.296379999998773
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "position": [
+            50.52968149385847,
+            0,
+            -41.2304710900026
+          ],
+          "heading": -1.4013704658234825,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 5.296379999998768
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "position": [
+            100.44495807928183,
+            0,
+            5.552018367190224
+          ],
+          "heading": -1.519176891172853,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 6.296379999998761
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "position": [
+            -101.06808369318398,
+            0,
+            85.42040679912667
+          ],
+          "heading": 1.9323197648177732,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.05,
+          "posePhase": 7.2963799999987575
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "position": [
+            -73.31437260939353,
+            0,
+            -79.07835148842534
+          ],
+          "heading": -0.06252227789436642,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.9,
+          "posePhase": 8.296379999998752
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "position": [
+            -43.043384680218225,
+            0,
+            -39.66677009370952
+          ],
+          "heading": -1.2371537264935644,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 9.296379999998752
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.058586999999,
+        "dayIndex": 100,
+        "hourOfDay": 9.05858699999908,
+        "dayPhase": 0.37744112499996163,
+        "yearPhase": 0.2788262253472221,
+        "season": "summer",
+        "seasonPhase": 0.11530490138888849,
+        "isDay": true,
+        "sunElevationDeg": 47.00254438294737,
+        "sunAzimuthDeg": 105.52054439951269,
+        "sunIntensity": 0.7337503202465762,
+        "dayLengthHours": 14.277031418582148,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.04634769713313,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 1,
+        "state": "explore",
+        "intensity": 0.18,
+        "gains": {
+          "pad": 0.7259000000000001,
+          "bass": 0.3335,
+          "arp": 0.3335,
+          "percussion": 0.13340000000000002,
+          "lead": 0.41480000000000006,
+          "texture": 0.41480000000000006
+        },
+        "chordRootMidi": 65,
+        "chordNotesMidi": [
+          65,
+          69,
+          72
+        ],
+        "bpm": 96
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.18,
+      "checksum": 740234826,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.007894341823206252,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 2.3120083605883948,
+        "voxels": 15,
+        "sentinelHp": 60,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -34.86121405978492,
+        "lockstepTick": 63,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state."
+      ]
+    },
+    "walk": {
+      "player": {
+        "position": [
+          3.799336094746165,
+          0,
+          59.13865493137877
+        ],
+        "heading": -2.991592653589793,
+        "stamina": 0.8999999999999986,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "position": [
+            0.8952112681929979,
+            0,
+            -69.14162508761166
+          ],
+          "heading": -0.3685640505301262,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.25,
+          "posePhase": 9.246379999998748
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "position": [
+            39.35205057754646,
+            0,
+            -39.31836045023685
+          ],
+          "heading": -1.4013704658235269,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.9,
+          "posePhase": 10.246379999998743
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "position": [
+            89.1200628148506,
+            0,
+            6.137122844749608
+          ],
+          "heading": -1.519176891172853,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.05,
+          "posePhase": 11.246379999998735
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "position": [
+            -90.47884852650324,
+            0,
+            81.41616028721106
+          ],
+          "heading": 1.9323197648177923,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.9,
+          "posePhase": 12.246379999998732
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "position": [
+            -74.022913411612,
+            0,
+            -67.76050849907469
+          ],
+          "heading": -0.06252227789436642,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.9,
+          "posePhase": 13.246379999998727
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "position": [
+            -53.7580484385787,
+            0,
+            -35.95306836291977
+          ],
+          "heading": -1.2371537264935644,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 14.246379999998727
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.1260869999965,
+        "dayIndex": 100,
+        "hourOfDay": 9.12608699999646,
+        "dayPhase": 0.3802536249998525,
+        "yearPhase": 0.2788340378472218,
+        "season": "summer",
+        "seasonPhase": 0.11533615138888731,
+        "isDay": true,
+        "sunElevationDeg": 47.748669021249455,
+        "sunAzimuthDeg": 106.40237715294478,
+        "sunIntensity": 0.7408194696850736,
+        "dayLengthHours": 14.27711730191475,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.117346626548535,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 2,
+        "state": "explore",
+        "intensity": 0.18,
+        "gains": {
+          "pad": 0.7259000000000001,
+          "bass": 0.3335,
+          "arp": 0.3335,
+          "percussion": 0.13340000000000002,
+          "lead": 0.41480000000000006,
+          "texture": 0.41480000000000006
+        },
+        "chordRootMidi": 60,
+        "chordNotesMidi": [
+          60,
+          64,
+          67
+        ],
+        "bpm": 96
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.18,
+      "checksum": 3347225157,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.00788435071209359,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 3.071936589505753,
+        "voxels": 15,
+        "sentinelHp": 60,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -25.61087395717195,
+        "lockstepTick": 135,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state."
+      ]
+    },
+    "danger": {
+      "player": {
+        "position": [
+          6.407533207222505,
+          0,
+          58.272020363942865
+        ],
+        "heading": 0.3207963267948964,
+        "stamina": 0.8799999999999981,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "position": [
+            -38.61578033019123,
+            0,
+            -54.4469079091011
+          ],
+          "heading": -0.7853981633974483,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 29.685040000000615
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "position": [
+            -1.5746053439809071,
+            0,
+            -20.46208895529143
+          ],
+          "heading": -1.4601391056210065,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.05,
+          "posePhase": 30.685040000000633
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "position": [
+            42.359318603671056,
+            0,
+            8.553032234914214
+          ],
+          "heading": -1.519176891172853,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 31.68504000000065
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "position": [
+            -90.47884852650324,
+            0,
+            34.59304828720762
+          ],
+          "heading": 3.141592653589793,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.45,
+          "posePhase": 32.68504000000067
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "position": [
+            -76.94849412932345,
+            0,
+            -21.028883288420104
+          ],
+          "heading": -0.06252227789427636,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0,
+          "posePhase": 33.68504000000069
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "position": [
+            -80.52311480935458,
+            0,
+            -0.38911451184830204
+          ],
+          "heading": -0.48689923181127553,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 34.68504000000072
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.404795999985,
+        "dayIndex": 100,
+        "hourOfDay": 9.404795999984799,
+        "dayPhase": 0.3918664999993666,
+        "yearPhase": 0.27886629583333156,
+        "season": "summer",
+        "seasonPhase": 0.11546518333332623,
+        "isDay": true,
+        "sunElevationDeg": 50.790410766504536,
+        "sunAzimuthDeg": 110.25703418431658,
+        "sunIntensity": 0.7684241198599618,
+        "dayLengthHours": 14.277471861842198,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.409822568591174,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 9,
+        "state": "combat",
+        "intensity": 0.95,
+        "gains": {
+          "pad": 0.4759000000000001,
+          "bass": 0.5835,
+          "arp": 0.5835,
+          "percussion": 0.3834,
+          "lead": 0.6140000000000001,
+          "texture": 0.23025
+        },
+        "chordRootMidi": 65,
+        "chordNotesMidi": [
+          65,
+          69,
+          72
+        ],
+        "bpm": 104
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.95,
+      "checksum": 3142994145,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.00788435071243554,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 6.913729264468875,
+        "voxels": 15,
+        "sentinelHp": 60,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -10,
+        "lockstepTick": 433,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state."
+      ]
+    },
+    "end": {
+      "player": {
+        "position": [
+          5.5509185958633775,
+          0,
+          75.39003330088461
+        ],
+        "heading": 3.0915926535897937,
+        "stamina": 0.917335000000008,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "position": [
+            -69.6025212546172,
+            0,
+            -18.697310418364765
+          ],
+          "heading": -0.5123894603107684,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 50.511340000003095
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "position": [
+            -45.821083563998634,
+            0,
+            -6.37469607876384
+          ],
+          "heading": -1.022246924344361,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.05,
+          "posePhase": 51.511340000003116
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "position": [
+            -5.288290738884582,
+            0,
+            11.01476180683263
+          ],
+          "heading": -1.5191768911728536,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.9,
+          "posePhase": 52.51134000000312
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "position": [
+            -77.0749917698848,
+            0,
+            -9.093481604335224
+          ],
+          "heading": 2.761086276477445,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 53.511340000003145
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "position": [
+            -90.47884852650324,
+            0,
+            22.19616028721103
+          ],
+          "heading": 0,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.05,
+          "posePhase": 54.511340000003166
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "position": [
+            -90.47884852650324,
+            0,
+            16.193028287212087
+          ],
+          "heading": 3.141592653589793,
+          "choice": "eat",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.45,
+          "posePhase": 55.511340000003194
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.6887909999746,
+        "dayIndex": 100,
+        "hourOfDay": 9.688790999974572,
+        "dayPhase": 0.40369962499894047,
+        "yearPhase": 0.27889916562499706,
+        "season": "summer",
+        "seasonPhase": 0.11559666249998823,
+        "isDay": true,
+        "sunElevationDeg": 53.808759434405516,
+        "sunAzimuthDeg": 114.60397622168784,
+        "sunIntensity": 0.7938757853547341,
+        "dayLengthHours": 14.277833056474488,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.705519076732866,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 16,
+        "state": "explore",
+        "intensity": 0.12,
+        "gains": {
+          "pad": 0.7406,
+          "bass": 0.5,
+          "arp": 0.3172499999999999,
+          "percussion": 0.5,
+          "lead": 0.4232,
+          "texture": 0.4232
+        },
+        "chordRootMidi": 57,
+        "chordNotesMidi": [
+          57,
+          60,
+          64
+        ],
+        "bpm": 96
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.12,
+      "checksum": 1308737733,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.007894294945346436,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 5.004007445627334,
+        "voxels": 14,
+        "sentinelHp": 52,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -10,
+        "lockstepTick": 737,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state.",
+        "Voxel wall blast destroyed 1 cells; sentinel HP 52."
+      ]
+    }
+  }
+}
