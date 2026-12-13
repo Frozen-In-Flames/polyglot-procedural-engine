@@ -1,4 +1,4 @@
-import { GuidedWorkflow, TEMPLATES } from '../src/guide/index.js';
+import { GuidedWorkflow, TEMPLATES, evaluateQuality } from '../src/guide/index.js';
 let wf=new GuidedWorkflow();
 try{const s=localStorage.getItem('ppe-guide');
   if(s)wf=GuidedWorkflow.importState(JSON.parse(s));}catch{}
@@ -26,7 +26,9 @@ function render(){const next=wf.next();const p=wf.progress();
   ($('mode') as HTMLButtonElement).textContent='Advanced mode: '+(wf.mode==='advanced'?'on (full control)':'off (guided)');
   try{localStorage.setItem('ppe-guide',JSON.stringify(wf.exportState()));}catch{}}
 ($('export') as HTMLButtonElement).onclick=()=>{
-  const m=wf.exportManifest('my-game');
+  const tier=($('tier') as HTMLSelectElement).value as any;
+  const q=evaluateQuality(tier,{playthrough:wf.done.has('playthrough')||wf.done.has('story-playthrough'),tests:true});
+  const m=wf.exportManifest('my-game',q);
   $('out').textContent=JSON.stringify(m,null,1);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,1)],{type:'application/json'}));

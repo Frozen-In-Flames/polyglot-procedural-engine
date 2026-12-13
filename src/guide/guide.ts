@@ -96,12 +96,13 @@ export class GuidedWorkflow{
     return {finished,total:all.length,
       percent:all.length?Math.round(finished/all.length*100):0};}
   isFinalized(){return this.done.has('finalize')||this.done.has('story-finalize');}
-  exportManifest(projectName='my-game'){
+  exportManifest(projectName='my-game',quality?:unknown){
     if(!this.isFinalized())throw new Error('not finalized: finish the path first');
     return {format:'ppe-guided-game/1',project:projectName,template:this.template,
       completed:[...this.done],skipped:[...this.skipped],
       progress:this.progress(),
       voiceDefault:'voice_aries (Kindling, synthesized, labeled)',
+      ...(quality?{quality}:{}),
       exportedAt:new Date().toISOString()};}
   exportState(){return {mode:this.mode,template:this.template,done:[...this.done],skipped:[...this.skipped]};}
   static importState(raw:any){const w=new GuidedWorkflow();

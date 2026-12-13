@@ -19,3 +19,14 @@ locked until finalized. Demo: guide.html, progress saved locally.
 Guided/advanced toggle: advanced mode gives full control and free
 feature use in any order; toggling back resumes the guided path with
 all state preserved.
+
+## Quality infrastructure (v3.11.0)
+The relevance-ordered path is the on-ramp; measured quality gates are
+the ceiling. Indie tier requires a completed recorded playthrough and
+green tests. Production adds frame budget, accessibility, and save
+round-trip evidence. The AAA tier adds localization readiness, opt-in
+telemetry, platform certification review, and content volume against
+the production plan. Export carries the quality report, and the claim
+is exactly what the evidence supports: gates satisfied, or the named
+gaps. Infrastructure makes high quality reachable and verifiable; it
+does not fabricate the claim.

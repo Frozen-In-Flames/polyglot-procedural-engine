@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GuidedWorkflow, TEMPLATES } from '../src/guide/index.js';
+import { GuidedWorkflow, TEMPLATES, evaluateQuality } from '../src/guide/index.js';
 
 test('template first, then relevance-sorted next step',()=>{
   const w=new GuidedWorkflow(); assert.equal(w.next()!.id,'template');
@@ -47,4 +47,16 @@ test('guided/advanced toggle preserves state both ways',()=>{
   assert.equal(w.next()!.id,'character'); // resumes path, state kept
   const back=GuidedWorkflow.importState(JSON.parse(JSON.stringify(w.exportState())));
   assert.equal(back.mode,'guided'); assert.ok(back.done.has('finalize'));
+});
+
+test('quality tiers are measured gates, claims honest',()=>{
+  const indie=evaluateQuality('indie',{playthrough:true,tests:true});
+  assert.ok(indie.ready); assert.equal(indie.score,100);
+  const aaa=evaluateQuality('aaa',{playthrough:true,tests:true});
+  assert.ok(!aaa.ready); assert.match(aaa.claim,/not yet proven/);
+  assert.ok(aaa.missing.includes('certification'));
+  const full=evaluateQuality('aaa',Object.fromEntries(
+    ['playthrough','tests','perf','accessibility','save','localization',
+     'telemetry','certification','content-volume'].map(k=>[k,true])));
+  assert.ok(full.ready);
 });
