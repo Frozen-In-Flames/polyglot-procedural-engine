@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Blender Port + Inverse Rendering Export - PPE</title>
+<style>body{margin:0;background:#05070d;color:#e2e8f0;font-family:system-ui,sans-serif}
+#hud{position:fixed;top:12px;left:12px;background:rgba(10,14,24,.9);border:1px solid #1e293b;
+border-radius:12px;padding:14px;max-width:360px}h1{font-size:15px;margin:0 0 6px}
+p,pre{font-size:12px;color:#94a3b8;line-height:1.5}button{background:#0e7490;color:#fff;border:0;
+border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;margin:4px 4px 0 0}
+canvas{display:block;width:100vw;height:100vh}</style>  <script type="module" crossorigin src="./assets/blenderInverse-mwvrl9Lu.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+</head>
+<body><canvas id="c"></canvas>
+<div id="hud"><h1>BLENDER PORT + INVERSE RENDERING EXPORT</h1>
+<p>Editor code ported into PPE: .blend import, GLB with animation, Blender
+reconstruction script, inverse rendering saved as an editable scene.
+Synthetic capture recovered live below; recovered light orbits (animation).</p>
+<pre id="stats">recovering...</pre>
+<button id="glb">Download GLB</button><button id="bpy">Download Blender script</button>
+<button id="json">Download scene JSON</button>
+<p><input type="file" id="blend" accept=".blend"/> import a .blend file</p></div></body></html>
