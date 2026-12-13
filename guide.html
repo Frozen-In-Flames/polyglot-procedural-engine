@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Guided Game Builder - PPE</title>
+<style>body{margin:0;background:#05070d;color:#e2e8f0;font-family:system-ui,sans-serif;padding:20px}
+.card{max-width:680px;margin:auto;background:#0a0e18;border:1px solid #1e293b;border-radius:12px;padding:18px}
+button{background:#0e7490;color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer;margin:4px}
+button.ghost{background:#1e293b}button:disabled{opacity:.4}
+.step{border:1px solid #1e293b;border-radius:10px;padding:10px;margin:8px 0}
+.next{border-color:#22d3ee;background:#082f3a}.done{opacity:.55}
+p{font-size:13px;color:#94a3b8;line-height:1.5}progress{width:100%}</style>  <script type="module" crossorigin src="./assets/guide-B5h_VgBm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+</head>
+<body><div class="card"><h1>Make a game, step by step</h1>
+<p>No experience needed. Pick a template and the steps sort themselves
+by what matters for your kind of game. One next step at a time, in the
+right order, until your game is finalized. No engine learning curve,
+no unfinished-project pile.</p>
+<div id="templates"></div><progress id="bar" max="100" value="0"></progress>
+<p id="prog"></p><div id="steps"></div>
+<button id="mode" class="ghost">Advanced mode: off</button>
+<button id="export" disabled>Export finalized game</button>
+<button id="reset" class="ghost">Start over</button><pre id="out"></pre></div></body></html>
