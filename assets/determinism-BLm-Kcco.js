@@ -1,0 +1,1 @@
+class r{constructor(t){this.s=t>>>0}next(){this.s=Math.imul(this.s,747796405)+2891336453>>>0;let t=(this.s^this.s>>>(this.s>>>28)+4)>>>0;return t=Math.imul(t,277803737)>>>0,(t^t>>>22)>>>0}unit(){return(this.next()>>>8)*2**-24}}function i(s,t){return Math.sqrt(s*s+t*t)}function h(s,t,n){return Math.sqrt(s*s+t*t+n*n)}export{r as P,h as a,i as l};
