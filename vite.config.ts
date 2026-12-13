@@ -21,6 +21,7 @@ export default defineConfig({
         voice: 'demo/voice.html',
         guide: 'demo/guide.html',
         complete: 'demo/complete.html',
+        quest: 'demo/quest.html',
       },
     },
   },

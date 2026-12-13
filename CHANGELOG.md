@@ -1,5 +1,31 @@
 # Changelog
 
+## [3.13.0] - 2026-12-12
+
+### Added
+- Quest/Horizon targeting (`src/quest/`, `QUEST2.md`): Quest 2 profile,
+  frame-budget telemetry, controller/hand normalization with pinch,
+  WebXR session features, OpenXR manifest, Horizon Android manifest,
+  Azure credit/quota route guard with hard limits.
+- OS digestion (`OS-DIGESTION.md`): use/learn/rebuild classification
+  for Horizon OS, AOSP, Darwin/iOS/visionOS/macOS, Windows, Linux/
+  SteamOS, ChromeOS, BSD, Fuchsia, RTOS and others, each mapped to
+  PPE benefit and expected feature.
+- Unified editor core (`src/editor/`): selection, gizmo transform with
+  snapping, inspector, timeline keyframes, undo/redo, project export.
+- Gameplay/dialogue (`src/gameplay/`): inventory, combat/health,
+  quest dependencies, dialogue choices, viseme lip-sync timeline.
+- WebRTC transport (`src/net/webrtc.ts`): signaling, data-channel
+  lockstep packets, queue until open.
+- Physics depth (`src/physics/depth.ts`): cloth, ragdoll chain,
+  vehicle, destructible voxels.
+- Demo `quest.html`: engine running, editor timeline, cloth, lip-sync,
+  telemetry, Enter VR where WebXR is supported.
+
+Why: remaining gaps were headset proof surface, one editor, finished
+ game rules, real transport, and reactive physics. Each now has a
+ tested core; physical Quest frame pacing/comfort remains hardware proof.
+
 ## [3.12.0] - 2026-12-12
 
 ### Added

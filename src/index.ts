@@ -113,3 +113,6 @@ export * as net from './net/index.js';
 export * as publish from './publish/index.js';
 
 export * as interop from './interop/index.js';
+export * as quest from './quest/index.js';
+export * as editor from './editor/index.js';
+export * as gameplay from './gameplay/index.js';
