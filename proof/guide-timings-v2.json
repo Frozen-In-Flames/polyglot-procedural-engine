@@ -1,0 +1,59 @@
+{
+ "total": 31.587062500000002,
+ "sentences": [
+  {
+   "text": "Choose a template first. Four kinds of games.",
+   "start": 0.4,
+   "dur": 2.909,
+   "hold": 3.459
+  },
+  {
+   "text": "Steps sort by relevance for your game.",
+   "start": 3.859,
+   "dur": 3.124,
+   "hold": 3.674
+  },
+  {
+   "text": "One next step at a time. Progress goes up.",
+   "start": 7.533,
+   "dur": 3.012,
+   "hold": 3.562
+  },
+  {
+   "text": "World, character, voice, and goal, in order.",
+   "start": 11.095,
+   "dur": 2.981,
+   "hold": 3.531
+  },
+  {
+   "text": "Advanced mode keeps your progress.",
+   "start": 14.626,
+   "dur": 2.261,
+   "hold": 3.1
+  },
+  {
+   "text": "Record the play through. Polish comes last.",
+   "start": 17.726,
+   "dur": 2.826,
+   "hold": 3.376
+  },
+  {
+   "text": "Finish, and export unlocks with proof.",
+   "start": 21.102,
+   "dur": 2.783,
+   "hold": 3.333
+  },
+  {
+   "text": "Indie, production, triple A. Gates check off.",
+   "start": 24.435,
+   "dur": 3.002,
+   "hold": 3.552
+  },
+  {
+   "text": "Every test passes. The path works.",
+   "start": 27.987,
+   "dur": 2.452,
+   "hold": 3.1
+  }
+ ]
+}

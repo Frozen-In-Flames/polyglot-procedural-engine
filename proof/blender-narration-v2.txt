@@ -1,0 +1,2 @@
+Watch the pipeline run. The tests pass live. Here is the capture. Three views of the same scene. Depth becomes a mesh. You can watch it build. The light is found. The error is measured on screen. The new render matches the capture. Coverage is full. The light moves on a path. The mesh lights up as it moves. Out come the files, with their real sizes. Capture in. Blender scene out. That is the proof, running.
+Voice: Aries Hilton synthesized voice, Kindling learned renderer, natural pitch mode (corner label in video).

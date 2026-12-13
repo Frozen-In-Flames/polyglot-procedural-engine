@@ -1,0 +1,3 @@
+WER 0.120 (faster-whisper base.en, reference 50 words)
+Reference: Kindling is the default voice in Polyglot. Every character starts with my voice. Upload your own voice model file. No consent means the upload is rejected. Assign a voice to a character or a world. Character wins, then world, then default. The tests pass. The voice you hear is proof.
+Transcript: Kindling is the default voice in Polylet. Every character starts with my voice. Upload your own voice model file. Not constant means the upload is rejected. Assign a voice to a character or a world. Character wins the world in default. The tests task the voice you hear is proof.

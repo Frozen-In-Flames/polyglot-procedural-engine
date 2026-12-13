@@ -1,0 +1,45 @@
+{
+ "total": 28.32585416666667,
+ "sentences": [
+  {
+   "text": "Watch the pipeline run. The tests pass live.",
+   "start": 0.4,
+   "dur": 2.692
+  },
+  {
+   "text": "Here is the capture. Three views of the same scene.",
+   "start": 3.442,
+   "dur": 3.083
+  },
+  {
+   "text": "Depth becomes a mesh. You can watch it build.",
+   "start": 6.875,
+   "dur": 2.511
+  },
+  {
+   "text": "The light is found. The error is measured on screen.",
+   "start": 9.736,
+   "dur": 3.076
+  },
+  {
+   "text": "The new render matches the capture. Coverage is full.",
+   "start": 13.162,
+   "dur": 3.378
+  },
+  {
+   "text": "The light moves on a path. The mesh lights up as it moves.",
+   "start": 16.891,
+   "dur": 3.516
+  },
+  {
+   "text": "Out come the files, with their real sizes.",
+   "start": 20.757,
+   "dur": 2.455
+  },
+  {
+   "text": "Capture in. Blender scene out. That is the proof, running.",
+   "start": 23.562,
+   "dur": 3.814
+  }
+ ]
+}

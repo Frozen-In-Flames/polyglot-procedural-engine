@@ -1,0 +1,45 @@
+{
+ "total": 35.79358333333333,
+ "sentences": [
+  {
+   "text": "Watch one pipeline turn captures into a playable level.",
+   "start": 0.4,
+   "dur": 4.534
+  },
+  {
+   "text": "Inverse rendering recovers the light in every frame.",
+   "start": 5.284,
+   "dur": 4.62
+  },
+  {
+   "text": "The scene becomes brushes, entities, and a space tree.",
+   "start": 10.255,
+   "dur": 3.896
+  },
+  {
+   "text": "Seven entities spawn the player, light, trigger, and door.",
+   "start": 14.501,
+   "dur": 4.863
+  },
+  {
+   "text": "The player walks to the trigger with zero collisions.",
+   "start": 19.714,
+   "dur": 4.338
+  },
+  {
+   "text": "Twelve channels animate the light and the door.",
+   "start": 24.402,
+   "dur": 3.323
+  },
+  {
+   "text": "Four outputs land on disk, measured and certified.",
+   "start": 28.074,
+   "dur": 3.74
+  },
+  {
+   "text": "The level plays. The proof is on screen.",
+   "start": 32.165,
+   "dur": 2.679
+  }
+ ]
+}

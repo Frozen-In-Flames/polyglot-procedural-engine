@@ -1,0 +1,40 @@
+{
+ "total": 43.19108333333333,
+ "sentences": [
+  {
+   "text": "Watch the level build, brush by brush. Eight hundred twenty seven brushes form the ground and walls.",
+   "start": 0.4,
+   "dur": 6.46
+  },
+  {
+   "text": "The space splits into a binary tree. Two hundred fifty three leaves. Five hundred five nodes.",
+   "start": 7.21,
+   "dur": 6.53
+  },
+  {
+   "text": "Four entities spawn in the level. The player, the light, the trigger, and the door.",
+   "start": 14.089,
+   "dur": 5.604
+  },
+  {
+   "text": "The player walks the full level. Every step is checked against every brush.",
+   "start": 20.043,
+   "dur": 5.105
+  },
+  {
+   "text": "The collision count stays at zero. The player reaches the trigger. The trigger fires. The door opens.",
+   "start": 25.499,
+   "dur": 7.168
+  },
+  {
+   "text": "Ten build tests run. Ten tests pass. No tests fail.",
+   "start": 33.017,
+   "dur": 2.856
+  },
+  {
+   "text": "Eight hundred twenty seven brushes. Two hundred fifty three leaves. One playable level.",
+   "start": 36.223,
+   "dur": 6.018
+  }
+ ]
+}
