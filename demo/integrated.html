@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polyglot Procedural Integrated World v3.22</title>
+<style>
+html,body{margin:0;height:100%;background:#07111f;color:#e5e7eb;font-family:system-ui;overflow:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;left:12px;top:12px;max-width:min(680px,92vw);background:rgba(7,17,31,.8);border:1px solid #164e63;border-radius:10px;padding:10px 14px;pointer-events:none}
+.hud h1{font-size:19px;margin:0 0 4px}.hud p{margin:2px 0;font-size:13px;line-height:1.45}
+#stats{color:#8be9c9;white-space:pre-wrap;font-size:12.5px}
+.controls{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(7,17,31,.82);border:1px solid #164e63;border-radius:10px;padding:8px 10px}
+button,select{font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid #164e63;background:#0e2233;color:#e5e7eb}
+.pad{position:fixed;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,50px);gap:6px}
+.pad button{height:46px;background:rgba(14,34,51,.88)}
+#subtitle{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;max-width:92vw;text-align:center;background:rgba(0,0,0,.74);padding:7px 14px;border-radius:8px;font-size:15px;pointer-events:none}
+</style></head><body>
+<canvas id="view" width="1280" height="720" aria-label="Integrated 3D Polyglot Procedural world gameplay"></canvas>
+<div class="hud"><h1>Polyglot Procedural integrated world</h1>
+<p>WASD walks inside the 3D district. Drag orbits. E interacts. Inverse-rendered brushes, BSP entities, city, dungeon, NPCs, climate, quest, physics, voice, music, and accessibility share one world state.</p>
+<p id="stats" role="status">Generating integrated world</p></div>
+<div id="subtitle" role="status" aria-live="polite"></div>
+<div class="controls">
+<button id="interact" type="button">Interact (E)</button>
+<button id="danger" type="button">Raise danger</button>
+<button id="calm" type="button">Calm city</button>
+<button id="sound" type="button">Sound on</button>
+<label>Palette <select id="vision"><option value="typical">typical</option><option value="deuteranopia">deuteranopia</option><option value="protanopia">protanopia</option><option value="tritanopia">tritanopia</option></select></label>
+<label><input id="reduced" type="checkbox"> Reduced motion</label>
+</div>
+<div class="pad" aria-label="Move avatar"><span></span><button type="button" data-move="0,1" aria-label="Move forward">&#9650;</button><span></span><button type="button" data-move="-1,0" aria-label="Move left">&#9664;</button><button type="button" data-move="0,-1" aria-label="Move back">&#9660;</button><button type="button" data-move="1,0" aria-label="Move right">&#9654;</button></div>
+<script type="module" src="./integrated.ts"></script>
+</body></html>

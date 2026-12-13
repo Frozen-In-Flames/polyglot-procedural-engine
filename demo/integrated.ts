@@ -1,0 +1,282 @@
+// Integrated 3D world: v3.6-v3.21 systems share one engine scene.
+// The renderer draws IntegratedWorld state; input, danger, palette, and
+// interaction mutate that same state. No side panels carry the proof.
+import {
+  SceneNode, Mesh, Light, Camera, Renderer, InlineProvider,
+  box, sphere, torus, skyDome, buildMaterial, ParticleSystem, particleGeometry, writeParticles,
+  CameraRig, fromAxisAngle, quatMultiply, type Material, type Geometry,
+} from '../src/index.js';
+import { createIntegratedWorld, type IntegratedState, type Vec3 } from '../src/integrated/index.js';
+import { simulateColorVision, type ColorVision, type Rgb } from '../src/ui/accessibility.js';
+
+const canvas = document.getElementById('view') as HTMLCanvasElement;
+const stats = document.getElementById('stats')!;
+const subtitle = document.getElementById('subtitle')!;
+const visionSel = document.getElementById('vision') as HTMLSelectElement;
+const reduced = document.getElementById('reduced') as HTMLInputElement;
+const world = createIntegratedWorld(2026);
+let state: IntegratedState = world.state();
+let vision: ColorVision = 'typical';
+
+interface MatEntry { mat: Material; rgb: Rgb; effects: Array<'noise' | 'fresnel' | 'pulse'>; unlit: boolean; key: string }
+const registry: MatEntry[] = [];
+let matSeq = 0;
+const matCache = new Map<string, Material>();
+function colorMat(rgb: Rgb, effects: MatEntry['effects'] = [], unlit = false): Material {
+  const cacheKey = `${rgb.r},${rgb.g},${rgb.b}|${effects.join(',')}|${unlit}`;
+  const cached = matCache.get(cacheKey);
+  if (cached) return cached;
+  const s = simulateColorVision(rgb, vision);
+  const mat = buildMaterial({ baseColor: [s.r / 255, s.g / 255, s.b / 255], effects, unlit, generatedBy: 'TypeScript' });
+  const key = `integrated-${matSeq++}`;
+  mat.name = `${key}-${vision}`;
+  registry.push({ mat, rgb, effects, unlit, key });
+  matCache.set(cacheKey, mat);
+  return mat;
+}
+function recolor(): void {
+  for (const e of registry) {
+    const s = simulateColorVision(e.rgb, vision);
+    const fresh = buildMaterial({ baseColor: [s.r / 255, s.g / 255, s.b / 255], effects: e.effects, unlit: e.unlit, generatedBy: 'TypeScript' });
+    e.mat.body = fresh.body; e.mat.helpers = fresh.helpers; e.mat.name = `${e.key}-${vision}`;
+  }
+}
+
+const root = new SceneNode('root');
+const unitBox = box(1, 1, 1);
+const unitSphere = sphere(1, 14, 10);
+const ringGeo = torus(1, 0.08, 36, 8);
+function addMesh(parent: SceneNode, name: string, geo: Geometry, mat: Material, pos: Vec3, scale: Vec3): SceneNode {
+  const n = new SceneNode(name).setPosition(pos[0], pos[1], pos[2]);
+  n.scale = scale;
+  n.addComponent(new Mesh(geo, mat));
+  parent.addChild(n);
+  return n;
+}
+
+const sky = new SceneNode('sky');
+sky.addComponent(new Mesh(skyDome(1000), buildMaterial({ baseColor: [0, 0, 0], effects: ['sky'], unlit: true, generatedBy: 'TypeScript' })));
+root.addChild(sky);
+addMesh(root, 'ground', unitBox, colorMat({ r: 18, g: 52, b: 38 }), [0, -1.2, 0], [300, 2.4, 240]);
+
+const entityNodes = new Map<string, SceneNode>();
+for (const e of state.entities) {
+  const geo = e.kind === 'gate' || e.kind === 'landmark' ? ringGeo : unitBox;
+  const effects = e.kind === 'gate' || e.kind === 'landmark' ? ['pulse', 'fresnel'] as const : e.kind === 'building' ? ['noise'] as const : [] as const;
+  const node = addMesh(root, e.id, geo, colorMat(e.color, [...effects], e.kind === 'gate'), e.position, e.scale);
+  if (e.kind === 'gate') node.rotation = fromAxisAngle([0, 1, 0], 0.2);
+  entityNodes.set(e.id, node);
+}
+// Trees and quest markers make zones readable inside the world.
+for (let i = 0; i < 24; i++) {
+  const x = -96 + (i * 37) % 192, z = -78 + (i * 53) % 156;
+  addMesh(root, `tree-trunk-${i}`, unitBox, colorMat({ r: 120, g: 72, b: 40 }), [x, 1.8, z], [0.8, 3.6, 0.8]);
+  addMesh(root, `tree-${i}`, unitSphere, colorMat({ r: 22, g: 163, b: 74 }, ['noise']), [x, 5.6, z], [3, 3, 3]);
+}
+const zoneRing = addMesh(root, 'zone-ring', ringGeo, colorMat({ r: 239, g: 68, b: 68 }, ['pulse'], true), [0, 0.5, -10], [120, 120, 120]);
+zoneRing.rotation = fromAxisAngle([1, 0, 0], Math.PI / 2);
+
+interface Character { node: SceneNode; body: SceneNode; head: SceneNode; armL: SceneNode; armR: SceneNode; legL: SceneNode; legR: SceneNode; ring: SceneNode }
+function makeCharacter(name: string, rgb: Rgb): Character {
+  const node = new SceneNode(name);
+  const body = addMesh(node, `${name}-body`, unitSphere, colorMat(rgb, ['fresnel']), [0, 2.0, 0], [1.05, 1.65, 1.05]);
+  const head = addMesh(node, `${name}-head`, unitSphere, colorMat({ r: 241, g: 196, b: 160 }), [0, 4.15, 0], [0.62, 0.62, 0.62]);
+  const limbMat = colorMat(rgb);
+  const armL = addMesh(node, `${name}-arm-l`, unitBox, limbMat, [-1.25, 2.5, 0], [0.42, 2.0, 0.42]);
+  const armR = addMesh(node, `${name}-arm-r`, unitBox, limbMat, [1.25, 2.5, 0], [0.42, 2.0, 0.42]);
+  const legL = addMesh(node, `${name}-leg-l`, unitBox, colorMat({ r: 30, g: 41, b: 59 }), [-0.5, 0.75, 0], [0.5, 1.5, 0.5]);
+  const legR = addMesh(node, `${name}-leg-r`, unitBox, colorMat({ r: 30, g: 41, b: 59 }), [0.5, 0.75, 0], [0.5, 1.5, 0.5]);
+  const ring = addMesh(node, `${name}-ring`, ringGeo, colorMat(rgb, ['pulse'], true), [0, 0.22, 0], [1.8, 1.8, 1.8]);
+  ring.rotation = fromAxisAngle([1, 0, 0], Math.PI / 2);
+  root.addChild(node);
+  return { node, body, head, armL, armR, legL, legR, ring };
+}
+function poseCharacter(c: Character, pos: Vec3, heading: number, phase: number, mouth: number): void {
+  const bob = reduced.checked ? 0 : Math.abs(Math.sin(phase)) * 0.28;
+  c.node.setPosition(pos[0], bob, pos[2]);
+  c.node.rotation = fromAxisAngle([0, 1, 0], heading);
+  const swing = reduced.checked ? 0 : Math.sin(phase) * 0.55;
+  c.armL.rotation = fromAxisAngle([1, 0, 0], swing);
+  c.armR.rotation = fromAxisAngle([1, 0, 0], -swing);
+  c.legL.rotation = fromAxisAngle([1, 0, 0], -swing);
+  c.legR.rotation = fromAxisAngle([1, 0, 0], swing);
+  c.head.scale = [0.62, 0.62 + mouth * 0.12, 0.62];
+  c.node.markDirty();
+}
+
+const avatar = makeCharacter('you', { r: 248, g: 250, b: 252 });
+const npcChars = state.npcs.map((npc, i) => makeCharacter(npc.id, [
+  { r: 56, g: 189, b: 248 }, { r: 34, g: 197, b: 94 }, { r: 245, g: 158, b: 11 },
+  { r: 168, g: 85, b: 247 }, { r: 239, g: 68, b: 68 }, { r: 253, g: 224, b: 71 },
+][i] as Rgb));
+const clothNodes = state.cloth.map((p, i) => addMesh(root, `cloth-${i}`, unitSphere, colorMat({ r: 249, g: 115, b: 22 }, [], true), p, [0.32, 0.32, 0.32]));
+const ragdollNodes = state.ragdoll.map((p, i) => addMesh(root, `ragdoll-${i}`, unitSphere, colorMat({ r: 125, g: 211, b: 252 }, [], true), p, [0.45, 0.45, 0.45]));
+
+const sunNode = new SceneNode('sun').setPosition(0, 300, 0);
+const sunLight = new Light('directional');
+sunNode.addComponent(sunLight);
+root.addChild(sunNode);
+
+const weatherSys = new ParticleSystem(777, { max: 600, gravity: -20, drag: 0.02 });
+const weatherGeo: Geometry = particleGeometry(600);
+weatherGeo.noCull = true;
+const weatherNode = new SceneNode('weather');
+weatherNode.addComponent(new Mesh(weatherGeo, colorMat({ r: 186, g: 230, b: 253 }, [], true)));
+root.addChild(weatherNode);
+let pSeed = 12345;
+const prand = () => { pSeed = (pSeed * 48271) % 2147483647; return pSeed / 2147483647; };
+
+const camNode = new SceneNode('camera');
+const camera = new Camera(16 / 9);
+camera.far = 1800;
+camNode.addComponent(camera);
+root.addChild(camNode);
+const rig = new CameraRig();
+rig.mode = 'orbit';
+rig.orbitDist = 42;
+rig.yaw = 0.15;
+rig.pitch = -0.52;
+let dragging = false, lx = 0, ly = 0;
+canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+addEventListener('pointerup', () => { dragging = false; });
+addEventListener('pointermove', e => {
+  if (!dragging) return;
+  rig.addLook((e.clientX - lx) * 0.005, (e.clientY - ly) * 0.005);
+  lx = e.clientX; ly = e.clientY;
+});
+canvas.addEventListener('wheel', e => rig.addZoom(e.deltaY * 0.05), { passive: true });
+
+const keys = new Set<string>();
+addEventListener('keydown', e => {
+  keys.add(e.key.toLowerCase());
+  if (e.key.toLowerCase() === 'e') interact();
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+let padMove: [number, number] | null = null;
+document.querySelectorAll<HTMLButtonElement>('[data-move]').forEach(b => {
+  const [dx, dz] = b.dataset.move!.split(',').map(Number);
+  b.addEventListener('pointerdown', () => { padMove = [dx, dz]; });
+  b.addEventListener('pointerup', () => { padMove = null; });
+  b.addEventListener('pointerleave', () => { padMove = null; });
+});
+
+let audioCtx: AudioContext | null = null;
+let lastBar = -1;
+document.getElementById('sound')!.addEventListener('click', e => {
+  if (!audioCtx) { audioCtx = new AudioContext(); (e.target as HTMLButtonElement).textContent = 'Sound off'; }
+  else { void audioCtx.close(); audioCtx = null; (e.target as HTMLButtonElement).textContent = 'Sound on'; }
+});
+function playBar(): void {
+  if (!audioCtx || state.music.bar === lastBar) return;
+  lastBar = state.music.bar;
+  const t = audioCtx.currentTime;
+  state.music.chordNotesMidi.forEach(midi => {
+    const osc = audioCtx!.createOscillator();
+    const gain = audioCtx!.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+    gain.gain.setValueAtTime(0.045 + state.music.gains.pad * 0.05, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+    osc.connect(gain); gain.connect(audioCtx!.destination);
+    osc.start(t); osc.stop(t + 2.3);
+  });
+}
+function interact(): void {
+  const result = world.interact();
+  state = world.state();
+  subtitle.textContent = `${state.dialogue.speaker}: ${state.dialogue.text} [${result}]`;
+}
+document.getElementById('interact')!.addEventListener('click', interact);
+document.getElementById('danger')!.addEventListener('click', () => { world.setDanger(0.95); subtitle.textContent = 'Danger raised inside the world. NPC behavior, music, vehicle, and zone respond.'; });
+document.getElementById('calm')!.addEventListener('click', () => { world.setDanger(0.12); subtitle.textContent = 'City calmed. Utility choices resume.'; });
+visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVision; recolor(); });
+
+function writeStats(): void {
+  const c = state.climate;
+  stats.textContent = [
+    `Integrated world v3.22 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
+    `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
+    `NPCs ${state.npcs.map(n => `${n.role}=${n.choice}/${n.activity}`).join(' ')}`,
+    `Music ${state.music.state} bar ${state.music.bar} ${state.music.bpm}bpm checksum ${state.checksum}`,
+  ].join('\n');
+  if (!subtitle.textContent) subtitle.textContent = `${state.dialogue.speaker}: ${state.dialogue.text}`;
+}
+
+let phase = 0;
+function step(dt: number): void {
+  phase += dt * 7;
+  let fwd = 0, strafe = 0;
+  if (keys.has('w') || keys.has('arrowup')) fwd += 1;
+  if (keys.has('s') || keys.has('arrowdown')) fwd -= 1;
+  if (keys.has('d') || keys.has('arrowright')) strafe += 1;
+  if (keys.has('a') || keys.has('arrowleft')) strafe -= 1;
+  if (padMove) { strafe += padMove[0]; fwd += padMove[1]; }
+  const heading = Math.atan2(-Math.sin(rig.yaw) * fwd + Math.cos(rig.yaw) * strafe, -Math.cos(rig.yaw) * fwd - Math.sin(rig.yaw) * strafe);
+  state = world.step(dt, [strafe, fwd], Math.hypot(fwd, strafe) > 0 ? heading : state.player.heading);
+  poseCharacter(avatar, state.player.position, state.player.heading, phase, state.dialogue.mouth);
+  state.npcs.forEach((npc, i) => poseCharacter(npcChars[i], npc.position, npc.heading, npc.posePhase * 3, npc.mouth));
+  state.cloth.forEach((p, i) => clothNodes[i].setPosition(p[0], p[1], p[2]));
+  state.ragdoll.forEach((p, i) => ragdollNodes[i].setPosition(p[0], p[1], p[2]));
+  const vehicle = state.entities.find(e => e.id === 'vehicle')!;
+  entityNodes.get('vehicle')!.setPosition(vehicle.position[0], vehicle.position[1], vehicle.position[2]);
+  const gate = entityNodes.get('gate')!;
+  gate.rotation = quatMultiply(fromAxisAngle([0, 1, 0], state.time * 0.35), fromAxisAngle([0, 0, 1], Math.sin(state.time) * 0.08));
+  gate.markDirty();
+  zoneRing.scale = [state.zoneRadius, state.zoneRadius, state.zoneRadius];
+  zoneRing.markDirty();
+
+  const az = state.climate.sunAzimuthDeg * Math.PI / 180;
+  const el = state.climate.sunElevationDeg * Math.PI / 180;
+  const travel: Vec3 = [-Math.sin(az) * Math.cos(el), -Math.max(0.08, Math.sin(el)), Math.cos(az) * Math.cos(el)];
+  const pitch = Math.asin(Math.max(-1, Math.min(1, -travel[1])));
+  const yaw = Math.atan2(travel[0], travel[2]);
+  sunNode.rotation = quatMultiply(fromAxisAngle([0, 1, 0], yaw), fromAxisAngle([1, 0, 0], pitch));
+  sunNode.markDirty();
+  sunLight.intensity = 0.45 + 1.25 * state.climate.sunIntensity;
+  sunLight.color = [1, 0.82 + state.climate.sunIntensity * 0.12, 0.68 + state.climate.sunIntensity * 0.2];
+
+  if (state.climate.precipitation > 0.02 && !reduced.checked) {
+    for (let i = 0; i < Math.round(16 * state.climate.precipitation); i++) {
+      weatherSys.spawn(state.player.position[0] + (prand() - 0.5) * 100, 36 + prand() * 10, state.player.position[2] + (prand() - 0.5) * 100, state.climate.windSpeed * 0.6, -16, 0, 2.6);
+    }
+  }
+  weatherSys.step(Math.min(dt, 1 / 30));
+  writeParticles(weatherGeo, weatherSys, 0.34);
+  weatherGeo.version = (weatherGeo.version ?? 0) + 1;
+  playBar();
+  rig.orbitTarget = [state.player.position[0], 5, state.player.position[2]];
+  rig.applyTo(camNode);
+}
+
+(window as unknown as { __ppeIntegrated: unknown }).__ppeIntegrated = {
+  get state() {
+    return {
+      player: state.player, npcs: state.npcs, climate: state.climate, music: state.music,
+      quest: state.quest, danger: state.danger, checksum: state.checksum,
+      entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
+    };
+  },
+  interact, setDanger: (v: number) => world.setDanger(v),
+};
+
+const renderer = new Renderer(canvas);
+function resize(): void { renderer.resize(innerWidth, innerHeight); camera.aspect = innerWidth / Math.max(1, innerHeight); }
+addEventListener('resize', resize);
+resize();
+writeStats();
+let last = performance.now(), statTimer = 0;
+const inline = new InlineProvider(camNode, camera);
+void inline.requestSession('inline', canvas).then(session => {
+  session.onFrame((views, t) => {
+    const now = performance.now();
+    const dt = Math.min(0.25, (now - last) / 1000);
+    last = now;
+    const sub = Math.max(1, Math.ceil(dt / 0.033));
+    for (let i = 0; i < sub; i++) step(dt / sub);
+    root.updateWorldMatrix(null);
+    renderer.render(root, camera, camNode, views, t);
+    statTimer += dt;
+    if (statTimer > 0.5) { statTimer = 0; writeStats(); }
+  });
+});

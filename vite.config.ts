@@ -28,6 +28,7 @@ export default defineConfig({
         liveQuality: 'demo/live-quality.html',
         selfImprove: 'demo/self-improve.html',
         batch: 'demo/batch.html',
+        integrated: 'demo/integrated.html',
       },
     },
   },

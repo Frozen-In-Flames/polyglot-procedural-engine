@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.22.0] - 2026-12-13
+
+### Added
+- Integrated world runtime (`src/integrated/index.ts`): v3.6-v3.21 systems
+  operate on one shared playable state. Inverse-rendered BSP brushes,
+  generated city buildings and roads, AAA dungeon walls, gate, vehicle,
+  cloth, ragdoll, and NPCs are 3D entities in the same district.
+- Gameplay coupling: player movement uses climate traction and stamina;
+  NPC behavior trees and utility AI choose destinations, navigation moves
+  them through the city, animation and visemes pose them, dialogue uses
+  the Kindling voice model, danger changes behavior and adaptive music,
+  and gate interaction updates quest, gold, XP, reputation, inventory,
+  achievement, and virtue together.
+- Integrated demo (`demo/integrated.html`): third-person WASD gameplay in
+  the engine WebGL2 renderer with camera orbit, interaction, danger,
+  palette preview, reduced motion, weather particles, and audible music.
+- Box geometry in the parametric geometry module for engine scene meshes.
+
+Why: feature systems must be proven compatible inside the engine world,
+not as disconnected side programs. One state now drives rendering,
+gameplay, editor data, exports, publishing, and measured evidence.
+
+Honest limits: browser capture uses software GL in headless proof;
+hardware GPU and headset timing remain the post-batch hardware test.
+
 ## [3.21.0] - 2026-12-13
 
 ### Added

@@ -116,3 +116,5 @@ export * as interop from './interop/index.js';
 export * as quest from './quest/index.js';
 export * as editor from './editor/index.js';
 export * as gameplay from './gameplay/index.js';
+
+export * as integrated from './integrated/index.js';
