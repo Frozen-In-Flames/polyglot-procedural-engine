@@ -1,0 +1,2 @@
+This voice is synthesized. It is my voice. The engine now builds a playable level from a render. Space is split into a tree with two hundred fifty three leaves. Eight hundred twenty seven brushes form the walls and floor. Four entities spawn the player, light, switch, and door. The player walks the level. No walls are hit. The switch fires. Inverse rendering recovers the scene. It stays editable. Proof first, then publish.
+Voice: Aries Drake Hilton synthesized voice, Kindling learned renderer, natural pitch mode. Labeled synthesized, not a live recording.

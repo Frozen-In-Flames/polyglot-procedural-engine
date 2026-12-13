@@ -1,0 +1,45 @@
+{
+ "total": 31.57204166666667,
+ "sentences": [
+  {
+   "text": "This voice is synthesized. It is my voice.",
+   "start": 0.4,
+   "dur": 2.816
+  },
+  {
+   "text": "The engine now builds a playable level from a render.",
+   "start": 3.566,
+   "dur": 3.721
+  },
+  {
+   "text": "Space is split into a tree with two hundred fifty three leaves.",
+   "start": 7.637,
+   "dur": 4.508
+  },
+  {
+   "text": "Eight hundred twenty seven brushes form the walls and floor.",
+   "start": 12.495,
+   "dur": 3.91
+  },
+  {
+   "text": "Four entities spawn the player, light, switch, and door.",
+   "start": 16.755,
+   "dur": 3.384
+  },
+  {
+   "text": "The player walks the level. No walls are hit. The switch fires.",
+   "start": 20.489,
+   "dur": 3.824
+  },
+  {
+   "text": "Inverse rendering recovers the scene. It stays editable.",
+   "start": 24.663,
+   "dur": 4.222
+  },
+  {
+   "text": "Proof first, then publish.",
+   "start": 29.235,
+   "dur": 1.387
+  }
+ ]
+}

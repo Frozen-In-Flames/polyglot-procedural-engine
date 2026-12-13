@@ -1,0 +1,3 @@
+WER 0.151 (faster-whisper base.en, reference 73 words)
+Transcript: This voice is synth as the state is my voice. The engine no builds a playable level from a render. Space's split into a tree with two hundred fifty three leaves. eight hundred twenty seven brushes form the walls and four. Four entities spawn the player light switch and door. The player walks the level, my walls are hit the switch fires. Inverse rendering recovers the scene it stays added to. Proof first then publish.
+Voice: Aries Drake Hilton synthesized voice (Kindling learned renderer, natural pitch), labeled synthesized. base.en ASR inflates WER; comparative, not absolute.
