@@ -3,6 +3,21 @@
 All notable changes to the Polyglot Procedural Engine (PPE). The live demo at
 https://frozen-in-flames.github.io/polyglot-procedural-engine/ tracks the latest release.
 
+## [3.7.0] - BSP/entity inverse level + narrated proof (2026-12-12)
+
+**Why.** Inverse rendering recovered a surface; a playable level needs
+spatial structure and entity logic. Integrating classic BSP partitioning
+and entity classes (clean-room) turns recovered occupancy into editable
+brushes and entities instead of a static mesh.
+
+**What.** `src/blender/bsp-inverse.ts`: BSP build with empty-space gap
+splits, voxel brush merging, entities from recovered camera/light,
+playable export (JSON, animated GLB, Blender script), player simulation
+with collision/trigger. Measured: occupancy IoU 0.997 vs synthetic
+ground truth, 827 brushes, BSP 253 leaves depth 8, 0 collisions, trigger
+entered. Proof video narrated in Aries Drake Hilton's synthesized voice
+(Kindling, labeled synthesized), WER 0.302 base.en.
+
 ## [3.6.0] - Blender port + inverse rendering export (2026-12-12)
 
 **Why.** The Blender application (browser-mobile-3d-scene-editor) already

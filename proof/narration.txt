@@ -1,0 +1,2 @@
+This is my synthesized voice. Polyglot Procedural Engine now saves inverse renderings as editable scenes. The Blender port imports blend files, exports animated models, and writes Blender scripts. Temporal inverse keyframing turns captures into animation with an error certificate. The level prior partitions space, recovers brushes and entities, and exports a playable level. Measured error stays on the record. Proof first, then publish.
+Voice: Aries Drake Hilton synthesized voice, Kindling learned renderer, natural pitch mode. Labeled synthesized, not a live recording.

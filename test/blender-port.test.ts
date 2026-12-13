@@ -113,3 +113,32 @@ test('innovation: temporal inverse keyframing with error certificate', async () 
     bundle.glb.subarray(20, 20 + new DataView(bundle.glb.buffer).getUint32(12, true))));
   assert.ok(glbJson.animations[0].channels.length >= 6);
 });
+
+test('BSP/entity prior: inverse level recovery, playable, animated', async () => {
+  const { syntheticLevel, inverseLevelExport, exportLevelBundle,
+    occupancyIoU, simulatePlayer, pointInSolid } =
+    await import('../src/blender/index.js');
+  const { capture } = syntheticCapture(48, 36);
+  const inverse = inverseRenderExport(capture);
+  const { truth, bounds, points } = syntheticLevel();
+  const level = inverseLevelExport(points, inverse, bounds);
+  const iou = occupancyIoU(level.brushes, truth, bounds);
+  assert.ok(iou > 0.55, `occupancy IoU ${iou}`);
+  assert.ok(level.brushes.length > 4);
+  assert.ok(level.bsp.leaves > 8 && level.bsp.depth >= 3);
+  assert.deepEqual(level.entities.map(e => e.classname),
+    ['info_player_start', 'light', 'trigger_multiple', 'func_door']);
+  // Playable: path through open space reaches trigger, wall path collides.
+  const open = simulatePlayer(level, [[0, 1.6, 3], [0, 1.6, 1.5], [0, 1.6, 0.5]]);
+  assert.equal(open.collisions, 0);
+  assert.ok(open.triggerEntered);
+  assert.ok(pointInSolid([-3.75, 1.5, 0], level.brushes));
+  const bundle = exportLevelBundle(level, '/tmp/inverse-level.blend');
+  assert.equal(JSON.parse(bundle.levelJson).format, 'xr-level/1');
+  assert.ok(bundle.blenderScript.includes('FuncDoor'));
+  assert.ok(bundle.blenderScript.includes('keyframe_insert'));
+  const glbJson = JSON.parse(new TextDecoder().decode(
+    bundle.glb.subarray(20, 20 + new DataView(bundle.glb.buffer).getUint32(12, true))));
+  assert.ok(glbJson.animations[0].channels.length >= 6);
+  assert.ok(importGLB(bundle.glb).length > 4);
+});

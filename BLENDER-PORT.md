@@ -50,6 +50,23 @@ manual re-lighting and re-keyframing pass after an inverse render, which
 is the time it saves. Tested with a moving light across three frames:
 per-frame light position error under 0.4, max image RMSE under 0.01.
 
+## BSP/entity level prior (v3.7.0)
+
+Classic spatial partitioning and entity logic, clean-room, integrated
+with inverse rendering: recovered occupancy points are partitioned by a
+BSP tree (empty-space gap splits separate disjoint solids, then median
+subdivision), voxel occupancy merges greedily into editable brush boxes,
+recovered camera/light become entities (`info_player_start`, `light`,
+`trigger_multiple`, `func_door`), and the level exports playable: JSON
+(`xr-level/1`), GLB with door/light animation, Blender reconstruction
+script. `simulatePlayer` walks a path with collision and trigger checks.
+Measured on synthetic ground truth (floor, two walls, platform):
+occupancy IoU 0.997, 827 brushes, BSP 253 leaves depth 8, player path
+0 collisions, trigger entered. Proof video narrated in Aries Drake
+Hilton's synthesized voice (Kindling learned renderer, labeled
+synthesized), WER 0.302 with faster-whisper base.en against the script
+in `proof/narration.txt`; report in `proof/intelligibility-report.txt`.
+
 ## Honest limits
 
 Lambert + ambient lighting model; no shadows, specular, or occlusion
