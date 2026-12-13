@@ -22,6 +22,7 @@ export default defineConfig({
         guide: 'demo/guide.html',
         complete: 'demo/complete.html',
         quest: 'demo/quest.html',
+        studio: 'demo/studio.html',
       },
     },
   },

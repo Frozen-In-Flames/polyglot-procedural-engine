@@ -1,5 +1,36 @@
 # Changelog
 
+## [3.15.0] - 2026-12-12
+
+### Added
+- Unified Studio editor UI (`demo/studio.html`): viewport drag,
+  outliner, inspector with snapping, timeline play/scrub/keyframes,
+  undo/redo, live entity creation.
+- Material graph editor (`src/material/graph.ts`): typed nodes,
+  cycle/type validation, deterministic evaluation, GLSL + WGSL
+  code generation.
+- WebGPU renderer path (`src/render/webgpu.ts`): capability
+  detection, honest WebGPU/WebGL2/Canvas2D fallback ladder,
+  generated WGSL SDF raymarcher, real device init when available.
+- Paste-code WebRTC signaling (`src/net/signaling.ts`): host/guest
+  sessions with no signaling server; demo loopback plus the same
+  class for real RTCPeerConnection across browsers.
+- Native Quest APK/OpenXR shell generator (`src/quest/apk.ts`):
+  complete original Android project source; APK build steps stated
+  in a checklist, not claimed.
+- Probe GI (`src/render/probes.ts`): irradiance probe grid bake and
+  trilinear sampling.
+- Genre exports completed (`src/interop/`): Three.js mesh path,
+  PlayCanvas, Phaser, GDevelop event sheet, Bevy ECS manifest,
+  Cube2-class voxel editing, feasibility/license ranking. Visual
+  logic, cluster LOD, seed sharing from v3.14.0 surface in Studio.
+
+Why: cores proven separately needed one editor surface a creator
+opens, plus the remaining engine-list exports ranked legally.
+Azure Meta XR Simulator proof is the headset gate; no real headset
+session required.
+
+
 ## [3.14.0] - 2026-12-12
 
 ### Added
