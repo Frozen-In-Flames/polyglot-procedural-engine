@@ -3,14 +3,40 @@
 <title>Polyglot Procedural NPC Recursive Self-Improvement</title>
 <style>body{font-family:system-ui;background:#07111f;color:#e5e7eb;margin:0;padding:14px}
 canvas{width:100%;height:auto;background:#0b1020;border:1px solid #164e63}
-#stats{color:#8be9c9;white-space:pre-wrap;line-height:1.5}</style></head><body>
-<h1>Polyglot Procedural: NPCs improve the world, proof promotes</h1>
-<p>Five NPCs (scout, gardener, builder, renderer, director) observe measured
-world metrics, propose bounded code-safe mutations, and every proposal is
-sandbox-evaluated on training and held-out seeds. Proven improvements
-promote; everything else rolls back. Template variants: walk-around,
-jumping, story, sandbox.</p>
-<canvas id="view" width="1280" height="720"></canvas>
-<p id="stats" role="status">NPCs observing the world</p>
+#stats{color:#8be9c9;white-space:pre-wrap;line-height:1.5}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button,select{font-size:16px;padding:8px 14px;border-radius:8px;border:1px solid #164e63;
+background:#0e2233;color:#e5e7eb}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;margin:10px 0}
+.pad button{height:48px}</style></head><body>
+<h1>Polyglot Procedural: NPCs improve the world they walk in</h1>
+<p>Playable scene first. Five NPCs (scout, gardener, builder, renderer,
+director) walk the measured path in the generated world below while their
+bounded proposals are sandbox-evaluated on training and held-out seeds.
+Step a generation and the world regenerates from the exact promoted
+candidate. Walk the white avatar with WASD, arrow keys, or the pad.
+Yellow dots are the measured path to the goal ring.</p>
+<canvas id="scene" width="1280" height="760"></canvas>
+<div class="controls">
+<label>Template <select id="template">
+<option value="walk-around">walk-around</option>
+<option value="jumping">jumping</option>
+<option value="story">story</option>
+<option value="sandbox">sandbox</option>
+</select></label>
+<button id="prev" type="button">Previous generation</button>
+<strong id="gen-label">Generation 0</strong>
+<button id="next" type="button">Next generation</button>
+<button id="play" type="button">Play generations</button>
+</div>
+<p id="hud" role="status">NPCs observing the world</p>
+<div class="pad" aria-label="Move avatar">
+<span></span><button type="button" data-move="0,-1" aria-label="Move up">▲</button><span></span>
+<button type="button" data-move="-1,0" aria-label="Move left">◀</button>
+<button type="button" data-move="0,1" aria-label="Move down">▼</button>
+<button type="button" data-move="1,0" aria-label="Move right">▶</button>
+</div>
+<canvas id="chart" width="1280" height="220"></canvas>
+<p id="stats" role="status"></p>
 <script type="module" src="./self-improve.ts"></script>
 </body></html>
