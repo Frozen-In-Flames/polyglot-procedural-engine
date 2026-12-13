@@ -5,7 +5,7 @@ import { v3, add3, cross3, norm3, len3 } from '../src/math/vec.js';
 import { identity, multiply, perspective, lookAt, transformPoint } from '../src/math/mat.js';
 import { fromAxisAngle, toMat4, qIdentity } from '../src/math/quat.js';
 import { SceneNode } from '../src/scene/node.js';
-import { sphere, plane } from '../src/geo/parametric.js';
+import { sphere, plane, box } from '../src/geo/parametric.js';
 import { terrain } from '../src/geo/terrain.js';
 import { fbm2 } from '../src/geo/rng.js';
 import { buildMaterial, FRAGMENT_TEMPLATE } from '../src/material/shader.js';
@@ -77,6 +77,15 @@ test('geo: sphere has expected topology', () => {
   assert.equal(s.generatedBy, 'TypeScript');
   const p = plane(2, 4);
   assert.equal(p.positions.length / 3, 25);
+  const bx = box(2, 3, 4);
+  assert.equal(bx.positions.length / 3, 24);
+  assert.equal(bx.indices.length, 36);
+  // Outward winding: every face normal points away from the centre.
+  for (let i = 0; i < 24; i++) {
+    const dot = bx.positions[i*3]*bx.normals[i*3] + bx.positions[i*3+1]*bx.normals[i*3+1]
+      + bx.positions[i*3+2]*bx.normals[i*3+2];
+    assert.ok(dot > 0, `box vertex ${i} normal inward`);
+  }
 });
 
 test('geo: terrain grid + normals are unit-ish', () => {

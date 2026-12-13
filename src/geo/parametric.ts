@@ -115,3 +115,30 @@ export function torus(R = 1, r = 0.3, nu = 32, nv = 16, generatedBy = 'TypeScrip
   for (let i = 0; i < n.length; i++) n[i] = -n[i];
   return g;
 }
+
+/** Axis-aligned box centred on the origin, 24 vertices (4 per face so
+ *  each face carries its own flat normal), 36 indices, outward winding.
+ *  Scale the scene node for size; one unit box serves every building. */
+export function box(width = 1, height = 1, depth = 1, generatedBy = 'TypeScript'): Geometry {
+  const x = width / 2, y = height / 2, z = depth / 2;
+  // Each face: normal, then four corners counter-clockwise seen from outside.
+  const faces: Array<{ n: [number, number, number]; c: Array<[number, number, number]> }> = [
+    { n: [1, 0, 0], c: [[x, -y, z], [x, -y, -z], [x, y, -z], [x, y, z]] },
+    { n: [-1, 0, 0], c: [[-x, -y, -z], [-x, -y, z], [-x, y, z], [-x, y, -z]] },
+    { n: [0, 1, 0], c: [[-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z]] },
+    { n: [0, -1, 0], c: [[-x, -y, -z], [x, -y, -z], [x, -y, z], [-x, -y, z]] },
+    { n: [0, 0, 1], c: [[-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]] },
+    { n: [0, 0, -1], c: [[x, -y, -z], [-x, -y, -z], [-x, y, -z], [x, y, -z]] },
+  ];
+  const b = newBuilder();
+  faces.forEach((f, fi) => {
+    for (const c of f.c) {
+      b.positions.push(c[0], c[1], c[2]);
+      b.normals.push(f.n[0], f.n[1], f.n[2]);
+    }
+    b.uvs.push(0, 0, 1, 0, 1, 1, 0, 1);
+    const a = fi * 4;
+    b.indices.push(a, a + 1, a + 2, a, a + 2, a + 3);
+  });
+  return finish(b, generatedBy);
+}
