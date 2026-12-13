@@ -17,6 +17,7 @@ export default defineConfig({
         import: 'demo/import.html',
         deadramp: 'demo/deadramp.html',
         desktop: 'demo/desktop.html',
+        blenderInverse: 'demo/blender-inverse.html',
       },
     },
   },

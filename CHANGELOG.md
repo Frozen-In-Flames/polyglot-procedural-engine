@@ -3,6 +3,28 @@
 All notable changes to the Polyglot Procedural Engine (PPE). The live demo at
 https://frozen-in-flames.github.io/polyglot-procedural-engine/ tracks the latest release.
 
+## [3.6.0] - Blender port + inverse rendering export (2026-12-12)
+
+**Why.** The Blender application (browser-mobile-3d-scene-editor) already
+parsed .blend files, exported GLB, and generated Blender reconstruction
+scripts; PPE already had inverse-rendering foundry math. Separate, neither
+could save an inverse rendering as an editable, animated Blender scene.
+Porting the editor code into the engine closes that loop in one place.
+
+**What.**
+
+- `src/blender/`: .blend parser, scene/keyframe model, GLB import/export
+  extended with glTF animation channels, Blender Python reconstruction
+  script with optional .blend save, `blendToScene` import.
+- `src/blender/inverse.ts`: capture (RGB + G-buffers) to editable scene:
+  geometry proxy, per-vertex albedo, recovered point light, camera;
+  exports GLB + animation, Blender script, scene JSON with measured
+  errors; recovered light animates on an orbit.
+- Synthetic ground truth: light position error 0.088, intensity 0.899 vs
+  0.9, ambient 0.151 vs 0.15, image RMSE 7.4e-4, coverage 1.0.
+- Demo `demo/blender-inverse.html`; proof artifacts in `proof/`.
+  Details and honest limits in BLENDER-PORT.md.
+
 ## [3.5.1] - Spatial Web Desktop: responsive framing (2026-11-29)
 
 **Why.** v3.5.0 framed the desktop with one fixed camera rig.

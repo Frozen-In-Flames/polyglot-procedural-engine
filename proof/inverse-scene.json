@@ -1,0 +1,194 @@
+{
+  "format": "xr-inverse-export/1",
+  "errors": {
+    "albedoRmse": 1.0927670030454618e-17,
+    "shadingRmse": 0.0020937659055027496,
+    "coverage": 1,
+    "reprojectionRmse": 5.5913485436572616e-15,
+    "imageRmse": 0.0007352166423899893
+  },
+  "light": {
+    "position": [
+      2.0625,
+      1.5,
+      1.0625
+    ],
+    "ambient": 0.1508965966628598,
+    "intensity": 0.8987669380278906,
+    "rmse": 0.0020937659055027496
+  },
+  "objects": [
+    {
+      "name": "InverseRecoveredSurface",
+      "type": "mesh",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "color": [
+        0.5249960908471349,
+        0.26249804542356747,
+        0.1499988836154977
+      ],
+      "keyframes": [],
+      "vertices": 1728,
+      "triangles": 3290
+    },
+    {
+      "name": "InverseCamera",
+      "type": "camera",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "color": [
+        0.8,
+        0.8,
+        0.85
+      ],
+      "keyframes": [],
+      "vertices": 0,
+      "triangles": 0
+    },
+    {
+      "name": "InverseLight",
+      "type": "light",
+      "position": [
+        2.0625,
+        1.5,
+        1.0625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "color": [
+        0.8,
+        0.8,
+        0.85
+      ],
+      "keyframes": [
+        {
+          "time": 0,
+          "position": [
+            3.5625,
+            1.5,
+            1.0625
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "time": 1,
+          "position": [
+            2.0625,
+            2.25,
+            1.0625
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "time": 2,
+          "position": [
+            0.5625,
+            1.5,
+            1.0625
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "time": 3,
+          "position": [
+            2.0624999999999996,
+            0.75,
+            1.0625
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "time": 4,
+          "position": [
+            3.5625,
+            1.4999999999999998,
+            1.0625
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "vertices": 0,
+      "triangles": 0
+    }
+  ]
+}

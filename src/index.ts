@@ -103,3 +103,5 @@ export { fitCitySpec, parseObjCity, parseGltfCity, blendCitySpecs, buildCity, me
 export type { CitySpec, HistogramFit, BuiltCity, BuiltBuilding, CityStats, CityCheck, CityTolerances, CityBuildingInput, CityStreetInput, NormalizedCityInput, CityFitOptions, MeshUpAxis } from './scene/city.js';
 export { layoutFromDeadRampBuild, DEADRAMP_FOOTPRINT_SCALE, DEADRAMP_HEIGHT_SCALE, DEADRAMP_GRID_PITCH_M } from './scene/deadramp.js';
 export type { DeadRampBuildRecord, DeadRampManifestEntry, LayoutBuilding } from './scene/deadramp.js';
+
+export * as blender from './blender/index.js';
