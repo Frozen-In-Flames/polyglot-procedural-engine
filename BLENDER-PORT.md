@@ -67,6 +67,26 @@ Hilton's synthesized voice (Kindling learned renderer, labeled
 synthesized), WER 0.302 with faster-whisper base.en against the script
 in `proof/narration.txt`; report in `proof/intelligibility-report.txt`.
 
+## Unified inverse pipeline (v3.8.0)
+
+`unifiedPipeline(input)` in `src/blender/unified.ts` combines both updates
+in one pipeline: capture sequence or .blend bytes in; editable
+inverse-rendered scene plus playable BSP level out, merged into one
+animated scene. Entities are placed from recovered lights (animated lights
+also emit `path_corner` chains from their keyframes) and keyframed movers
+(`func_door`), alongside `info_player_start` and `trigger_multiple`.
+`exportUnifiedBundle` emits GLB with animation, level JSON, Blender
+reconstruction script, and `xr-unified-certificate/1` with measured image
+RMSE, coverage, BSP stats, brush/entity counts, animation channels, and
+playable simulation result. Measured on three synthetic captures with a
+moving light: 219 brushes, BSP 127 nodes / 64 leaves / depth 6, 7
+entities, 12 animation channels, image RMSE 1.43e-3, coverage 1.0,
+0 collisions, trigger entered. Proof video narrated in Aries Drake
+Hilton's synthesized voice (Kindling, labeled synthesized), WER 0.413
+faster-whisper base.en; report in
+`proof/unified-intelligibility-report.txt`. Demo downloads unified GLB,
+level JSON, and certificate.
+
 ## Honest limits
 
 Lambert + ambient lighting model; no shadows, specular, or occlusion

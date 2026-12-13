@@ -1,0 +1,45 @@
+{
+ "total": 23.086208333333335,
+ "sentences": [
+  {
+   "text": "This voice is synthesized. It is my voice.",
+   "start": 0.4,
+   "dur": 3.211
+  },
+  {
+   "text": "One pipeline joins both updates.",
+   "start": 3.961,
+   "dur": 2.481
+  },
+  {
+   "text": "Renders go in. A scene comes out.",
+   "start": 6.792,
+   "dur": 2.2
+  },
+  {
+   "text": "That scene becomes a playable level.",
+   "start": 9.341,
+   "dur": 2.47
+  },
+  {
+   "text": "Brushes and entities build the level.",
+   "start": 12.162,
+   "dur": 2.792
+  },
+  {
+   "text": "Animation stays in the scene.",
+   "start": 15.303,
+   "dur": 2.151
+  },
+  {
+   "text": "Error is measured and certified.",
+   "start": 17.804,
+   "dur": 2.421
+  },
+  {
+   "text": "Proof first, then publish.",
+   "start": 20.575,
+   "dur": 1.561
+  }
+ ]
+}

@@ -142,3 +142,29 @@ test('BSP/entity prior: inverse level recovery, playable, animated', async () =>
   assert.ok(glbJson.animations[0].channels.length >= 6);
   assert.ok(importGLB(bundle.glb).length > 4);
 });
+
+test('unified pipeline: captures in, inverse scene + playable BSP level out', async () => {
+  const { unifiedPipeline, exportUnifiedBundle, entitiesFromScene } =
+    await import('../src/blender/index.js');
+  const captures = [[-2, 1, 1], [0, 2, 1], [2, 1.5, 1]].map(lp =>
+    syntheticCapture(48, 36, lp as any).capture);
+  const r = unifiedPipeline({ kind: 'captures', captures, times: [0, 1, 2] });
+  assert.equal(r.format, 'xr-unified-pipeline/1');
+  assert.ok(r.certificate.imageRmse < 0.01);
+  assert.ok(r.certificate.inverse && r.certificate.inverse.frames.length === 3);
+  assert.ok(r.certificate.brushes > 0 && r.certificate.bsp.leaves > 1);
+  assert.ok(r.certificate.animationChannels >= 6);
+  const classes = r.level.entities.map(e => e.classname);
+  for (const c of ['info_player_start', 'light', 'trigger_multiple', 'func_door', 'path_corner'])
+    assert.ok(classes.includes(c), c);
+  assert.ok(r.scene.objects.some(o => o.name === 'InverseRecoveredSurface'));
+  assert.ok(r.scene.objects.some(o => o.name.startsWith('Brush')));
+  const bundle = exportUnifiedBundle(r, '/tmp/unified.blend');
+  assert.equal(JSON.parse(bundle.unifiedJson).format, 'xr-unified-pipeline/1');
+  assert.ok(bundle.blenderScript.includes('InverseRecoveredSurface'));
+  const glbJson = JSON.parse(new TextDecoder().decode(
+    bundle.glb.subarray(20, 20 + new DataView(bundle.glb.buffer).getUint32(12, true))));
+  assert.ok(glbJson.animations[0].channels.length >= 6);
+  assert.ok(entitiesFromScene(r.scene).length >= 4);
+  assert.throws(() => unifiedPipeline({ kind: 'captures', captures: [] }));
+});

@@ -1,5 +1,6 @@
 import { syntheticCapture, inverseRenderExport, animateRecoveredLight,
-  exportInverseBundle, blendToScene, sampleTransform } from '../src/blender/index.js';
+  exportInverseBundle, blendToScene, sampleTransform,
+  unifiedPipeline, exportUnifiedBundle } from '../src/blender/index.js';
 
 const { capture, truth } = syntheticCapture(96, 72);
 const result = inverseRenderExport(capture);
@@ -50,3 +51,19 @@ function frame(now: number) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// Unified pipeline (v3.8.0): captures in, inverse scene + playable BSP level out.
+const caps = [[-2,1,1],[0,2,1],[2,1.5,1]].map(lp => syntheticCapture(64,48,lp as any).capture);
+const unified = unifiedPipeline({ kind: 'captures', captures: caps, times: [0,1,2] });
+const ub = exportUnifiedBundle(unified, 'unified.blend');
+const cert = unified.certificate;
+document.getElementById('unified')!.textContent =
+  `UNIFIED v3.8.0: brushes ${cert.brushes}  BSP leaves ${cert.bsp.leaves} depth ${cert.bsp.depth}\n` +
+  `entities ${cert.entities}  animation channels ${cert.animationChannels}\n` +
+  `image RMSE ${cert.imageRmse.toExponential(2)}  playable collisions ${cert.playable.collisions} trigger ${cert.playable.triggerEntered}`;
+document.getElementById('uglb')!.onclick = () =>
+  download('unified.glb', ub.glb as BlobPart, 'model/gltf-binary');
+document.getElementById('ulevel')!.onclick = () =>
+  download('unified-level.json', ub.levelJson, 'application/json');
+document.getElementById('ucert')!.onclick = () =>
+  download('unified-certificate.json', ub.unifiedJson, 'application/json');

@@ -1,0 +1,1507 @@
+{
+  "format": "xr-unified-pipeline/1",
+  "certificate": {
+    "format": "xr-unified-certificate/1",
+    "inverse": {
+      "format": "xr-inverse-certificate/1",
+      "innovation": "Temporal Inverse Keyframing with Error Certificate",
+      "frames": [
+        {
+          "time": 0,
+          "lightPosition": [
+            -2.0625,
+            0.9375,
+            1.0625
+          ],
+          "intensity": 0.9002171198985817,
+          "ambient": 0.1491232027686798,
+          "imageRmse": 0.0014259572417057132,
+          "shadingRmse": 0.003857791072408897,
+          "coverage": 1
+        },
+        {
+          "time": 1,
+          "lightPosition": [
+            0,
+            2.0625,
+            1.0625
+          ],
+          "intensity": 0.9001031702195378,
+          "ambient": 0.15014608893597997,
+          "imageRmse": 0.0007598710858719839,
+          "shadingRmse": 0.001862887879704103,
+          "coverage": 1
+        },
+        {
+          "time": 2,
+          "lightPosition": [
+            2.0625,
+            1.5,
+            1.0625
+          ],
+          "intensity": 0.8987660304335744,
+          "ambient": 0.15089745671157986,
+          "imageRmse": 0.000618727785748245,
+          "shadingRmse": 0.0020938106555704284,
+          "coverage": 1
+        }
+      ],
+      "maxImageRmse": 0.0014259572417057132,
+      "meanImageRmse": 0.000934852037775314
+    },
+    "imageRmse": 0.0014259572417057132,
+    "coverage": 1,
+    "bsp": {
+      "nodes": 127,
+      "leaves": 64,
+      "depth": 6
+    },
+    "brushes": 219,
+    "entities": 7,
+    "animationChannels": 12,
+    "duration": 4,
+    "playable": {
+      "collisions": 0,
+      "triggerEntered": true
+    }
+  },
+  "entities": [
+    {
+      "classname": "info_player_start",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "angle": 0
+      }
+    },
+    {
+      "classname": "light",
+      "origin": [
+        -2.0625,
+        0.9375,
+        1.0625
+      ],
+      "properties": {
+        "intensity": 0.9002171198985817,
+        "ambient": 0.1491232027686798
+      }
+    },
+    {
+      "classname": "trigger_multiple",
+      "origin": [
+        -0.06406688172043266,
+        0.06018098344482838,
+        -4.998597224762905
+      ],
+      "properties": {
+        "wait": 1
+      }
+    },
+    {
+      "classname": "func_door",
+      "origin": [
+        -0.06406688172043266,
+        0.06018098344482838,
+        -4.998597224762905
+      ],
+      "properties": {
+        "speed": 1,
+        "lip": 0.1
+      }
+    },
+    {
+      "classname": "path_corner",
+      "origin": [
+        -2.0625,
+        0.9375,
+        1.0625
+      ],
+      "properties": {
+        "targetname": "InverseLight_path",
+        "time": 0,
+        "index": 0
+      }
+    },
+    {
+      "classname": "path_corner",
+      "origin": [
+        0,
+        2.0625,
+        1.0625
+      ],
+      "properties": {
+        "targetname": "InverseLight_path",
+        "time": 1,
+        "index": 1
+      }
+    },
+    {
+      "classname": "path_corner",
+      "origin": [
+        2.0625,
+        1.5,
+        1.0625
+      ],
+      "properties": {
+        "targetname": "InverseLight_path",
+        "time": 2,
+        "index": 2
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "InverseRecoveredSurface",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 768
+    },
+    {
+      "name": "InverseCamera",
+      "type": "camera",
+      "keyframes": 3,
+      "vertices": 0
+    },
+    {
+      "name": "InverseLight",
+      "type": "light",
+      "keyframes": 3,
+      "vertices": 0
+    },
+    {
+      "name": "Brush0",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush1",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush2",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush3",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush4",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush5",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush6",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush7",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush8",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush9",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush10",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush11",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush12",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush13",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush14",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush15",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush16",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush17",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush18",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush19",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush20",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush21",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush22",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush23",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush24",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush25",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush26",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush27",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush28",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush29",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush30",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush31",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush32",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush33",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush34",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush35",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush36",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush37",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush38",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush39",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush40",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush41",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush42",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush43",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush44",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush45",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush46",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush47",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush48",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush49",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush50",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush51",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush52",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush53",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush54",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush55",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush56",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush57",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush58",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush59",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush60",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush61",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush62",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush63",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush64",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush65",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush66",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush67",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush68",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush69",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush70",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush71",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush72",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush73",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush74",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush75",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush76",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush77",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush78",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush79",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush80",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush81",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush82",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush83",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush84",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush85",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush86",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush87",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush88",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush89",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush90",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush91",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush92",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush93",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush94",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush95",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush96",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush97",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush98",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush99",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush100",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush101",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush102",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush103",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush104",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush105",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush106",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush107",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush108",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush109",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush110",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush111",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush112",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush113",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush114",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush115",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush116",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush117",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush118",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush119",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush120",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush121",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush122",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush123",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush124",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush125",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush126",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush127",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush128",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush129",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush130",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush131",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush132",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush133",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush134",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush135",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush136",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush137",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush138",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush139",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush140",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush141",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush142",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush143",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush144",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush145",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush146",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush147",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush148",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush149",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush150",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush151",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush152",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush153",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush154",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush155",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush156",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush157",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush158",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush159",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush160",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush161",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush162",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush163",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush164",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush165",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush166",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush167",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush168",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush169",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush170",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush171",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush172",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush173",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush174",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush175",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush176",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush177",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush178",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush179",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush180",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush181",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush182",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush183",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush184",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush185",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush186",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush187",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush188",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush189",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush190",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush191",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush192",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush193",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush194",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush195",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush196",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush197",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush198",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush199",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush200",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush201",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush202",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush203",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush204",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush205",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush206",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush207",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush208",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush209",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush210",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush211",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush212",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush213",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush214",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush215",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush216",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush217",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "Brush218",
+      "type": "mesh",
+      "keyframes": 0,
+      "vertices": 8
+    },
+    {
+      "name": "FuncDoor",
+      "type": "mesh",
+      "keyframes": 3,
+      "vertices": 8
+    },
+    {
+      "name": "LevelLight",
+      "type": "light",
+      "keyframes": 3,
+      "vertices": 0
+    },
+    {
+      "name": "PlayerSpawn",
+      "type": "camera",
+      "keyframes": 0,
+      "vertices": 0
+    }
+  ]
+}

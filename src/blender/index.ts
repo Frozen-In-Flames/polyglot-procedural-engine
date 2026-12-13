@@ -6,6 +6,7 @@ export * from './glb.js';
 export * from './bpy.js';
 export * from './inverse.js';
 export * from './bsp-inverse.js';
+export * from './unified.js';
 export { parseBlend } from './blend.js';
 import { parseBlend } from './blend.js';
 import { Scene, Vec3, makeObject, makeScene } from './scene.js';
