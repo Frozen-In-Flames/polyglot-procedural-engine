@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.14.0] - 2026-12-12
+
+### Added
+- Innovator study (`INNOVATORS.md`): Carmack/id, Sweeney/Epic, Valve,
+  Perlin, Quilez, Roosendaal/Blender, Linietsky/Godot, Unity founders,
+  Luckey, Abrash, Garriott, Will Wright, Kojima. Legal routes ranked:
+  integrate open, clean-room GPL/proprietary capabilities, expected
+  feature per innovator, honest remaining list.
+- Innovator systems (`src/innovators/`): prefab variants, modifier
+  stack, signal bus, visual logic graph, cluster LOD, adaptive
+  resolution, pose prediction, NPC schedules, virtue ledger,
+  emergence simulation, strand messages, cinematic shot planner,
+  seed share codes, domain-warped material field. Original code,
+  zero new dependencies, standalone preserved.
+
+Why: greatest-of-the-greats means absorbing every proven idea legally
+and rebuilding it as Polyglot's own, measured per release.
+
 ## [3.13.0] - 2026-12-12
 
 ### Added
