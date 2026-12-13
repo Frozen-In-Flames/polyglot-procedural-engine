@@ -1,0 +1,76 @@
+# Polyglot Procedural Engine - Meta XR Simulator actual proof runner (ue5-proof)
+# Run in elevated PowerShell on ue5-proof (Standard_D4s_v4, Windows 11, no GPU).
+# Downloads Meta XR Simulator + Khronos OpenXR SDK, compiles native OpenXR/D3D11
+# proof (WARP software rendering), records desktop video with ffmpeg gdigrab,
+# writes telemetry + Azure credit cost accounting. Recorded, not faked: if the
+# simulator refuses (no GPU), its exact error is captured in the log/video.
+$ErrorActionPreference = "Continue"
+$start = Get-Date
+$work = "C:\ppe-xrsim-proof"; New-Item -ItemType Directory -Force $work | Out-Null
+Set-Location $work
+$log = "$work\proof-log.txt"
+function Log($m){ $m | Tee-Object -FilePath $log -Append }
+Log "START $($start.ToString('o')) HOST $env:COMPUTERNAME"
+Log "GPU:"; (Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion | Out-String) | Tee-Object -FilePath $log -Append
+
+# 1. Meta XR Simulator (standalone package; Meta docs: XR_RUNTIME_JSON activation)
+if (-not (Test-Path "$work\MetaXRSimulator\meta_openxr_simulator.json")) {
+  Log "Downloading Meta XR Simulator..."
+  Invoke-WebRequest -Uri "https://npm.developer.oculus.com/com.meta.xr.simulator/-/com.meta.xr.simulator-65.0.0.tgz" -OutFile "$work\xrsim.tgz"
+  tar -xzf "$work\xrsim.tgz" -C $work
+  $simDir = Get-ChildItem -Recurse -Filter meta_openxr_simulator.json $work | Select-Object -First 1
+  if ($simDir) { Copy-Item -Recurse -Force $simDir.Directory.FullName "$work\MetaXRSimulator" }
+}
+$runtimeJson = "$work\MetaXRSimulator\meta_openxr_simulator.json"
+Log "RUNTIME_JSON $runtimeJson EXISTS $(Test-Path $runtimeJson)"
+$env:XR_RUNTIME_JSON = $runtimeJson
+
+# 2. Khronos OpenXR SDK (headers + loader)
+if (-not (Test-Path "$work\OpenXR-SDK")) {
+  Log "Downloading OpenXR SDK..."
+  Invoke-WebRequest -Uri "https://github.com/KhronosGroup/OpenXR-SDK/archive/refs/tags/release-1.0.34.zip" -OutFile "$work\openxr.zip"
+  Expand-Archive "$work\openxr.zip" -DestinationPath $work -Force
+  Rename-Item "$work\OpenXR-SDK-release-1.0.34" "$work\OpenXR-SDK"
+}
+
+# 3. Compile proof app (VS Build Tools on ue5-proof)
+$vcvars = Get-ChildItem "C:\Program Files (x86)\Microsoft Visual Studio" -Recurse -Filter vcvars64.bat -ErrorAction SilentlyContinue | Select-Object -First 1
+Log "VCVARS $($vcvars.FullName)"
+Copy-Item "$PSScriptRoot\ppe_openxr_proof.cpp" "$work\" -Force -ErrorAction SilentlyContinue
+cmd /c "`"$($vcvars.FullName)`" && cl /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+if (-not (Test-Path "$work\ppe_openxr_proof.exe")) {
+  Log "Loader not prebuilt; building OpenXR loader with CMake..."
+  cmake -S "$work\OpenXR-SDK" -B "$work\OpenXR-SDK\build" -A x64 2>&1 | Tee-Object -FilePath $log -Append
+  cmake --build "$work\OpenXR-SDK\build" --config Release --target openxr_loader 2>&1 | Tee-Object -FilePath $log -Append
+  cmd /c "`"$($vcvars.FullName)`" && cl /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+}
+Copy-Item "$work\OpenXR-SDK\build\src\loader\Release\openxr_loader.dll" $work -Force -ErrorAction SilentlyContinue
+Log "EXE_EXISTS $(Test-Path "$work\ppe_openxr_proof.exe")"
+
+# 4. Record desktop + run proof against Meta XR Simulator runtime
+$ffmpeg = (Get-Command ffmpeg -ErrorAction SilentlyContinue).Source
+if ($ffmpeg) {
+  $rec = Start-Process $ffmpeg -ArgumentList "-y -f gdigrab -framerate 15 -i desktop -t 90 -c:v libx264 -pix_fmt yuv420p `"$work\meta-xr-simulator-proof.mp4`"" -PassThru -WindowStyle Hidden
+  Log "RECORDING_PID $($rec.Id)"
+}
+Start-Sleep 2
+& "$work\ppe_openxr_proof.exe" 2>&1 | Tee-Object -FilePath $log -Append
+Log "PROOF_EXIT $LASTEXITCODE"
+Start-Sleep 3
+if ($rec) { Stop-Process -Id $rec.Id -Force -ErrorAction SilentlyContinue }
+
+# 5. Azure credit cost accounting: Standard_D4s_v4 $0.1920/hr portal rate
+$end = Get-Date; $hours = ($end - $start).TotalHours
+$cost = [math]::Round($hours * 0.1920, 4)
+$summary = [ordered]@{
+  format = "ppe-meta-xr-simulator-proof/1"; host = $env:COMPUTERNAME
+  vm = "ue5-proof Standard_D4s_v4 Windows 11 (no GPU, WARP software rendering)"
+  startedUtc = $start.ToUniversalTime().ToString('o'); endedUtc = $end.ToUniversalTime().ToString('o')
+  runtimeJson = $runtimeJson; proofExit = $LASTEXITCODE
+  azureRatePerHourUsd = 0.1920; runHours = [math]::Round($hours,4)
+  azureCreditCostUsd = $cost
+  creditNote = "Drawn from trial credit $78.24 expiring Dec 22, 2026; no pay-as-you-go. Deallocate VM after run to stop compute charges; disk/IP charges continue while allocated resources exist."
+}
+$summary | ConvertTo-Json | Tee-Object -FilePath "$work\meta-xr-simulator-proof.json"
+Log "COST_USD $cost HOURS $hours"
+Log "DONE $($end.ToString('o')) - deallocate ue5-proof now"
