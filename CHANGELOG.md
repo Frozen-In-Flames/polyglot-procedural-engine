@@ -1,5 +1,43 @@
 # Changelog
 
+## [3.21.0] - 2026-12-13
+
+### Added
+- Behavior trees and utility AI (`src/ai/behavior.ts`): sequence,
+  selector, inverter, cooldown, condition, and action nodes over a
+  blackboard with a per-tick node budget; utility scoring with linear,
+  power, logistic, step, and inverted response curves and seeded
+  tie-breaking.
+- Climate (`src/world/climate.ts`): deterministic day/night sun arc,
+  four seasons, seeded weather state machine (clear, cloud, rain,
+  storm, snow, fog) with legal-transition graph and temperature phase
+  gating, hourly forecast, and gameplay modifiers for visibility,
+  traction, and stamina drain.
+- City district generation (`src/world/citygen.ts`): seeded road grid
+  with arterial/collector/local hierarchy, connectivity-preserving
+  street pruning validated by BFS, zoning, parcels, building heights
+  by zone and center distance, landmarks, population and job counts.
+- Adaptive music director (`src/audio/director.ts`): state and
+  intensity map to slew-limited stem gains, seeded scale-constrained
+  chord progression and melodic motif generation, bar-level schedule.
+- Accessibility profiles (`src/ui/accessibility.ts`): input remapping
+  with conflict and unbound-action detection, one-handed layouts,
+  color-vision simulation and palette confusability audit, subtitle
+  cue timing from reading speed, motion/flash/shake reduction.
+- Batch demo (`demo/batch.html`): city map with zoning and roads,
+  climate sample, NPC utility choice, music stem gains, palette audit,
+  all from seed 2026.
+
+Why: hardware proof is batched after feature work by owner direction;
+this release grows the playable systems surface (NPC decisions, living
+climate, generated cities, adaptive audio, accessibility) with measured
+tests per system instead of waiting on a GPU route.
+
+Honest limits: systems are deterministic simulation and data layers;
+rendered city traversal, headset session, and hardware frame timing
+remain the post-batch hardware test. Music director emits decisions
+for a synth or sampler; it does not render audio itself.
+
 ## [3.19.0] - 2026-12-13
 
 ### Added

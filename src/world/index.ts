@@ -20,3 +20,6 @@ export {
   SAMPLE_ZONES, SAMPLE_ZONE_JSON,
   SAMPLE_ZONE_EMBER_REACH, SAMPLE_ZONE_MOTE_HOLLOW, SAMPLE_ZONE_SHIMMER_FLATS,
 } from './samples.js';
+
+export * from './climate.js';
+export * from './citygen.js';

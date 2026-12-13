@@ -27,6 +27,7 @@ export default defineConfig({
         quantum: 'demo/quantum.html',
         liveQuality: 'demo/live-quality.html',
         selfImprove: 'demo/self-improve.html',
+        batch: 'demo/batch.html',
       },
     },
   },

@@ -1,0 +1,40 @@
+{
+  "format": "ppe-batch/1",
+  "seed": 2026,
+  "city": {
+    "blocks": 80,
+    "buildings": 282,
+    "population": 19593,
+    "jobs": 37348,
+    "connected": true,
+    "reachable": 99,
+    "total": 99
+  },
+  "climate": {
+    "season": "summer",
+    "weather": "clear",
+    "temperatureC": 28.736813837164462,
+    "sunIntensity": 0.8377382799448625,
+    "visibility": 1
+  },
+  "musicFinalGains": {
+    "pad": 0.55,
+    "bass": 0.6225,
+    "arp": 0.6029999999999999,
+    "percussion": 0.40199999999999997,
+    "lead": 0.8500000000000001,
+    "texture": 0.42750000000000005
+  },
+  "palette": {
+    "vision": "deuteranopia",
+    "pairsChecked": 3,
+    "confusablePairs": [],
+    "minDistance": 0.21405203811790086
+  },
+  "tests": {
+    "total": 897,
+    "pass": 896,
+    "skipped": 1,
+    "fail": 0
+  }
+}
