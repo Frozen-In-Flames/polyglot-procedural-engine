@@ -11,6 +11,15 @@ $work = "C:\ppe-xrsim-proof"; New-Item -ItemType Directory -Force $work | Out-Nu
 Set-Location $work
 $log = "$work\proof-log.txt"
 function Log($m){ $m | Tee-Object -FilePath $log -Append }
+function Restore-ActiveRuntime {
+  if ($prevActiveRuntime) {
+    Set-ItemProperty -Path $openxrKey -Name ActiveRuntime -Value $prevActiveRuntime
+    Log "ACTIVE_RUNTIME_RESTORED $prevActiveRuntime"
+  } else {
+    Remove-ItemProperty -Path $openxrKey -Name ActiveRuntime -ErrorAction SilentlyContinue
+    Log "ACTIVE_RUNTIME_REMOVED (none before run)"
+  }
+}
 Log "START $($start.ToString('o')) HOST $env:COMPUTERNAME GRAPHICS_API $GraphicsApi"
 Log "GPU:"; (Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion | Out-String) | Tee-Object -FilePath $log -Append
 
@@ -75,15 +84,38 @@ if ($GraphicsApi -eq "Vulkan") {
   $extraLib = "`"$work\vulkan-1.lib`""
   Log "VULKAN_ICD_HINT set VK_ICD_FILENAMES to a SwiftShader/lavapipe ICD json for CPU rendering if no GPU ICD is registered"
 }
-cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" $extraInc `"$work\$srcName`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib $extraLib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
-if (-not (Test-Path "$work\ppe_openxr_proof.exe")) {
+# No stale exe: delete any previous build first, and abort on build
+# failure instead of running whatever binary an earlier run left behind
+# (a failed Vulkan compile previously fell through to the old D3D11 exe).
+Remove-Item "$work\ppe_openxr_proof.exe" -Force -ErrorAction SilentlyContinue
+if (-not $vcvars) {
+  Log "BUILD_FAILED vcvars64.bat not found"
+  Restore-ActiveRuntime
+  exit 1
+}
+if (-not (Test-Path "$work\OpenXR-SDK\build\src\loader\Release\openxr_loader.lib")) {
   Log "Loader not prebuilt; building OpenXR loader with CMake..."
   cmake -S "$work\OpenXR-SDK" -B "$work\OpenXR-SDK\build" -A x64 2>&1 | Tee-Object -FilePath $log -Append
-  cmake --build "$work\OpenXR-SDK\build" --config Release --target openxr_loader 2>&1 | Tee-Object -FilePath $log -Append
-  cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" $extraInc `"$work\$srcName`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib $extraLib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+  $cmakeExit = $LASTEXITCODE
+  if ($cmakeExit -eq 0) {
+    cmake --build "$work\OpenXR-SDK\build" --config Release --target openxr_loader 2>&1 | Tee-Object -FilePath $log -Append
+    $cmakeExit = $LASTEXITCODE
+  }
+  if ($cmakeExit -ne 0 -or -not (Test-Path "$work\OpenXR-SDK\build\src\loader\Release\openxr_loader.lib")) {
+    Log "BUILD_FAILED OpenXR loader build exit $cmakeExit"
+    Restore-ActiveRuntime
+    exit 1
+  }
+}
+cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" $extraInc `"$work\$srcName`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib $extraLib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+$buildExit = $LASTEXITCODE
+Log "BUILD_EXIT $buildExit EXE_EXISTS $(Test-Path "$work\ppe_openxr_proof.exe")"
+if ($buildExit -ne 0 -or -not (Test-Path "$work\ppe_openxr_proof.exe")) {
+  Log "BUILD_FAILED $srcName compile exit $buildExit; not running any stale exe"
+  Restore-ActiveRuntime
+  exit 1
 }
 Copy-Item "$work\OpenXR-SDK\build\src\loader\Release\openxr_loader.dll" $work -Force -ErrorAction SilentlyContinue
-Log "EXE_EXISTS $(Test-Path "$work\ppe_openxr_proof.exe")"
 
 # 4. Record desktop + run proof against Meta XR Simulator runtime
 $ffmpeg = (Get-Command ffmpeg -ErrorAction SilentlyContinue).Source
@@ -112,11 +144,5 @@ $summary = [ordered]@{
 $summary | ConvertTo-Json | Tee-Object -FilePath "$work\meta-xr-simulator-proof.json"
 Log "COST_USD $cost HOURS $hours"
 # Restore the machine ActiveRuntime to its pre-run value.
-if ($prevActiveRuntime) {
-  Set-ItemProperty -Path $openxrKey -Name ActiveRuntime -Value $prevActiveRuntime
-  Log "ACTIVE_RUNTIME_RESTORED $prevActiveRuntime"
-} else {
-  Remove-ItemProperty -Path $openxrKey -Name ActiveRuntime -ErrorAction SilentlyContinue
-  Log "ACTIVE_RUNTIME_REMOVED (none before run)"
-}
+Restore-ActiveRuntime
 Log "DONE $($end.ToString('o')) - deallocate ue5-proof now"

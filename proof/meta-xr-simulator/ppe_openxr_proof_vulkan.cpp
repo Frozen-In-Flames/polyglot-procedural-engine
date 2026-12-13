@@ -8,6 +8,12 @@
 // Same proof contract: 540 stereo frames, runtime/session/frame telemetry,
 // PROOF_COMPLETE=1 only after every frame is submitted and ended.
 #ifdef _WIN32
+// openxr_platform.h's Win32 section uses Windows types (LARGE_INTEGER,
+// HANDLE), so windows.h must come before it (measured compile failure
+// on ue5-proof, Dec 12, 2026).
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
 #define XR_USE_PLATFORM_WIN32
 #endif
 #define XR_USE_GRAPHICS_API_VULKAN
@@ -83,7 +89,9 @@ int main() {
   uint32_t len = 0;
   Check(getInstExt(instance, systemId, 0, &len, nullptr), "instance ext count");
   std::string instExtStr(len, '\0');
-  Check(getInstExt(instance, systemId, len, &len, instExtStr.data()), "instance ext");
+  // &str[0], not str.data(): the extension functions take char*, and
+  // std::string::data() is const char* before C++17 (cl defaults older).
+  Check(getInstExt(instance, systemId, len, &len, &instExtStr[0]), "instance ext");
   auto instExts = SplitExt(instExtStr.c_str());
 
   VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
@@ -117,7 +125,7 @@ int main() {
   len = 0;
   Check(getDevExt(instance, systemId, 0, &len, nullptr), "device ext count");
   std::string devExtStr(len, '\0');
-  Check(getDevExt(instance, systemId, len, &len, devExtStr.data()), "device ext");
+  Check(getDevExt(instance, systemId, len, &len, &devExtStr[0]), "device ext");
   auto devExts = SplitExt(devExtStr.c_str());
 
   float prio = 1.0f;
