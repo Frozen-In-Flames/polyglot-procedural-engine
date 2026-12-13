@@ -24,6 +24,7 @@ export default defineConfig({
         quest: 'demo/quest.html',
         studio: 'demo/studio.html',
         ceiling: 'demo/ceiling.html',
+        quantum: 'demo/quantum.html',
       },
     },
   },

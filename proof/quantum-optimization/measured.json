@@ -1,0 +1,171 @@
+{
+  "format": "ppe-quantum-optimization-proof/1",
+  "date": "2026-12-12",
+  "method": "Bayesian search (GP + expected improvement) + tunneling anneal + pattern polish on coupled energy landscape; original classical code, no IBM dependency",
+  "dims": [
+    "terrainRoughness",
+    "waterLevel",
+    "vegetationDensity",
+    "structureDensity",
+    "lightWarmth",
+    "fogDensity"
+  ],
+  "mapDims": [
+    "waterLevel",
+    "terrainRoughness"
+  ],
+  "flags": {
+    "threshold": 0.050702239372587735,
+    "optimum": {
+      "x": 0.36363636363636365,
+      "y": 0.4727272727272727,
+      "energy": 0.0007022393725877314
+    },
+    "left": {
+      "x": 0.32727272727272727,
+      "y": 0.4727272727272727
+    },
+    "right": {
+      "x": 0.4,
+      "y": 0.4727272727272727
+    },
+    "below": {
+      "x": 0.36363636363636365,
+      "y": 0.43636363636363634
+    },
+    "above": {
+      "x": 0.36363636363636365,
+      "y": 0.509090909090909
+    }
+  },
+  "rows": [
+    {
+      "seed": 2026,
+      "energy": 5.427924226189282e-7,
+      "boBest": 0.3967073629096728,
+      "evaluations": 60,
+      "annealUphill": 427,
+      "worldSeed": 1548373039,
+      "parameters": {
+        "terrainRoughness": 0.46871002268295314,
+        "waterLevel": 0.3659791472162823,
+        "vegetationDensity": 0.6128402587595169,
+        "structureDensity": 0.5829344440837162,
+        "lightWarmth": 0.25662017133394244,
+        "fogDensity": 0.3052008946002459
+      }
+    },
+    {
+      "seed": 123,
+      "energy": 0.0000011814422277358431,
+      "boBest": 0.31989273138612007,
+      "evaluations": 60,
+      "annealUphill": 464,
+      "worldSeed": 1423073055,
+      "parameters": {
+        "terrainRoughness": 0.701022831134824,
+        "waterLevel": 0.27491204113869483,
+        "vegetationDensity": 0.49680236695883817,
+        "structureDensity": 0.3118617611163527,
+        "lightWarmth": 0.4129966035022167,
+        "fogDensity": 0.7334444112221945
+      }
+    },
+    {
+      "seed": 42,
+      "energy": 0.04540753736754292,
+      "boBest": 0.49576923139670664,
+      "evaluations": 60,
+      "annealUphill": 472,
+      "worldSeed": 3258681622,
+      "parameters": {
+        "terrainRoughness": 0.5708099704824856,
+        "waterLevel": 0.46362199535020643,
+        "vegetationDensity": 0.7470831124601652,
+        "structureDensity": 0.6175095514122624,
+        "lightWarmth": 0.056525587314716255,
+        "fogDensity": 0.5170224764967338
+      }
+    },
+    {
+      "seed": 7,
+      "energy": 6.865352516401373e-7,
+      "boBest": 0.273512562416834,
+      "evaluations": 60,
+      "annealUphill": 456,
+      "worldSeed": 3861968468,
+      "parameters": {
+        "terrainRoughness": 0.15826753640018865,
+        "waterLevel": 0.193359375,
+        "vegetationDensity": 0.8338770558259448,
+        "structureDensity": 0.6393771060244415,
+        "lightWarmth": 0.5151028910841794,
+        "fogDensity": 0.4338212642329282
+      }
+    },
+    {
+      "seed": 1,
+      "energy": 3.6789023972512126e-7,
+      "boBest": 0.3969265635734911,
+      "evaluations": 60,
+      "annealUphill": 438,
+      "worldSeed": 2319279252,
+      "parameters": {
+        "terrainRoughness": 0.5890095211382032,
+        "waterLevel": 0.15188490546469083,
+        "vegetationDensity": 0.5192603714452824,
+        "structureDensity": 0.8366988712169,
+        "lightWarmth": 0.8279154139061922,
+        "fogDensity": 0.34679769264955557
+      }
+    },
+    {
+      "seed": 99,
+      "energy": 4.902802213750067e-7,
+      "boBest": 0.45818358853844365,
+      "evaluations": 60,
+      "annealUphill": 454,
+      "worldSeed": 3505260446,
+      "parameters": {
+        "terrainRoughness": 0.33231403110520913,
+        "waterLevel": 0.7133827268399532,
+        "vegetationDensity": 0.5286813121636633,
+        "structureDensity": 0.6331678751363652,
+        "lightWarmth": 0.15078125,
+        "fogDensity": 0.7221825697347988
+      }
+    },
+    {
+      "seed": 555,
+      "energy": 7.289238484228719e-7,
+      "boBest": 0.33670723671089053,
+      "evaluations": 60,
+      "annealUphill": 457,
+      "worldSeed": 4015815674,
+      "parameters": {
+        "terrainRoughness": 0.4498020194134439,
+        "waterLevel": 0.2360847217002884,
+        "vegetationDensity": 0.4827738655351575,
+        "structureDensity": 0.15473725228551785,
+        "lightWarmth": 0.45788859250664216,
+        "fogDensity": 0.5141286766089497
+      }
+    },
+    {
+      "seed": 31337,
+      "energy": 4.009102739400179e-7,
+      "boBest": 0.3980322270906481,
+      "evaluations": 60,
+      "annealUphill": 443,
+      "worldSeed": 2419379648,
+      "parameters": {
+        "terrainRoughness": 0.6361003178294748,
+        "waterLevel": 0.2949850676736097,
+        "vegetationDensity": 0.5586164730855031,
+        "structureDensity": 0.7113399613656104,
+        "lightWarmth": 0.5549644880883859,
+        "fogDensity": 0.15014299577567727
+      }
+    }
+  ]
+}

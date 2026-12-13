@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.18.0] - 2026-12-12
+
+### Added
+- Quantum-inspired optimization (`src/quantum/index.ts`, `QUANTUM.md`):
+  the AQL method (energy-landscape map, Bayesian search path, optimum
+  flags, proven on IBM Quantum hardware in AQL v2.2.0) adapted to
+  seed and world-parameter tuning as original classical code. Coupled
+  Ising-style energy landscape over six world parameters, 2D landscape
+  slice map, Gaussian-process surrogate with expected-improvement
+  acquisition, tunneling-acceptance annealer, pattern-search polish,
+  optimum flag bracketing, derived world seed, standalone SVG proof
+  render. No IBM or third-party dependency; no quantum speedup
+  claimed.
+- Live demo (`demo/quantum.html`): animated Bayesian search path over
+  the landscape with optimum flags and tuned parameters.
+- Proof artifacts (`proof/quantum-optimization/`): landscape SVG,
+  measured JSON across eight seeds, recorded search-path video.
+
+Why: world-parameter tuning is the same geometry as quantum control:
+expensive evaluations, coupled parameters, local minima. The map,
+search path, and flags transfer; the vendor runtime does not need to.
+
+Honest limits: the energy model stands in for live world-quality
+metrics; wiring it to frame cost, traversal, and visual scores is the
+next step. In six dimensions the Bayesian stage locates the basin and
+anneal plus polish close the distance.
+
 ## [3.17.1] - 2026-12-12
 
 ### Fixed
