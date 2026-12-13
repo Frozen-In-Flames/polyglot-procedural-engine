@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.16.0] - 2026-12-12
+
+### Added
+- Top-50 game company audit (`COMPANIES.md`): every company classified
+  by legal route (open, SDK terms, developer program, clean-room),
+  public surface, expected Polyglot feature, feasibility and
+  usefulness ranked. Registry is data in `src/companies/index.ts`.
+- Exporters targeting public terms: Steam depot/UGC manifest,
+  PlayFab/Xbox service manifest, Roblox Rojo project plus Luau entry,
+  WeChat mini-game manifest, Epic Online Services manifest, tabletop
+  character sheet with SRD CC-BY attribution.
+- Clean-room live-ops systems: season calendar with overlap guard,
+  deterministic experiment assignment, Elo rating, shrinking zone
+  schedule, transparent creator split with zero debt, localization
+  validator, quest graph validator, RNG fairness audit, funnel
+  metrics, crowd wave planner.
+
+Why: the same audit method applied to engines, operating systems, and
+innovators, extended to the companies themselves. Use what is public
+under its license or terms, rebuild proprietary capabilities as
+original methods, copy nothing proprietary.
+
 ## [3.15.0] - 2026-12-12
 
 ### Added
