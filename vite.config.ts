@@ -19,6 +19,7 @@ export default defineConfig({
         desktop: 'demo/desktop.html',
         blenderInverse: 'demo/blender-inverse.html',
         voice: 'demo/voice.html',
+        guide: 'demo/guide.html',
       },
     },
   },

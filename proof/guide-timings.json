@@ -1,0 +1,45 @@
+{
+ "total": 19.317583333333335,
+ "sentences": [
+  {
+   "text": "This voice is synthesized. It is my voice.",
+   "start": 0.4,
+   "dur": 3.211
+  },
+  {
+   "text": "Pick a template first.",
+   "start": 3.961,
+   "dur": 1.548
+  },
+  {
+   "text": "Steps sort by relevance.",
+   "start": 5.858,
+   "dur": 2.109
+  },
+  {
+   "text": "One next step at a time.",
+   "start": 8.317,
+   "dur": 1.589
+  },
+  {
+   "text": "World, character, voice, goal.",
+   "start": 10.256,
+   "dur": 1.694
+  },
+  {
+   "text": "Record a playthrough.",
+   "start": 12.3,
+   "dur": 1.325
+  },
+  {
+   "text": "Polish last. Then finalize.",
+   "start": 13.975,
+   "dur": 1.969
+  },
+  {
+   "text": "Advanced mode keeps full control.",
+   "start": 16.293,
+   "dur": 2.074
+  }
+ ]
+}
