@@ -21,6 +21,7 @@ All demonstrations run in the browser; no installation is required.
 - [DeadRamp Building](https://frozen-in-flames.github.io/polyglot-procedural-engine/deadramp.html): one build record from the DeadRamp Base catalog, converted by the same city converter and regenerated as a procedural district.
 - [Quantum-inspired optimization](https://frozen-in-flames.github.io/polyglot-procedural-engine/quantum.html): energy landscape, Bayesian search path, and optimum flags (v3.18.0).
 - [Live world quality optimization](https://frozen-in-flames.github.io/polyglot-procedural-engine/live-quality.html): center versus tuned generated worlds, measured for A* traversal, deterministic frame work, and visual balance (v3.19.0).
+- [NPC recursive self-improvement](https://frozen-in-flames.github.io/polyglot-procedural-engine/self-improve.html): five NPCs observe measured world metrics, propose bounded code-safe mutations, sandbox evaluation on training and held-out seeds promotes proven improvements and rolls back the rest, across walk-around, jumping, story, and sandbox templates (v3.20.0).
 
 ## Current state (v3.5.1, November 2026)
 

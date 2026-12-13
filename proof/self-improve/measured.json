@@ -1,0 +1,4883 @@
+{
+  "format": "ppe-npc-self-improvement-proof/1",
+  "seed": 2026,
+  "note": "NPC proposals sandbox-evaluated on training and held-out seeds; promotion requires improvement on both, reachable-seed count never regresses, frame in budget. Rollback is default.",
+  "templates": [
+    {
+      "template": "walk-around",
+      "promoted": true,
+      "initialEnergy": 19.88686481609168,
+      "finalEnergy": 4.134817944412224,
+      "holdoutInitialEnergy": 12.49233722857267,
+      "holdoutFinalEnergy": 1.6782400502278025,
+      "promotions": 12,
+      "rollbacks": 58,
+      "evaluations": 415,
+      "initial": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "final": [
+        0.5,
+        0.12423999999999998,
+        0.5,
+        0.5,
+        0.51,
+        0.2304666275
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 4,
+          "rollbacks": 10
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "stepSize": 0.033480783,
+          "proposals": 14,
+          "promotions": 7,
+          "rollbacks": 7
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 1,
+          "rollbacks": 13
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 17.33611341295559,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.07
+              },
+              "trainEnergy": 19.963958310743212,
+              "holdoutEnergy": 12.768992391953365,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.58 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.07
+              },
+              "trainEnergy": 17.33611341295559,
+              "holdoutEnergy": 11.484296943177759,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.07
+              },
+              "trainEnergy": 19.845175428140212,
+              "holdoutEnergy": 12.46858159086031,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.07
+              },
+              "trainEnergy": 19.53932489346053,
+              "holdoutEnergy": 12.081519805639413,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.07
+              },
+              "trainEnergy": 19.806507673234538,
+              "holdoutEnergy": 12.411980085715527,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 1,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 14.34616622365111,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 17.108632700300685,
+              "holdoutEnergy": 11.657860666997443,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.53 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.084
+              },
+              "trainEnergy": 14.34616622365111,
+              "holdoutEnergy": 10.714555018304708,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.052500000000000005
+              },
+              "trainEnergy": 17.30898672674683,
+              "holdoutEnergy": 11.45914358608216,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 17.05566226785723,
+              "holdoutEnergy": 11.155598122071567,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.052500000000000005
+              },
+              "trainEnergy": 17.264126805812733,
+              "holdoutEnergy": 11.412310336034903,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 9.16522813768832,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 14.195853811668544,
+              "holdoutEnergy": 10.827116526336406,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.45 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.1008
+              },
+              "trainEnergy": 9.16522813768832,
+              "holdoutEnergy": 6.488971631925691,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.03937500000000001
+              },
+              "trainEnergy": 14.305620165043587,
+              "holdoutEnergy": 10.714555018304708,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 14.120536079671089,
+              "holdoutEnergy": 10.458215215951626,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.03937500000000001
+              },
+              "trainEnergy": 14.285584471418966,
+              "holdoutEnergy": 10.653973266072565,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 5.013411860669466,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 9.00127686585177,
+              "holdoutEnergy": 6.582474122220942,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.34 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.12096
+              },
+              "trainEnergy": 5.013411860669466,
+              "holdoutEnergy": 2.5738709234473953,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.029531250000000005
+              },
+              "trainEnergy": 9.102338963933885,
+              "holdoutEnergy": 6.488971631925691,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 8.984718017984553,
+              "holdoutEnergy": 6.292937050424551,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.017718750000000002
+              },
+              "trainEnergy": 9.231626433226808,
+              "holdoutEnergy": 6.4347748430441785,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.86939281563041,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 4.999407367111413,
+              "holdoutEnergy": 2.6498156960943606,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.145152
+              },
+              "trainEnergy": 5.05808977434636,
+              "holdoutEnergy": 3.0070880021133655,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.022148437500000003
+              },
+              "trainEnergy": 4.963010202901938,
+              "holdoutEnergy": 2.5738709234473953,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 4.86939281563041,
+              "holdoutEnergy": 2.428451896012947,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.30 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.013289062500000002
+              },
+              "trainEnergy": 5.012742545810068,
+              "holdoutEnergy": 2.533357608660884,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.7139174313931145,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.016611328125
+              },
+              "trainEnergy": 4.85588260623479,
+              "holdoutEnergy": 2.484568458906068,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.108864
+              },
+              "trainEnergy": 4.886206939125938,
+              "holdoutEnergy": 2.6785158491206955,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.016611328125
+              },
+              "trainEnergy": 4.819194185206633,
+              "holdoutEnergy": 2.428451896012947,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.48 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.026578125000000005
+              },
+              "trainEnergy": 4.7139174313931145,
+              "holdoutEnergy": 2.2712965329011796,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.31 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.009966796875000001
+              },
+              "trainEnergy": 4.868702706947539,
+              "holdoutEnergy": 2.3998640093047725,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 6,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.552327326834139,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01245849609375
+              },
+              "trainEnergy": 4.695161970539604,
+              "holdoutEnergy": 2.310513977657465,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.081648
+              },
+              "trainEnergy": 4.699543461528033,
+              "holdoutEnergy": 2.423107010323422,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01245849609375
+              },
+              "trainEnergy": 4.673011411899612,
+              "holdoutEnergy": 2.2712965329011796,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.45 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.031893750000000005
+              },
+              "trainEnergy": 4.552327326834139,
+              "holdoutEnergy": 2.1076904536928396,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.31 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.00747509765625
+              },
+              "trainEnergy": 4.71095251031656,
+              "holdoutEnergy": 2.254103298004649,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 7,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.394390914760495,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.534558644431188,
+              "holdoutEnergy": 2.136920847132767,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.061236
+              },
+              "trainEnergy": 4.527477199141103,
+              "holdoutEnergy": 2.1935074364850666,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.519915119755875,
+              "holdoutEnergy": 2.1076904536928396,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.42 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.03827250000000001
+              },
+              "trainEnergy": 4.394390914760495,
+              "holdoutEnergy": 1.9473348720399568,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.32 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 4.550946915758121,
+              "holdoutEnergy": 2.0989764426923925,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 8,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.256666487563982,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.375333346676885,
+              "holdoutEnergy": 1.9755533062250672,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.045926999999999996
+              },
+              "trainEnergy": 4.366987316599082,
+              "holdoutEnergy": 1.9889727035980052,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.362219904166606,
+              "holdoutEnergy": 1.9473348720399568,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.38 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.04592700000000001
+              },
+              "trainEnergy": 4.256666487563982,
+              "holdoutEnergy": 1.8067074413483577,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.32 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 4.393884356286533,
+              "holdoutEnergy": 1.939158326403594,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 9,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.165988119828445,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.236062256663581,
+              "holdoutEnergy": 1.8337115244276876,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.03444525
+              },
+              "trainEnergy": 4.232277676910851,
+              "holdoutEnergy": 1.8395571579648986,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.224784912751343,
+              "holdoutEnergy": 1.8067074413483577,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.34 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.05511240000000001
+              },
+              "trainEnergy": 4.165988119828445,
+              "holdoutEnergy": 1.7125454694187168,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 4.257208552212486,
+              "holdoutEnergy": 1.7991758541488958,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 10,
+          "promotedNpcId": null,
+          "energyAfter": 4.165988119828445,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.143527893547893,
+              "holdoutEnergy": 1.73809233117111,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.025833937499999998
+              },
+              "trainEnergy": 4.148811693614868,
+              "holdoutEnergy": 1.7293768551222395,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.134453867953305,
+              "holdoutEnergy": 1.7125454694187168,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.28 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.06613488000000001
+              },
+              "trainEnergy": 4.164585039202201,
+              "holdoutEnergy": 1.7069620637595488,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 4.167788532223908,
+              "holdoutEnergy": 1.7057878323435358,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 11,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.153950597473448,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.143527893547893,
+              "holdoutEnergy": 1.73809233117111,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.019375453124999997
+              },
+              "trainEnergy": 4.153147096617167,
+              "holdoutEnergy": 1.724079988667889,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.134453867953305,
+              "holdoutEnergy": 1.7125454694187168,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.28 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.049601160000000005
+              },
+              "trainEnergy": 4.153950597473448,
+              "holdoutEnergy": 1.697372703289027,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 4.167788532223908,
+              "holdoutEnergy": 1.7057878323435358,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 12,
+          "promotedNpcId": "npc-director",
+          "energyAfter": 4.134817944412224,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.1298199753507605,
+              "holdoutEnergy": 1.7216080658471766,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.014531589843749998
+              },
+              "trainEnergy": 4.1448582616575225,
+              "holdoutEnergy": 1.705491422645915,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.1227289362420585,
+              "holdoutEnergy": 1.697372703289027,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.23 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": 0.059521392000000006
+              },
+              "trainEnergy": 4.17630497685687,
+              "holdoutEnergy": 1.7234893752020806,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.134817944412224,
+              "holdoutEnergy": 1.6782400502278025,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            }
+          ]
+        },
+        {
+          "generation": 13,
+          "promotedNpcId": null,
+          "energyAfter": 4.134817944412224,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.110687322289537,
+              "holdoutEnergy": 1.7024754127859525,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.010898692382812498
+              },
+              "trainEnergy": 4.1287829611025915,
+              "holdoutEnergy": 1.6810802329638255,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.103596283180834,
+              "holdoutEnergy": 1.6782400502278025,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.23 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": 0.044641044000000005
+              },
+              "trainEnergy": 4.142685707322687,
+              "holdoutEnergy": 1.688929532535489,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.35 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.0072
+              },
+              "trainEnergy": 4.138768529873584,
+              "holdoutEnergy": 1.665311476806073,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template": "jumping",
+      "promoted": true,
+      "initialEnergy": 24.583356379209594,
+      "finalEnergy": 2.75624121448314,
+      "holdoutInitialEnergy": 15.99286171795562,
+      "holdoutFinalEnergy": 3.1127892563647093,
+      "promotions": 14,
+      "rollbacks": 56,
+      "evaluations": 425,
+      "initial": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "final": [
+        0.5,
+        0,
+        0.5,
+        0.51,
+        0.5,
+        0.22592828862500008
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "stepSize": 0.013078430859375,
+          "proposals": 14,
+          "promotions": 5,
+          "rollbacks": 9
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "stepSize": 0.012,
+          "proposals": 14,
+          "promotions": 1,
+          "rollbacks": 13
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "stepSize": 0.053569252799999995,
+          "proposals": 14,
+          "promotions": 8,
+          "rollbacks": 6
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 21.701101069823505,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.07
+              },
+              "trainEnergy": 24.771380405373435,
+              "holdoutEnergy": 16.40939926845677,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.58 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.07
+              },
+              "trainEnergy": 21.701101069823505,
+              "holdoutEnergy": 14.59064662787321,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.07
+              },
+              "trainEnergy": 24.507597980841464,
+              "holdoutEnergy": 15.954320923993262,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.07
+              },
+              "trainEnergy": 24.19101645657845,
+              "holdoutEnergy": 15.537244295022363,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.40 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.042
+              },
+              "trainEnergy": 24.436940246096388,
+              "holdoutEnergy": 15.705921522759574,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 1,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 18.233526927394024,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 21.520525673401263,
+              "holdoutEnergy": 14.845247991541052,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.53 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.084
+              },
+              "trainEnergy": 18.233526927394024,
+              "holdoutEnergy": 13.338844156125159,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.052500000000000005
+              },
+              "trainEnergy": 21.649189227364744,
+              "holdoutEnergy": 14.550708114527612,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 21.387049924725137,
+              "holdoutEnergy": 14.228347806767019,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.38 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.0315
+              },
+              "trainEnergy": 21.636584917200718,
+              "holdoutEnergy": 14.468780310365513,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 12.4453492580979,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 18.107190799594466,
+              "holdoutEnergy": 13.475334011829531,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.45 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.1008
+              },
+              "trainEnergy": 12.4453492580979,
+              "holdoutEnergy": 8.632201199433643,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.03937500000000001
+              },
+              "trainEnergy": 18.163410556286504,
+              "holdoutEnergy": 13.338844156125159,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 17.982696783414003,
+              "holdoutEnergy": 13.057304353772079,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.36 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.023625000000000004
+              },
+              "trainEnergy": 18.309653452462882,
+              "holdoutEnergy": 13.25884069800604,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 7.578458111287382,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 12.25266874048299,
+              "holdoutEnergy": 8.744589730337509,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.34 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.12096
+              },
+              "trainEnergy": 7.578458111287382,
+              "holdoutEnergy": 4.167510647205347,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.029531250000000005
+              },
+              "trainEnergy": 12.343605917676799,
+              "holdoutEnergy": 8.632201199433643,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 12.245939138394133,
+              "holdoutEnergy": 8.417266617932503,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.017718750000000002
+              },
+              "trainEnergy": 12.52123972772164,
+              "holdoutEnergy": 8.569841498643706,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 3.8114098765425357,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 7.518943292524111,
+              "holdoutEnergy": 4.26046355223792,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.24 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.145152
+              },
+              "trainEnergy": 3.8114098765425357,
+              "holdoutEnergy": 4.141161797924781,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.022148437500000003
+              },
+              "trainEnergy": 7.4990590576865195,
+              "holdoutEnergy": 4.167510647205347,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 7.4202640662483255,
+              "holdoutEnergy": 4.007916619770899,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.30 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.013289062500000002
+              },
+              "trainEnergy": 7.59087303634714,
+              "holdoutEnergy": 4.136524683930712,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 3.6938163357632745,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.0083056640625
+              },
+              "trainEnergy": 3.788675394383462,
+              "holdoutEnergy": 4.093638601615418,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.1741824
+              },
+              "trainEnergy": 4.426437116490981,
+              "holdoutEnergy": 4.460492606266988,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.016611328125
+              },
+              "trainEnergy": 3.723554366630181,
+              "holdoutEnergy": 4.120983764814232,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.016611328125
+              },
+              "trainEnergy": 3.6938163357632745,
+              "holdoutEnergy": 4.022746676110693,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.009966796875000001
+              },
+              "trainEnergy": 3.784833447252341,
+              "holdoutEnergy": 4.083811249127228,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 6,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 3.562462038596044,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006229248046875
+              },
+              "trainEnergy": 3.673342718403213,
+              "holdoutEnergy": 3.990065544828076,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.1306368
+              },
+              "trainEnergy": 4.0809371607415885,
+              "holdoutEnergy": 4.166386618826006,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01245849609375
+              },
+              "trainEnergy": 3.619682674986151,
+              "holdoutEnergy": 4.002590056040306,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.48 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.019933593750000003
+              },
+              "trainEnergy": 3.562462038596044,
+              "holdoutEnergy": 3.890406481701673,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.00747509765625
+              },
+              "trainEnergy": 3.669594168678806,
+              "holdoutEnergy": 3.979218653520397,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 7,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 3.4188883325411203,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.005
+              },
+              "trainEnergy": 3.5466993494760914,
+              "holdoutEnergy": 3.865453360817268,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.0979776
+              },
+              "trainEnergy": 3.8205378985660734,
+              "holdoutEnergy": 3.9409105864009986,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 3.500856973294868,
+              "holdoutEnergy": 3.870275557279479,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.46 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.023920312500000002
+              },
+              "trainEnergy": 3.4188883325411203,
+              "holdoutEnergy": 3.7456496989565995,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 3.543186832930276,
+              "holdoutEnergy": 3.8589079147647536,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 8,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 3.2668339740610945,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.005
+              },
+              "trainEnergy": 3.4034621992042826,
+              "holdoutEnergy": 3.720991900494245,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.0734832
+              },
+              "trainEnergy": 3.5945871158423035,
+              "holdoutEnergy": 3.7672319987246254,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 3.357427162869827,
+              "holdoutEnergy": 3.725549609312237,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.44 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.028704375
+              },
+              "trainEnergy": 3.2668339740610945,
+              "holdoutEnergy": 3.5921756484483947,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.35 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 3.4000085369489015,
+              "holdoutEnergy": 3.714476769612955,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 9,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 3.1135058317367346,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.005
+              },
+              "trainEnergy": 3.2518117076639945,
+              "holdoutEnergy": 3.5678722368924998,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.0551124
+              },
+              "trainEnergy": 3.39560668412221,
+              "holdoutEnergy": 3.5919200228679093,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 3.2055454791456603,
+              "holdoutEnergy": 3.572112560537431,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.41 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.03444525
+              },
+              "trainEnergy": 3.1135058317367346,
+              "holdoutEnergy": 3.4371438756902197,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.35 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 3.2484286705571357,
+              "holdoutEnergy": 3.561393484216681,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 10,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 2.971469467453909,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.005
+              },
+              "trainEnergy": 3.0989682056673207,
+              "holdoutEnergy": 3.4132657284220764,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.0413343
+              },
+              "trainEnergy": 3.2069787392506073,
+              "holdoutEnergy": 3.428044619900137,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 3.0524245465283317,
+              "holdoutEnergy": 3.4171251898593344,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.38 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.0413343
+              },
+              "trainEnergy": 2.971469467453909,
+              "holdoutEnergy": 3.293063154886817,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.36 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 3.0956699187386882,
+              "holdoutEnergy": 3.406830629592822,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 11,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 2.861444495683744,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.005
+              },
+              "trainEnergy": 2.957513409777718,
+              "holdoutEnergy": 3.2696953247639757,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.031000725
+              },
+              "trainEnergy": 3.0224264719564524,
+              "holdoutEnergy": 3.2782554344947883,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 2.910636833893943,
+              "holdoutEnergy": 3.273097751552025,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.34 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.04960116
+              },
+              "trainEnergy": 2.861444495683744,
+              "holdoutEnergy": 3.1805849552919585,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.37 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 2.954316823062957,
+              "holdoutEnergy": 3.2633126105505985,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 12,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 2.81641740769123,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.005
+              },
+              "trainEnergy": 2.8481863200794204,
+              "holdoutEnergy": 3.15782950574348,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.023250543749999998
+              },
+              "trainEnergy": 2.896829919376845,
+              "holdoutEnergy": 3.1649227779662357,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 2.800910244101903,
+              "holdoutEnergy": 3.1606834909524792,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.05952139199999999
+              },
+              "trainEnergy": 2.81641740769123,
+              "holdoutEnergy": 3.132613993909813,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.37 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 2.8451117736213063,
+              "holdoutEnergy": 3.1515096530691555,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 13,
+          "promotedNpcId": "npc-builder",
+          "energyAfter": 2.75624121448314,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal clean, probe more relief",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.005
+              },
+              "trainEnergy": 2.8039966905731473,
+              "holdoutEnergy": 3.11059340105057,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.29 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": -0.0174379078125
+              },
+              "trainEnergy": 2.842027696808371,
+              "holdoutEnergy": 3.116216476490111,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.12",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 2.75624121448314,
+              "holdoutEnergy": 3.1127892563647093,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.23 vs target 0.28",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": 0.07142567039999999
+              },
+              "trainEnergy": 2.8818393809649394,
+              "holdoutEnergy": 3.201568615251081,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.38 vs target 0.5",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 2.8010685924230088,
+              "holdoutEnergy": 3.1043489822231085,
+              "reachableSeeds": 5,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template": "story",
+      "promoted": true,
+      "initialEnergy": 20.77864655109452,
+      "finalEnergy": 4.519662158342356,
+      "holdoutInitialEnergy": 13.182863942333023,
+      "holdoutFinalEnergy": 2.215773233194842,
+      "promotions": 14,
+      "rollbacks": 56,
+      "evaluations": 425,
+      "initial": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "final": [
+        0.5,
+        0.10004799999999997,
+        0.62096,
+        0.5,
+        0.5604652343750001,
+        0.40070079999999997
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "stepSize": 0.013078430859375,
+          "proposals": 14,
+          "promotions": 5,
+          "rollbacks": 9
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "stepSize": 0.02985984,
+          "proposals": 14,
+          "promotions": 6,
+          "rollbacks": 8
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 3,
+          "rollbacks": 11
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 18.15827356592718,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.07
+              },
+              "trainEnergy": 20.90255866436679,
+              "holdoutEnergy": 13.514964449664571,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.58 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.07
+              },
+              "trainEnergy": 18.15827356592718,
+              "holdoutEnergy": 12.118117113969364,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.07
+              },
+              "trainEnergy": 20.737215952205556,
+              "holdoutEnergy": 13.16010806048004,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.07
+              },
+              "trainEnergy": 20.622992342749086,
+              "holdoutEnergy": 12.963932233685481,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.07
+              },
+              "trainEnergy": 20.51971797966595,
+              "holdoutEnergy": 12.923935370904452,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 1,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 15.079557659174782,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 17.955262763992767,
+              "holdoutEnergy": 12.330673778806876,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.53 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.084
+              },
+              "trainEnergy": 15.079557659174782,
+              "holdoutEnergy": 11.238570501596312,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.052500000000000005
+              },
+              "trainEnergy": 18.133504464353834,
+              "holdoutEnergy": 12.09396351273314,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 18.0217367065431,
+              "holdoutEnergy": 11.933332578577456,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.052500000000000005
+              },
+              "trainEnergy": 17.952358387355748,
+              "holdoutEnergy": 11.912201935397935,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 9.802519312795324,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 14.94631965230455,
+              "holdoutEnergy": 11.372251456901846,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.45 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.1008
+              },
+              "trainEnergy": 9.802519312795324,
+              "holdoutEnergy": 6.8632471249829194,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.03937500000000001
+              },
+              "trainEnergy": 15.041011112286009,
+              "holdoutEnergy": 11.238570501596312,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 14.961863229480471,
+              "holdoutEnergy": 11.090166413528944,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.03937500000000001
+              },
+              "trainEnergy": 14.918529478371207,
+              "holdoutEnergy": 11.077542320792741,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 9.409790428081264,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 9.645565722757093,
+              "holdoutEnergy": 6.972296151207479,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.22 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.12096
+              },
+              "trainEnergy": 9.409790428081264,
+              "holdoutEnergy": 6.566186388263916,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.029531250000000005
+              },
+              "trainEnergy": 9.73953085518672,
+              "holdoutEnergy": 6.8632471249829194,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 9.702960978805843,
+              "holdoutEnergy": 6.748164329196067,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.029531250000000005
+              },
+              "trainEnergy": 9.678040291450456,
+              "holdoutEnergy": 6.738768103638053,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 5.018839545536402,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 9.339363058811102,
+              "holdoutEnergy": 6.64342687237562,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.34 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.145152
+              },
+              "trainEnergy": 5.018839545536402,
+              "holdoutEnergy": 2.7066491264257753,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.022148437500000003
+              },
+              "trainEnergy": 9.360317779105422,
+              "holdoutEnergy": 6.566186388263916,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 9.330812242591595,
+              "holdoutEnergy": 6.480596127788522,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.022148437500000003
+              },
+              "trainEnergy": 9.314345476342632,
+              "holdoutEnergy": 6.470741436525286,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "promotedNpcId": "npc-director",
+          "energyAfter": 4.946082633509316,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.016611328125
+              },
+              "trainEnergy": 5.020812597422766,
+              "holdoutEnergy": 2.772604283894146,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.1741824
+              },
+              "trainEnergy": 5.035807750399422,
+              "holdoutEnergy": 3.4725666202650136,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.016611328125
+              },
+              "trainEnergy": 4.969372208037352,
+              "holdoutEnergy": 2.7066491264257753,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.016611328125
+              },
+              "trainEnergy": 4.955580629674308,
+              "holdoutEnergy": 2.644778931118821,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.016611328125
+              },
+              "trainEnergy": 4.946082633509316,
+              "holdoutEnergy": 2.6338922143986894,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            }
+          ]
+        },
+        {
+          "generation": 6,
+          "promotedNpcId": "npc-director",
+          "energyAfter": 4.8680660690038735,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01245849609375
+              },
+              "trainEnergy": 4.950573129681436,
+              "holdoutEnergy": 2.6797391794851113,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.1306368
+              },
+              "trainEnergy": 4.901534338439329,
+              "holdoutEnergy": 3.129725815043377,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01245849609375
+              },
+              "trainEnergy": 4.905886350671213,
+              "holdoutEnergy": 2.6338922143986894,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.01245849609375
+              },
+              "trainEnergy": 4.897945410265593,
+              "holdoutEnergy": 2.5867965315713217,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.52 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.019933593750000003
+              },
+              "trainEnergy": 4.8680660690038735,
+              "holdoutEnergy": 2.555875649893248,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            }
+          ]
+        },
+        {
+          "generation": 7,
+          "promotedNpcId": "npc-director",
+          "energyAfter": 4.787826282692317,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.8742849631967,
+              "holdoutEnergy": 2.593572677991986,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.0979776
+              },
+              "trainEnergy": 4.798168974049523,
+              "holdoutEnergy": 2.889465293837511,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.835102583406226,
+              "holdoutEnergy": 2.555875649893248,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.8290986818847985,
+              "holdoutEnergy": 2.5177442709155375,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.54 vs target 0.68",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.023920312500000002
+              },
+              "trainEnergy": 4.787826282692317,
+              "holdoutEnergy": 2.4756358635816893,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            }
+          ]
+        },
+        {
+          "generation": 8,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.74885889557324,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.794045176885141,
+              "holdoutEnergy": 2.5133328916804283,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.0734832
+              },
+              "trainEnergy": 4.7127183169669,
+              "holdoutEnergy": 2.7092414973225134,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.754862797094668,
+              "holdoutEnergy": 2.4756358635816893,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.74885889557324,
+              "holdoutEnergy": 2.4375044846039793,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.46",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.017222625
+              },
+              "trainEnergy": 4.781769562764712,
+              "holdoutEnergy": 2.409823921930153,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 9,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.7056343379691254,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.75487565970343,
+              "holdoutEnergy": 2.475001556851346,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.0551124
+              },
+              "trainEnergy": 4.683674410817396,
+              "holdoutEnergy": 2.592983250561907,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.715946972475591,
+              "holdoutEnergy": 2.4375044846039793,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.49 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.012
+              },
+              "trainEnergy": 4.7056343379691254,
+              "holdoutEnergy": 2.395283136769503,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.46",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.012916968749999999
+              },
+              "trainEnergy": 4.7491627304062485,
+              "holdoutEnergy": 2.3905410092189445,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 10,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.658857150836023,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.711408546024152,
+              "holdoutEnergy": 2.432540261995224,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.0413343
+              },
+              "trainEnergy": 4.650722536166268,
+              "holdoutEnergy": 2.506595415731531,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.672784289871476,
+              "holdoutEnergy": 2.395283136769503,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.48 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.0144
+              },
+              "trainEnergy": 4.658857150836023,
+              "holdoutEnergy": 2.3497098013599675,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.46",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.009687726562499999
+              },
+              "trainEnergy": 4.70424697831479,
+              "holdoutEnergy": 2.3598596183777536,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 11,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.610057412344545,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.664340291600854,
+              "holdoutEnergy": 2.386678990159714,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.031000725
+              },
+              "trainEnergy": 4.615094767005861,
+              "holdoutEnergy": 2.425345981375015,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.626081352738374,
+              "holdoutEnergy": 2.3497098013599675,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.46 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.01728
+              },
+              "trainEnergy": 4.610057412344545,
+              "holdoutEnergy": 2.30235468493677,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.46",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.007265794921874999
+              },
+              "trainEnergy": 4.66177984039949,
+              "holdoutEnergy": 2.3221729091632803,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 12,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.562057082093044,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.615191272361142,
+              "holdoutEnergy": 2.3389783500253474,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.023250543749999998
+              },
+              "trainEnergy": 4.579537234016391,
+              "holdoutEnergy": 2.3590817727035165,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.577370714246896,
+              "holdoutEnergy": 2.30235468493677,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.45 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.020736
+              },
+              "trainEnergy": 4.562057082093044,
+              "holdoutEnergy": 2.2560879011672066,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.46",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 4.611777531054636,
+              "holdoutEnergy": 2.279029954915239,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 13,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 4.519662158342356,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 4.566771805211761,
+              "holdoutEnergy": 2.2922969378023796,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.33 vs target 0.34",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.0174379078125
+              },
+              "trainEnergy": 4.54077452043419,
+              "holdoutEnergy": 2.2960298767435074,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.08",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 4.529477303995395,
+              "holdoutEnergy": 2.2560879011672066,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.43 vs target 0.4",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.0248832
+              },
+              "trainEnergy": 4.519662158342356,
+              "holdoutEnergy": 2.215773233194842,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.46",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 4.5640130532182175,
+              "holdoutEnergy": 2.233098919311189,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template": "sandbox",
+      "promoted": true,
+      "initialEnergy": 23.055335133906308,
+      "finalEnergy": 6.0888001526539,
+      "holdoutInitialEnergy": 15.348510996908127,
+      "holdoutFinalEnergy": 3.5209874827954524,
+      "promotions": 14,
+      "rollbacks": 56,
+      "evaluations": 425,
+      "initial": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "final": [
+        0.5,
+        0.12423999999999998,
+        0.542625996875,
+        0.5,
+        0.5,
+        0.16929186349999997
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "stepSize": 0.020925489374999995,
+          "proposals": 14,
+          "promotions": 6,
+          "rollbacks": 8
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "stepSize": 0.0535692528,
+          "proposals": 14,
+          "promotions": 8,
+          "rollbacks": 6
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "stepSize": 0.01,
+          "proposals": 14,
+          "promotions": 0,
+          "rollbacks": 14
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 20.409979238582718,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.07
+              },
+              "trainEnergy": 23.121238849912004,
+              "holdoutEnergy": 15.629743797007574,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.58 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.07
+              },
+              "trainEnergy": 20.409979238582718,
+              "holdoutEnergy": 14.248917977138218,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.07
+              },
+              "trainEnergy": 22.97295564178817,
+              "holdoutEnergy": 15.30797069122702,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.07
+              },
+              "trainEnergy": 22.564938068418012,
+              "holdoutEnergy": 14.79483643111773,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.07
+              },
+              "trainEnergy": 22.974977991049162,
+              "holdoutEnergy": 15.268153854050984,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 1,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 17.313220525840737,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 20.16825698946948,
+              "holdoutEnergy": 14.422481700957903,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.53 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.084
+              },
+              "trainEnergy": 17.313220525840737,
+              "holdoutEnergy": 13.384571560077667,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.052500000000000005
+              },
+              "trainEnergy": 20.355386732061458,
+              "holdoutEnergy": 14.206979952073869,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.052500000000000005
+              },
+              "trainEnergy": 20.022385236341496,
+              "holdoutEnergy": 13.813076298889168,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.052500000000000005
+              },
+              "trainEnergy": 20.337992631439857,
+              "holdoutEnergy": 14.176931369995362,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 11.989867075294612,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 17.15070108260817,
+              "holdoutEnergy": 13.491029552484365,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.45 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.1008
+              },
+              "trainEnergy": 11.989867075294612,
+              "holdoutEnergy": 9.050650771354901,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.03937500000000001
+              },
+              "trainEnergy": 17.239105131295712,
+              "holdoutEnergy": 13.384571560077667,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.03937500000000001
+              },
+              "trainEnergy": 17.00723323900357,
+              "holdoutEnergy": 13.047874614867442,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.03937500000000001
+              },
+              "trainEnergy": 17.252638773608595,
+              "holdoutEnergy": 13.323989807845525,
+              "reachableSeeds": 0,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 7.639686540463259,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 11.809639761791397,
+              "holdoutEnergy": 9.141101503837652,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: water 0.34 vs target 0.22",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "waterLevel",
+                "index": 1,
+                "delta": -0.12096
+              },
+              "trainEnergy": 7.639686540463259,
+              "holdoutEnergy": 5.0378938128766055,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.029531250000000005
+              },
+              "trainEnergy": 11.880184281748512,
+              "holdoutEnergy": 9.050650771354901,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.029531250000000005
+              },
+              "trainEnergy": 11.749089098447989,
+              "holdoutEnergy": 8.794348332710904,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.017718750000000002
+              },
+              "trainEnergy": 12.068472402083101,
+              "holdoutEnergy": 8.999505740285889,
+              "reachableSeeds": 2,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 7.450466602567059,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 7.593129963571873,
+              "holdoutEnergy": 5.106209190992322,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.145152
+              },
+              "trainEnergy": 7.452430860390153,
+              "holdoutEnergy": 5.150676321230076,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.022148437500000003
+              },
+              "trainEnergy": 7.553681041549898,
+              "holdoutEnergy": 5.0378938128766055,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.50 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.022148437500000003
+              },
+              "trainEnergy": 7.450466602567059,
+              "holdoutEnergy": 4.847273892585013,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.30 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.013289062500000002
+              },
+              "trainEnergy": 7.645120741228861,
+              "holdoutEnergy": 5.011113408246345,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 7.240750146901193,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.016611328125
+              },
+              "trainEnergy": 7.41254233067144,
+              "holdoutEnergy": 4.895761060946885,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.108864
+              },
+              "trainEnergy": 7.2811234995000875,
+              "holdoutEnergy": 4.856248978505263,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.016611328125
+              },
+              "trainEnergy": 7.36466413099745,
+              "holdoutEnergy": 4.847273892585013,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.48 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.026578125000000005
+              },
+              "trainEnergy": 7.240750146901193,
+              "holdoutEnergy": 4.635877458044675,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.31 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.009966796875000001
+              },
+              "trainEnergy": 7.4548627569050225,
+              "holdoutEnergy": 4.82936715822059,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 6,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 7.014070756627933,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01245849609375
+              },
+              "trainEnergy": 7.202666886568515,
+              "holdoutEnergy": 4.668991387175961,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.081648
+              },
+              "trainEnergy": 7.09311608589028,
+              "holdoutEnergy": 4.603056587810668,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01245849609375
+              },
+              "trainEnergy": 7.170343801886857,
+              "holdoutEnergy": 4.635877458044675,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.45 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.031893750000000005
+              },
+              "trainEnergy": 7.014070756627933,
+              "holdoutEnergy": 4.407182093122049,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.31 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.00747509765625
+              },
+              "trainEnergy": 7.241854236241306,
+              "holdoutEnergy": 4.629365375491895,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 7,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 6.778027201697145,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 6.980026032558314,
+              "holdoutEnergy": 4.431834849843227,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.061236
+              },
+              "trainEnergy": 6.8905471263307305,
+              "holdoutEnergy": 4.357195853258027,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.958261739653834,
+              "holdoutEnergy": 4.407182093122049,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.42 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.03827250000000001
+              },
+              "trainEnergy": 6.778027201697145,
+              "holdoutEnergy": 4.168719368612024,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.32 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 7.014724850760248,
+              "holdoutEnergy": 4.407623355559103,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 8,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 6.546574203072061,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 6.742693591946868,
+              "holdoutEnergy": 4.192360166078384,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.045926999999999996
+              },
+              "trainEnergy": 6.677381416035732,
+              "holdoutEnergy": 4.120330344701323,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.722459381207422,
+              "holdoutEnergy": 4.168719368612024,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.38 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.04592700000000001
+              },
+              "trainEnergy": 6.546574203072061,
+              "holdoutEnergy": 3.934363366491854,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.32 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 6.779555148431517,
+              "holdoutEnergy": 4.169698096413161,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 9,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 6.343421549622239,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 6.509693930504992,
+              "holdoutEnergy": 3.9567898128524335,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.03444525
+              },
+              "trainEnergy": 6.4692882570022645,
+              "holdoutEnergy": 3.890919137795895,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.4912958183635885,
+              "holdoutEnergy": 3.934363366491854,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.34 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.05511240000000001
+              },
+              "trainEnergy": 6.343421549622239,
+              "holdoutEnergy": 3.7277271088479274,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.33 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 6.5491507729289,
+              "holdoutEnergy": 3.935987052729892,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 10,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 6.207049326138851,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 6.304685281675019,
+              "holdoutEnergy": 3.74869633388157,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.025833937499999998
+              },
+              "trainEnergy": 6.292675787471161,
+              "holdoutEnergy": 3.69573036955145,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.2884904878512655,
+              "holdoutEnergy": 3.7277271088479274,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.28 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.06613488000000001
+              },
+              "trainEnergy": 6.207049326138851,
+              "holdoutEnergy": 3.5871745603316163,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: contrast 0.34 vs target 0.42",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": 0.006
+              },
+              "trainEnergy": 6.347256467226035,
+              "holdoutEnergy": 3.7301247452102464,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 11,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 6.17031892595674,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 6.166085863735453,
+              "holdoutEnergy": 3.6063951197729347,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.25 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.019375453124999997
+              },
+              "trainEnergy": 6.17031892595674,
+              "holdoutEnergy": 3.561982973487038,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.152535051892879,
+              "holdoutEnergy": 3.5871745603316163,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.21 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.07936185600000001
+              },
+              "trainEnergy": 6.198074441304005,
+              "holdoutEnergy": 3.5731832854572603,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.187916673077627,
+              "holdoutEnergy": 3.5680419072703917,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 12,
+          "promotedNpcId": "npc-gardener",
+          "energyAfter": 6.11509651220112,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 6.130162567953049,
+              "holdoutEnergy": 3.582331338268536,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.26 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.023250543749999995
+              },
+              "trainEnergy": 6.11509651220112,
+              "holdoutEnergy": 3.5473945483386453,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.115622778071342,
+              "holdoutEnergy": 3.561982973487038,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.21 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.059521392000000006
+              },
+              "trainEnergy": 6.147325746848253,
+              "holdoutEnergy": 3.5369495921226695,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.151186272895515,
+              "holdoutEnergy": 3.5428503204258135,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        },
+        {
+          "generation": 13,
+          "promotedNpcId": "npc-renderer",
+          "energyAfter": 6.0888001526539,
+          "proposals": [
+            {
+              "npcId": "npc-scout",
+              "rationale": "scout: traversal penalty, lower terrain roughness",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "terrainRoughness",
+                "index": 0,
+                "delta": -0.01
+              },
+              "trainEnergy": 6.07906559209944,
+              "holdoutEnergy": 3.569175736756095,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-gardener",
+              "rationale": "gardener: vegetation 0.28 vs target 0.32",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "vegetationDensity",
+                "index": 2,
+                "delta": 0.027900652499999994
+              },
+              "trainEnergy": 6.06787488251418,
+              "holdoutEnergy": 3.5601859264423057,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-builder",
+              "rationale": "builder: structures 0.00 vs target 0.14",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "structureDensity",
+                "index": 3,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.059943814989143,
+              "holdoutEnergy": 3.5473945483386453,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            },
+            {
+              "npcId": "npc-renderer",
+              "rationale": "renderer: fog 0.21 vs target 0.2",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "fogDensity",
+                "index": 5,
+                "delta": -0.044641044000000005
+              },
+              "trainEnergy": 6.0888001526539,
+              "holdoutEnergy": 3.5209874827954524,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "promoted"
+            },
+            {
+              "npcId": "npc-director",
+              "rationale": "director: warmth 0.50 vs target 0.58",
+              "mutation": {
+                "kind": "parameter",
+                "parameter": "lightWarmth",
+                "index": 4,
+                "delta": 0.01
+              },
+              "trainEnergy": 6.0959638591398955,
+              "holdoutEnergy": 3.5282618952774207,
+              "reachableSeeds": 4,
+              "totalSeeds": 5,
+              "verdict": "rolled-back"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -26,6 +26,7 @@ export default defineConfig({
         ceiling: 'demo/ceiling.html',
         quantum: 'demo/quantum.html',
         liveQuality: 'demo/live-quality.html',
+        selfImprove: 'demo/self-improve.html',
       },
     },
   },
