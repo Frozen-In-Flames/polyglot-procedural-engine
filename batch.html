@@ -1,17 +1,54 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Polyglot Procedural Batch: City, Climate, NPCs, Music, Accessibility</title>
-<style>body{font-family:system-ui;background:#07111f;color:#e5e7eb;margin:0;padding:14px}
-canvas{width:100%;height:auto;background:#0b1020;border:1px solid #164e63}
-#stats{color:#8be9c9;white-space:pre-wrap;line-height:1.5}</style>  <script type="module" crossorigin src="./assets/batch-DZnkWcZD.js"></script>
+<title>Polyglot Procedural Batch 3D: City, Climate, NPCs, Music, Accessibility</title>
+<style>
+html,body{margin:0;height:100%;background:#07111f;color:#e5e7eb;font-family:system-ui;overflow:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;left:12px;top:12px;max-width:min(620px,92vw);background:rgba(7,17,31,.78);
+border:1px solid #164e63;border-radius:10px;padding:10px 14px;pointer-events:none}
+.hud h1{font-size:19px;margin:0 0 4px}.hud p{margin:2px 0;font-size:13px;line-height:1.45}
+#stats{color:#8be9c9;white-space:pre-wrap;font-size:12.5px}
+.controls{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+background:rgba(7,17,31,.78);border:1px solid #164e63;border-radius:10px;padding:8px 10px}
+button,select{font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid #164e63;
+background:#0e2233;color:#e5e7eb}
+.pad{position:fixed;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,50px);gap:6px}
+.pad button{height:46px;background:rgba(14,34,51,.85)}
+#subtitle{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:rgba(0,0,0,.72);
+padding:6px 14px;border-radius:8px;font-size:15px;pointer-events:none}
+#music{position:fixed;right:12px;top:12px;background:rgba(7,17,31,.78);border:1px solid #164e63;
+border-radius:10px;padding:10px 12px;font-size:12px;pointer-events:none}
+.stem{display:flex;align-items:center;gap:6px;margin:2px 0}.stem span{width:64px}
+.bar{width:110px;height:8px;background:#164e63;border-radius:4px}.fill{height:100%;background:#38bdf8;border-radius:4px}
+</style>  <script type="module" crossorigin src="./assets/batch-_TAdYFIW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/determinism-BLm-Kcco.js">
+  <link rel="modulepreload" crossorigin href="./assets/city-Dfi3eRWe.js">
+  <link rel="modulepreload" crossorigin href="./assets/rig-6JVIh6Kv.js">
+  <link rel="modulepreload" crossorigin href="./assets/inline-Dvw5THff.js">
   <link rel="modulepreload" crossorigin href="./assets/rng-CcxDeph2.js">
 </head><body>
-<h1>Polyglot Procedural batch update</h1>
-<p>Procedural city district with validated road connectivity, seeded climate,
-NPC utility decisions, adaptive music direction, and color-vision palette audit.
-All generated from seed 2026, zero asset files.</p>
-<canvas id="view" width="1280" height="720"></canvas>
-<p id="stats" role="status">Generating</p>
+<canvas id="view" width="1280" height="720" aria-label="3D generated city gameplay"></canvas>
+<div class="hud"><h1>Polyglot Procedural batch, inside the 3D engine</h1>
+<p>WASD walk, drag orbit. NPC behavior trees, climate sun and weather, adaptive music, palette preview.</p>
+<p id="stats" role="status">Generating</p></div>
+<div id="music" aria-label="Adaptive music stems"></div>
+<div id="subtitle" role="status" aria-live="polite"></div>
+<div class="controls">
+<label>Palette <select id="vision">
+<option value="typical">typical</option>
+<option value="deuteranopia">deuteranopia preview</option>
+<option value="protanopia">protanopia preview</option>
+<option value="tritanopia">tritanopia preview</option>
+</select></label>
+<button id="danger" type="button">Raise danger</button>
+<button id="calm" type="button">Calm the city</button>
+<button id="sound" type="button">Sound on</button>
+<label><input id="reduced" type="checkbox"> Reduced motion</label>
+</div>
+<div class="pad" aria-label="Move avatar">
+<span></span><button type="button" data-move="0,1" aria-label="Move forward">&#9650;</button><span></span>
+<button type="button" data-move="-1,0" aria-label="Move left">&#9664;</button>
+<button type="button" data-move="0,-1" aria-label="Move back">&#9660;</button>
+<button type="button" data-move="1,0" aria-label="Move right">&#9654;</button>
+</div>
 </body></html>
