@@ -25,6 +25,7 @@ export default defineConfig({
         studio: 'demo/studio.html',
         ceiling: 'demo/ceiling.html',
         quantum: 'demo/quantum.html',
+        liveQuality: 'demo/live-quality.html',
       },
     },
   },

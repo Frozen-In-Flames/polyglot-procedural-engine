@@ -19,6 +19,8 @@ All demonstrations run in the browser; no installation is required.
 - [Spatial Web Desktop](https://frozen-in-flames.github.io/polyglot-procedural-engine/desktop.html): a desktop arrangement of five panels as rounded-box SDF geometry in the raymarcher (v3.5.1), each showing live procedural content (a console of real engine state, a folder tree drawn as geometry, a paint surface holding emission strokes, generated text, a motion field), with 3D picking, focus, drag, collapse, seed-plus-sheet replay, and framing that fits the whole arrangement to the viewport (an arc on wide windows, a stack on portrait ones). A demo scene, not an operating system.
 - [Import](https://frozen-in-flames.github.io/polyglot-procedural-engine/import.html): GeoJSON city data and OBJ/glTF models converted into the engine's procedural representation.
 - [DeadRamp Building](https://frozen-in-flames.github.io/polyglot-procedural-engine/deadramp.html): one build record from the DeadRamp Base catalog, converted by the same city converter and regenerated as a procedural district.
+- [Quantum-inspired optimization](https://frozen-in-flames.github.io/polyglot-procedural-engine/quantum.html): energy landscape, Bayesian search path, and optimum flags (v3.18.0).
+- [Live world quality optimization](https://frozen-in-flames.github.io/polyglot-procedural-engine/live-quality.html): center versus tuned generated worlds, measured for A* traversal, deterministic frame work, and visual balance (v3.19.0).
 
 ## Current state (v3.5.1, November 2026)
 

@@ -1,5 +1,36 @@
 # Changelog
 
+## [3.19.0] - 2026-12-13
+
+### Added
+- Live world-quality optimization (`src/quantum/live.ts`): every
+  candidate parameter set now generates a deterministic heightfield
+  world and is measured on that world. Traversal uses the engine A*
+  navigator over water, steep-slope, and structure blockers; frame
+  cost is a deterministic work model over terrain cells, visible
+  vegetation and structure instances, fog culling, and draw batches;
+  visual balance measures water, vegetation, and structure coverage,
+  contrast, warmth, and fog against creator targets. Bayesian search,
+  tunneling anneal, and pattern polish tune against the measured
+  energy, with center and random baselines kept in the certificate.
+- Live demo (`demo/live-quality.html`): center parameters beside tuned
+  parameters, both generated worlds drawn with their A* routes and
+  measured metrics.
+- Proof artifacts (`proof/live-quality/`): measured JSON across six
+  seeds, tuned-world SVG with traversal route, recorded demo video.
+
+Why: v3.18.0 proved the AQL search geometry on a synthetic landscape
+and named live metrics as its limit. v3.19.0 closes that limit: the
+search now spends evaluations on generated worlds a player could
+traverse, not on a stand-in function.
+
+Honest limits: frame milliseconds are a deterministic work-model
+estimate for tuning, not a hardware timing. The measured world is a
+40x40 heightfield evaluation surface, not a full shipped level.
+Simulator and headset proof remain the parallel AWS/IWER route;
+Azure D3D11/WARP and Vulkan/lavapipe failures are documented and not
+repeated.
+
 ## [3.18.0] - 2026-12-12
 
 ### Added

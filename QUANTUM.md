@@ -1,4 +1,4 @@
-# Quantum-inspired optimization (v3.18.0)
+# Quantum-inspired optimization (v3.18.0, live metrics v3.19.0)
 
 ## Origin
 
@@ -59,10 +59,20 @@ with flags and tuned parameters. Proof artifacts in
 `proof/quantum-optimization/`: landscape SVG, measured JSON, and a
 recorded video of the search path converging.
 
+## Live world-quality metrics (v3.19.0)
+
+`src/quantum/live.ts` closes the v3.18.0 stand-in limit. Each
+candidate generates a deterministic heightfield world; traversal is
+measured with the engine A* navigator, frame cost with a deterministic
+work model, and visual balance from generated water, vegetation,
+structure, contrast, warmth, and fog. `optimizeLiveWorld` returns the
+tuned parameters with center and random baselines and every metric
+component visible. Demo: `demo/live-quality.html`. Proof:
+`proof/live-quality/`.
+
 ## Honest limits
 
-The energy model is a stand-in for expensive world-quality evaluation;
-wiring it to live quality metrics (frame cost, traversal, visual
-scores) is the next step. Bayesian optimization is sample-efficient,
-not magic: in six dimensions 60 evaluations locate the basin, and the
-annealer plus polish close the remaining distance.
+Frame milliseconds are a work-model estimate, not hardware timing.
+The measured surface is a 40x40 generated heightfield, not a full
+shipped level. Bayesian optimization is sample-efficient, not magic:
+the search locates the basin, and anneal plus polish close distance.

@@ -1,0 +1,146 @@
+{
+  "format": "ppe-live-quality-proof/1",
+  "date": "2026-12-13",
+  "method": "Bayesian search, tunneling anneal, and pattern polish where every evaluation generates a deterministic heightfield world and measures A* traversal, deterministic frame work, and visual balance",
+  "frameNote": "Frame milliseconds are a deterministic work-model estimate for tuning, not a hardware timing.",
+  "rows": [
+    {
+      "seed": 2026,
+      "evaluations": 600,
+      "energy": 0.02848988905869051,
+      "centerEnergy": 20.498203481807714,
+      "randomBestEnergy": 2.5834421721375946,
+      "reachable": true,
+      "pathRatio": 1.092756083398896,
+      "frameEstimateMs": 4.841330359801114,
+      "waterCoverage": 0.22875,
+      "vegetationCoverage": 0.284375,
+      "structureCoverage": 0.0825,
+      "contrast": 0.38990952745067,
+      "parameters": {
+        "terrainRoughness": 0.5860867422888987,
+        "waterLevel": 0,
+        "vegetationDensity": 0.5942147097550333,
+        "structureDensity": 0.9106366871343925,
+        "lightWarmth": 0.5800194635312073,
+        "fogDensity": 0.27055023872759193
+      },
+      "worldSeed": 2051862729
+    },
+    {
+      "seed": 123,
+      "evaluations": 600,
+      "energy": 0.17905568418453874,
+      "centerEnergy": 15.065704239769534,
+      "randomBestEnergy": 2.2377696382238366,
+      "reachable": true,
+      "pathRatio": 1.0791803482848117,
+      "frameEstimateMs": 4.450650066234466,
+      "waterCoverage": 0.194375,
+      "vegetationCoverage": 0.286875,
+      "structureCoverage": 0.056875,
+      "contrast": 0.36910184965938775,
+      "parameters": {
+        "terrainRoughness": 0.5698573320984769,
+        "waterLevel": 0.08178347384532057,
+        "vegetationDensity": 0.5212850790092579,
+        "structureDensity": 1,
+        "lightWarmth": 0.5800052303933323,
+        "fogDensity": 0.2640703023265188
+      },
+      "worldSeed": 3395915274
+    },
+    {
+      "seed": 42,
+      "evaluations": 658,
+      "energy": 0.00013207761638832753,
+      "centerEnergy": 12.649552255191958,
+      "randomBestEnergy": 1.3528047992233163,
+      "reachable": true,
+      "pathRatio": 1.1756890023801294,
+      "frameEstimateMs": 4.817776596581131,
+      "waterCoverage": 0.22,
+      "vegetationCoverage": 0.28,
+      "structureCoverage": 0.08,
+      "contrast": 0.4222515769138916,
+      "parameters": {
+        "terrainRoughness": 0.7679331330889477,
+        "waterLevel": 0.19080258402206865,
+        "vegetationDensity": 0.6184916335940004,
+        "structureDensity": 0.9425595946805909,
+        "lightWarmth": 0.5799875695802845,
+        "fogDensity": 0.2806467745783023
+      },
+      "worldSeed": 2003811362
+    },
+    {
+      "seed": 7,
+      "evaluations": 598,
+      "energy": 0.624558458338635,
+      "centerEnergy": 11.476045355290175,
+      "randomBestEnergy": 5.9192201464533385,
+      "reachable": true,
+      "pathRatio": 1.0755247033624207,
+      "frameEstimateMs": 4.716808678036013,
+      "waterCoverage": 0.094375,
+      "vegetationCoverage": 0.2775,
+      "structureCoverage": 0.07875,
+      "contrast": 0.43702169073061675,
+      "parameters": {
+        "terrainRoughness": 0.5971676515314656,
+        "waterLevel": 0.01229701327890731,
+        "vegetationDensity": 0.4519429040258177,
+        "structureDensity": 0.9309752712588616,
+        "lightWarmth": 0.5799887769899258,
+        "fogDensity": 0.28528592009835235
+      },
+      "worldSeed": 629723744
+    },
+    {
+      "seed": 99,
+      "evaluations": 584,
+      "energy": 0.17434411391542942,
+      "centerEnergy": 16.222615762035634,
+      "randomBestEnergy": 1.8020576371367816,
+      "reachable": true,
+      "pathRatio": 1.0547478280860072,
+      "frameEstimateMs": 4.3767775476282225,
+      "waterCoverage": 0.213125,
+      "vegetationCoverage": 0.283125,
+      "structureCoverage": 0.0475,
+      "contrast": 0.40358990919469595,
+      "parameters": {
+        "terrainRoughness": 0.8770787075092085,
+        "waterLevel": 0.03,
+        "vegetationDensity": 0.6325217240443453,
+        "structureDensity": 1,
+        "lightWarmth": 0.5799549234379082,
+        "fogDensity": 0.27479949245927854
+      },
+      "worldSeed": 369236349
+    },
+    {
+      "seed": 555,
+      "evaluations": 610,
+      "energy": 1.6394530080196015,
+      "centerEnergy": 13.798192180900923,
+      "randomBestEnergy": 3.6959623933342325,
+      "reachable": true,
+      "pathRatio": 1.0597673614068157,
+      "frameEstimateMs": 5.011273588560139,
+      "waterCoverage": 0.036875,
+      "vegetationCoverage": 0.295,
+      "structureCoverage": 0.09,
+      "contrast": 0.3121939190672107,
+      "parameters": {
+        "terrainRoughness": 0.4064959673146861,
+        "waterLevel": 0.026106224720437936,
+        "vegetationDensity": 0.5031964505796607,
+        "structureDensity": 0.9078117155091696,
+        "lightWarmth": 0.579975441973728,
+        "fogDensity": 0.2462447504771944
+      },
+      "worldSeed": 3455309280
+    }
+  ]
+}
