@@ -68,3 +68,28 @@ parent agent's browser session, as does any Azure VM re-run.
 - `../meta-xr-simulator/run-proof.ps1 -GraphicsApi Vulkan`: Windows
   runner for the Vulkan variant, including Vulkan header download and
   import-library generation from the system `vulkan-1.dll`.
+
+## Update Dec 13, 2026: Rank 1 (Azure Vulkan) measured and exhausted
+
+The Vulkan route ran Dec 12-13, 2026 on ue5-proof: about 100 minutes,
+about $0.32 of trial credit ($78.24 to $77.70 remaining), VM deallocated
+and verified. Result: compile fixed (objbase.h/unknwn.h for IUnknown,
+now upstream), then vkCreateInstance vk=-9 with no ICD, then Mesa
+lavapipe 26.3.1 registered in HKLM got past instance creation and the
+simulator rejected the CPU device (xrGetVulkanGraphicsDeviceKHR -2,
+"failed to find a suitable device"). A SwiftShader attempt was
+interrupted by deallocation with outcome unknown. No PROOF_COMPLETE, no
+new recording. Full record: ../meta-xr-simulator/README.md.
+
+Revised ranking after this measurement:
+
+1. **AWS G4dn Windows (real T4)** is now the top simulator route:
+   about $0.71/hr, inside the recorded $119.13 credit if still valid;
+   needs console credit check and GPU quota approval first.
+2. **Meta IWER / Immersive Web Emulator (MIT)** emulated Quest WebXR
+   session in browser, $0, building on the recorded WebXR surface proof
+   already in this folder.
+3. GCP T4 only if the account is already paid with quota; Azure
+   pay-as-you-go remains last resort, owner word only. Azure
+   D3D11/WARP and Vulkan/lavapipe are both measured failures on the
+   GPU-less trial VM and are not to be repeated.

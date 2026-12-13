@@ -79,3 +79,48 @@ within credit. Alternatives ranked in ../gpu-route-alternatives/README.md;
 chosen next: Vulkan variant (ppe_openxr_proof_vulkan.cpp,
 run-proof.ps1 -GraphicsApi Vulkan) plus the recorded Quest WebXR
 surface proof in that folder.
+
+## Vulkan run Dec 12-13, 2026 (Azure ue5-proof) and measured failure
+
+Second Azure session: VM started Dec 12, 23:14 CST, deallocated and
+verified Stopped (deallocated) Dec 13, 00:53 CST. About 100 minutes at
+$0.1920/hr, about **$0.32** of trial credit; portal credit $78.24
+remaining at start, $77.70 after (billing lags, includes disk/other
+resources). No pay-as-you-go upgrade. No PROOF_COMPLETE, no new video.
+
+Measured sequence, in order:
+
+1. Commit 431fd0f (windows.h before openxr_platform.h) still failed to
+   compile on the VM: C2061 `IUnknown` undeclared at
+   openxr_platform.h:512-513, because WIN32_LEAN_AND_MEAN windows.h does
+   not declare COM interfaces. The runner correctly aborted on build
+   failure with no stale exe executed (the earlier stale-exe run at
+   05:33 UTC, which crashed in the D3D11 path, is what that guard now
+   prevents). Fix proven on the VM and now upstream in
+   ppe_openxr_proof_vulkan.cpp: `#include <objbase.h>` and
+   `#include <unknwn.h>` after openxr.h, before openxr_platform.h.
+   After that, BUILD_EXIT=0.
+2. First Vulkan execution failed at vkCreateInstance, vk=-9
+   (VK_ERROR_INCOMPATIBLE_DRIVER): no Vulkan ICD exists on the VM.
+3. Mesa lavapipe 26.3.1 (CPU Vulkan) was installed and registered in
+   HKLM\SOFTWARE\Khronos\Vulkan\Drivers, because the Vulkan loader
+   ignores VK_ICD_FILENAMES for elevated processes. That got past
+   vkCreateInstance; the simulator's RenderingVulkan layer then reported
+   it failed to find a suitable device, and
+   xrGetVulkanGraphicsDeviceKHR returned -2. The simulator rejects the
+   lavapipe CPU device. No stereo frames, no recording: ffmpeg gdigrab
+   in console session 1 as SYSTEM with no logged-on user produced no mp4.
+4. One SwiftShader ICD attempt was started; its Azure Run Command was
+   still queued/running after about 48 minutes, Azure throttled polling,
+   and deallocation interrupted it. Outcome unknown; partial artifacts
+   remain on the VM disk. Not counted as evidence either way.
+
+Conclusion: both software-rendering paths on this GPU-less Azure VM are
+now measured failures, D3D11/WARP (crash at first swapchain image) and
+Vulkan/lavapipe (simulator rejects the CPU device). The blocker is the
+trial GPU quota wall, not Polyglot code: the proof compiles, loads the
+simulator runtime, and fails inside simulator device selection. Next
+routes, ranked in ../gpu-route-alternatives/README.md: AWS G4dn Windows
+with a real T4 GPU (quota and credit check first), then Meta IWER
+emulated Quest WebXR session in browser. Azure Vulkan is exhausted; do
+not repeat it.

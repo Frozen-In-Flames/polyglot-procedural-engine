@@ -19,6 +19,14 @@
 #define XR_USE_GRAPHICS_API_VULKAN
 #include <vulkan/vulkan.h>
 #include <openxr/openxr.h>
+#ifdef _WIN32
+// openxr_platform.h's D3D sections reference IUnknown; windows.h with
+// WIN32_LEAN_AND_MEAN does not declare it. Measured compile failure on
+// ue5-proof Dec 12-13, 2026 (C2061 IUnknown at openxr_platform.h:512);
+// objbase.h/unknwn.h before openxr_platform.h fixed it, BUILD_EXIT=0.
+#include <objbase.h>
+#include <unknwn.h>
+#endif
 #include <openxr/openxr_platform.h>
 #include <cstdio>
 #include <cstdlib>
