@@ -64,3 +64,18 @@ D3D11/D3D12 on Windows (no OpenGL). Device profiles include Quest 2 and
 Quest 3 (default). Activation via XR_RUNTIME_JSON or registry ActiveRuntime.
 Sources: developers.meta.com/vr/documentation/unity/xrsim-getting-started,
 developers.meta.com/vr/documentation/native/xrsim-getting-started-1.0.
+
+## Final Azure run Dec 12, 2026 (interactive desktop) and route switch
+
+The logged-on desktop route was executed (temporary local admin,
+autologon scheduled task, ffmpeg recording). It reached
+RUNTIME_NAME=Meta XR Simulator, session READY then BEGUN, frame steps
+through xrWaitSwapchainImage, then the same access-violation crash on
+WARP software rendering. No PROOF_COMPLETE, no completed stereo frames.
+Elapsed about 91 minutes at $0.1920/hr, about $0.29 of trial credit.
+VM deallocated, temporary account/autologon removed, cleanup verified.
+Azure GPU quota is 0 on the trial, so a GPU VM cannot be provisioned
+within credit. Alternatives ranked in ../gpu-route-alternatives/README.md;
+chosen next: Vulkan variant (ppe_openxr_proof_vulkan.cpp,
+run-proof.ps1 -GraphicsApi Vulkan) plus the recorded Quest WebXR
+surface proof in that folder.

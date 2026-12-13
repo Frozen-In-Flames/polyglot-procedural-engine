@@ -1,0 +1,15 @@
+{
+  "format": "ppe-quest-webxr-surface-proof/1",
+  "recordedUtc": "2026-12-13T05:12:45.681Z",
+  "surface": "demo/quest.html in headless Chromium (SwiftShader), CDP screencast",
+  "scope": "WebXR-ready demo surface + 90 Hz frame-budget telemetry. Not Meta XR Simulator, not a headset, no immersive session claimed.",
+  "frames": 92,
+  "seconds": 8.1,
+  "captureFps": 11,
+  "page": {
+    "status": "Meta Quest 2 target 90 Hz, budget 11.11 ms, p95 2.40 ms, within-budget. Selected: hero.",
+    "button": "Immersive VR not supported here",
+    "hasXR": true,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  }
+}

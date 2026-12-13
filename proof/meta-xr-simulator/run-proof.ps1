@@ -4,13 +4,14 @@
 # proof (WARP software rendering), records desktop video with ffmpeg gdigrab,
 # writes telemetry + Azure credit cost accounting. Recorded, not faked: if the
 # simulator refuses (no GPU), its exact error is captured in the log/video.
+param([ValidateSet("D3D11","Vulkan")][string]$GraphicsApi = "D3D11")
 $ErrorActionPreference = "Continue"
 $start = Get-Date
 $work = "C:\ppe-xrsim-proof"; New-Item -ItemType Directory -Force $work | Out-Null
 Set-Location $work
 $log = "$work\proof-log.txt"
 function Log($m){ $m | Tee-Object -FilePath $log -Append }
-Log "START $($start.ToString('o')) HOST $env:COMPUTERNAME"
+Log "START $($start.ToString('o')) HOST $env:COMPUTERNAME GRAPHICS_API $GraphicsApi"
 Log "GPU:"; (Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion | Out-String) | Tee-Object -FilePath $log -Append
 
 # 1. Meta XR Simulator (standalone package; Meta docs: XR_RUNTIME_JSON activation)
@@ -50,13 +51,36 @@ if (-not (Test-Path "$work\OpenXR-SDK")) {
 # then fails LNK2005 (static/dynamic CRT clash). /MD + advapi32.lib links.
 $vcvars = Get-ChildItem "C:\Program Files (x86)\Microsoft Visual Studio" -Recurse -Filter vcvars64.bat -ErrorAction SilentlyContinue | Select-Object -First 1
 Log "VCVARS $($vcvars.FullName)"
-Copy-Item "$PSScriptRoot\ppe_openxr_proof.cpp" "$work\" -Force -ErrorAction SilentlyContinue
-cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+$srcName = if ($GraphicsApi -eq "Vulkan") { "ppe_openxr_proof_vulkan.cpp" } else { "ppe_openxr_proof.cpp" }
+Copy-Item "$PSScriptRoot\$srcName" "$work\" -Force -ErrorAction SilentlyContinue
+$extraInc = ""; $extraLib = ""
+if ($GraphicsApi -eq "Vulkan") {
+  # Vulkan path (Dec 12, 2026): D3D11/WARP crashed inside the simulator at
+  # xrWaitSwapchainImage; Meta renders Direct3D through a Vulkan compositor,
+  # so speak Vulkan natively. Needs Vulkan headers + vulkan-1 import lib;
+  # a CPU Vulkan ICD (SwiftShader/lavapipe) provides software rendering.
+  if (-not (Test-Path "$work\Vulkan-Headers")) {
+    Invoke-WebRequest -Uri "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.3.280.zip" -OutFile "$work\vkheaders.zip"
+    Expand-Archive "$work\vkheaders.zip" -DestinationPath $work -Force
+    Rename-Item "$work\Vulkan-Headers-1.3.280" "$work\Vulkan-Headers"
+  }
+  $extraInc = "/I `"$work\Vulkan-Headers\include`""
+  if (-not (Test-Path "$work\vulkan-1.lib")) {
+    # Generate the import library from the system vulkan-1.dll exports.
+    cmd /c "`"$($vcvars.FullName)`" && dumpbin /exports C:\Windows\System32\vulkan-1.dll > `"$work\vkexports.txt`""
+    $names = Select-String -Path "$work\vkexports.txt" -Pattern '^\s+\d+\s+[0-9A-F]+\s+[0-9A-F]+\s+(vk\w+)' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+    @("LIBRARY vulkan-1", "EXPORTS") + $names | Set-Content "$work\vulkan-1.def"
+    cmd /c "`"$($vcvars.FullName)`" && lib /def:`"$work\vulkan-1.def`" /machine:x64 /out:`"$work\vulkan-1.lib`""
+  }
+  $extraLib = "`"$work\vulkan-1.lib`""
+  Log "VULKAN_ICD_HINT set VK_ICD_FILENAMES to a SwiftShader/lavapipe ICD json for CPU rendering if no GPU ICD is registered"
+}
+cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" $extraInc `"$work\$srcName`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib $extraLib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
 if (-not (Test-Path "$work\ppe_openxr_proof.exe")) {
   Log "Loader not prebuilt; building OpenXR loader with CMake..."
   cmake -S "$work\OpenXR-SDK" -B "$work\OpenXR-SDK\build" -A x64 2>&1 | Tee-Object -FilePath $log -Append
   cmake --build "$work\OpenXR-SDK\build" --config Release --target openxr_loader 2>&1 | Tee-Object -FilePath $log -Append
-  cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+  cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" $extraInc `"$work\$srcName`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib $extraLib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
 }
 Copy-Item "$work\OpenXR-SDK\build\src\loader\Release\openxr_loader.dll" $work -Force -ErrorAction SilentlyContinue
 Log "EXE_EXISTS $(Test-Path "$work\ppe_openxr_proof.exe")"
@@ -78,7 +102,7 @@ $end = Get-Date; $hours = ($end - $start).TotalHours
 $cost = [math]::Round($hours * 0.1920, 4)
 $summary = [ordered]@{
   format = "ppe-meta-xr-simulator-proof/1"; host = $env:COMPUTERNAME
-  vm = "ue5-proof Standard_D4s_v4 Windows 11 (no GPU, WARP software rendering)"
+  vm = "ue5-proof Standard_D4s_v4 Windows 11 (no GPU)"; graphicsApi = $GraphicsApi
   startedUtc = $start.ToUniversalTime().ToString('o'); endedUtc = $end.ToUniversalTime().ToString('o')
   runtimeJson = $runtimeJson; proofExit = $LASTEXITCODE
   azureRatePerHourUsd = 0.1920; runHours = [math]::Round($hours,4)
