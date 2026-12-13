@@ -23,6 +23,7 @@ export default defineConfig({
         complete: 'demo/complete.html',
         quest: 'demo/quest.html',
         studio: 'demo/studio.html',
+        ceiling: 'demo/ceiling.html',
       },
     },
   },

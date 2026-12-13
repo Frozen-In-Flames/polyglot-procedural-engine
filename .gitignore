@@ -12,3 +12,6 @@ kotlin/**/.gradle/
 swift/**/*.o
 __pycache__/
 *.pyc
+native/android-app/build/
+native/android-app/*.apk
+proof/frames-ceiling/

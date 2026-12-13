@@ -1,5 +1,40 @@
 # Changelog
 
+## [3.17.0] - 2026-12-12
+
+### Added
+- Rendering ceiling (`src/render/ceiling.ts`): SDF-to-mesh marching
+  tetrahedra extraction (closed manifold, Euler audited), BVH raycast
+  proven against brute force, PBR GGX shading with shadow visibility
+  and ambient occlusion, ACES tonemap, temporal accumulation, and a
+  frame-budget quality governor.
+- AAA content systems (`src/aaa/index.ts`): seeded procedural dungeon
+  with connectivity validation, zone streaming cells, quest director,
+  faction reputation, economy/crafting/loot, crowd schedules,
+  achievements, save version migration. Deterministic, no wall clock.
+- Matchmaking beyond paste codes (`src/net/matchmaking.ts`): party and
+  lobby, Elo queue with widening window and region ping selection,
+  room codes with check character, signaling broker codec and relay,
+  signed single-use reconnect tokens, anti-cheat state checksum
+  consensus with strike flagging.
+- Native/store packaging (`src/publish/store.ts`,
+  `native/android-app/`): store manifests and readiness checks for
+  Steam, itch.io, Meta Quest, Google Play, web; a real signed Android
+  APK built with no Gradle and no dependencies (procedural SDF
+  raymarch activity, VR category intent), signature verified.
+- Live ceiling demo (`demo/ceiling.html`): extracted mesh rotating,
+  dungeon minimap, matchmaking result, all computed in the browser.
+
+Why: these were the remaining ranked gaps after the engine, OS,
+innovator, and company audits. Each is original code under the same
+legal method: public surfaces used under their terms, proprietary
+capabilities rebuilt as our own methods.
+
+Honest limits: store submission and developer-program approval are
+owner-account steps; the APK is debug-signed, not store-signed; no
+real headset session is claimed, the Azure Meta XR Simulator run is
+the headset gate; hardware WebGPU timing needs a real GPU adapter.
+
 ## [3.16.0] - 2026-12-12
 
 ### Added
