@@ -1,5 +1,5 @@
-// swift/Package.swift
 // swift-tools-version: 5.9
+// swift/Package.swift
 import PackageDescription
 
 let package = Package(
