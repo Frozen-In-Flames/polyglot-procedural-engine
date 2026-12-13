@@ -1,7 +1,10 @@
 // Polyglot Procedural Engine - Meta XR Simulator OpenXR proof
 // Native OpenXR 1.0 + D3D11 (WARP software adapter fallback: no GPU required).
 // Creates instance/session against the active OpenXR runtime (Meta XR Simulator
-// via XR_RUNTIME_JSON), renders animated stereo clear-color frames derived from
+// via XR_RUNTIME_JSON, or HKLM ActiveRuntime registry value when running as
+// elevated SYSTEM, which ignores XR_RUNTIME_JSON: measured xrCreateInstance
+// -51 on Azure ue5-proof, Dec 12, 2026; run-proof.ps1 registers it), renders
+// animated stereo clear-color frames derived from
 // the PPE seed, logs runtime/system/frame telemetry as JSON. No fake proof:
 // every value printed comes from the live runtime session.
 #define XR_USE_PLATFORM_WIN32
@@ -107,6 +110,40 @@ int main() {
   rsci.poseInReferenceSpace.orientation.w = 1.0f;
   XrSpace space = XR_NULL_HANDLE;
   Check(xrCreateReferenceSpace(session, &rsci, &space), "xrCreateReferenceSpace");
+
+  // Poll session-state events until READY before xrBeginSession. Measured on
+  // Azure ue5-proof (Dec 12, 2026): beginning from IDLE returns
+  // XR_ERROR_SESSION_NOT_READY (-28) against Meta XR Simulator; the runtime
+  // transitions IDLE (1) -> READY (2) asynchronously after session creation.
+  {
+    XrSessionState state = XR_SESSION_STATE_UNKNOWN;
+    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
+    while (state != XR_SESSION_STATE_READY) {
+      XrEventDataBuffer ev{XR_TYPE_EVENT_DATA_BUFFER};
+      XrResult pr = xrPollEvent(instance, &ev);
+      if (pr == XR_SUCCESS) {
+        if (ev.type == XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED) {
+          state = ((XrEventDataSessionStateChanged*)&ev)->state;
+          printf("SESSION_STATE_WAIT=%d\n", (int)state); fflush(stdout);
+          if (state == XR_SESSION_STATE_EXITING ||
+              state == XR_SESSION_STATE_LOSS_PENDING) {
+            fprintf(stderr, "FAIL session state %d before READY\n", (int)state);
+            return 5;
+          }
+        }
+      } else if (pr == XR_EVENT_UNAVAILABLE) {
+        if (std::chrono::steady_clock::now() > deadline) {
+          fprintf(stderr, "FAIL timeout waiting for XR_SESSION_STATE_READY, last=%d\n",
+                  (int)state);
+          return 5;
+        }
+        Sleep(10);
+      } else {
+        Check(pr, "xrPollEvent (pre-begin)");
+      }
+    }
+    printf("BEFORE_BEGIN=%d\n", (int)state); fflush(stdout);
+  }
 
   XrSessionBeginInfo sbi{XR_TYPE_SESSION_BEGIN_INFO};
   sbi.primaryViewConfigurationType = XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;

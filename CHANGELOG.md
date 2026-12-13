@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.17.1] - 2026-12-12
+
+### Fixed
+- Meta XR Simulator proof package (`proof/meta-xr-simulator/`): fixes
+  measured on Azure ue5-proof are now upstream. Compile with `/MD` and
+  link `advapi32.lib` (static CRT failed LNK2019, ucrt.lib LNK2005);
+  register HKLM ActiveRuntime because elevated SYSTEM ignores
+  XR_RUNTIME_JSON (xrCreateInstance -51), restored after the run; poll
+  session-state events until READY before xrBeginSession (beginning from
+  IDLE returned -28). Exact remaining blocker documented: simulator
+  CreateSwapChainForHwnd fails 0x887A0022 and crashes without a
+  logged-on interactive desktop session; WARP rendering reached session
+  READY. Why: the next Azure run starts from proven code, not rediscovery.
+
 ## [3.17.0] - 2026-12-12
 
 ### Added

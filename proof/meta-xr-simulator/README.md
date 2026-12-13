@@ -24,6 +24,34 @@ shows RUNTIME_NAME from Meta XR Simulator and PROOF_COMPLETE=1.
 6. Azure portal: Stop (deallocate) ue5-proof immediately after; verify
    Stopped (deallocated) so compute credit burn ends.
 
+## Measured run Dec 12, 2026 (Azure ue5-proof) and exact blocker
+
+Fixes proven on the VM and now upstream in this package:
+
+- Link: default static CRT fails LNK2019 (13 unresolved advapi32/ucrt
+  symbols from openxr_loader.lib); adding ucrt.lib fails LNK2005.
+  `cl /MD` + `advapi32.lib` links clean.
+- Runtime discovery: elevated SYSTEM (Azure Run Command) ignores
+  XR_RUNTIME_JSON, xrCreateInstance returns -51. Registering
+  HKLM\SOFTWARE\Khronos\OpenXR\1 ActiveRuntime to
+  meta_openxr_simulator.json works; run-proof.ps1 does this and restores
+  the previous value after.
+- Session begin: xrBeginSession from IDLE returns -28
+  (XR_ERROR_SESSION_NOT_READY). The proof now polls session-state events
+  until READY (measured IDLE 1 -> READY 2) before beginning.
+
+With those fixes the log reached RUNTIME_NAME=Meta XR Simulator, D3D11
+WARP (Microsoft Basic Render Driver, no GPU), session READY. Exact
+remaining blocker: inside the simulator runtime, CreateSwapChainForHwnd
+failed with 0x887A0022 and the proof crashed with access violation
+(exit -1073741819), no PROOF_COMPLETE, no video. Same crash in session 0
+and in a PsExec console session with no logged-on user (qwinsta: services
+session 0, console session 1 connected, no user). The simulator needs a
+real interactive desktop session (logged-on user) to create its swapchain
+window; WARP software rendering alone is not the blocker, the missing
+desktop is. Next step: run run-proof.ps1 inside a logged-on desktop
+session (RDP or autologon scheduled task), then deallocate.
+
 ## Credit cost accounting
 Rate $0.1920/hr. Script measures wall time and writes azureCreditCostUsd.
 Expected: install+compile+run 15-40 min = $0.048-$0.128 of trial credit.

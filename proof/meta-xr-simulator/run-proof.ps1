@@ -24,6 +24,17 @@ if (-not (Test-Path "$work\MetaXRSimulator\meta_openxr_simulator.json")) {
 $runtimeJson = "$work\MetaXRSimulator\meta_openxr_simulator.json"
 Log "RUNTIME_JSON $runtimeJson EXISTS $(Test-Path $runtimeJson)"
 $env:XR_RUNTIME_JSON = $runtimeJson
+# Elevated SYSTEM (Azure Run Command) ignores XR_RUNTIME_JSON: measured
+# xrCreateInstance -51 (XR_ERROR_RUNTIME_UNAVAILABLE) on ue5-proof Dec 12,
+# 2026. Register the simulator as the machine ActiveRuntime instead; the
+# previous value is logged and restored at the end of this script.
+$openxrKey = "HKLM:\SOFTWARE\Khronos\OpenXR\1"
+$prevActiveRuntime = $null
+try { $prevActiveRuntime = (Get-ItemProperty -Path $openxrKey -Name ActiveRuntime -ErrorAction Stop).ActiveRuntime } catch {}
+Log "PREV_ACTIVE_RUNTIME $prevActiveRuntime"
+New-Item -Path $openxrKey -Force | Out-Null
+Set-ItemProperty -Path $openxrKey -Name ActiveRuntime -Value $runtimeJson
+Log "ACTIVE_RUNTIME_SET $runtimeJson"
 
 # 2. Khronos OpenXR SDK (headers + loader)
 if (-not (Test-Path "$work\OpenXR-SDK")) {
@@ -34,15 +45,18 @@ if (-not (Test-Path "$work\OpenXR-SDK")) {
 }
 
 # 3. Compile proof app (VS Build Tools on ue5-proof)
+# Link fix measured Dec 12, 2026: default static CRT fails LNK2019 with 13
+# unresolved advapi32/ucrt symbols from openxr_loader.lib; adding ucrt.lib
+# then fails LNK2005 (static/dynamic CRT clash). /MD + advapi32.lib links.
 $vcvars = Get-ChildItem "C:\Program Files (x86)\Microsoft Visual Studio" -Recurse -Filter vcvars64.bat -ErrorAction SilentlyContinue | Select-Object -First 1
 Log "VCVARS $($vcvars.FullName)"
 Copy-Item "$PSScriptRoot\ppe_openxr_proof.cpp" "$work\" -Force -ErrorAction SilentlyContinue
-cmd /c "`"$($vcvars.FullName)`" && cl /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
 if (-not (Test-Path "$work\ppe_openxr_proof.exe")) {
   Log "Loader not prebuilt; building OpenXR loader with CMake..."
   cmake -S "$work\OpenXR-SDK" -B "$work\OpenXR-SDK\build" -A x64 2>&1 | Tee-Object -FilePath $log -Append
   cmake --build "$work\OpenXR-SDK\build" --config Release --target openxr_loader 2>&1 | Tee-Object -FilePath $log -Append
-  cmd /c "`"$($vcvars.FullName)`" && cl /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
+  cmd /c "`"$($vcvars.FullName)`" && cl /MD /EHsc /O2 /I `"$work\OpenXR-SDK\include`" `"$work\ppe_openxr_proof.cpp`" /link /LIBPATH:`"$work\OpenXR-SDK\build\src\loader\Release`" openxr_loader.lib advapi32.lib /OUT:`"$work\ppe_openxr_proof.exe`"" 2>&1 | Tee-Object -FilePath $log -Append
 }
 Copy-Item "$work\OpenXR-SDK\build\src\loader\Release\openxr_loader.dll" $work -Force -ErrorAction SilentlyContinue
 Log "EXE_EXISTS $(Test-Path "$work\ppe_openxr_proof.exe")"
@@ -73,4 +87,12 @@ $summary = [ordered]@{
 }
 $summary | ConvertTo-Json | Tee-Object -FilePath "$work\meta-xr-simulator-proof.json"
 Log "COST_USD $cost HOURS $hours"
+# Restore the machine ActiveRuntime to its pre-run value.
+if ($prevActiveRuntime) {
+  Set-ItemProperty -Path $openxrKey -Name ActiveRuntime -Value $prevActiveRuntime
+  Log "ACTIVE_RUNTIME_RESTORED $prevActiveRuntime"
+} else {
+  Remove-ItemProperty -Path $openxrKey -Name ActiveRuntime -ErrorAction SilentlyContinue
+  Log "ACTIVE_RUNTIME_REMOVED (none before run)"
+}
 Log "DONE $($end.ToString('o')) - deallocate ue5-proof now"
