@@ -29,6 +29,7 @@ export default defineConfig({
         selfImprove: 'demo/self-improve.html',
         batch: 'demo/batch.html',
         integrated: 'demo/integrated.html',
+        sensors: 'demo/sensors.html',
       },
     },
   },

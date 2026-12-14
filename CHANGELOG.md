@@ -1,5 +1,33 @@
 # Changelog
 
+## [3.33.0] - 2026-12-14
+
+### Added
+- Device sensor ingestion (`src/sensors/index.ts`): canonical metric
+  SensorFrame, WebXR CPU depth decoding (luminance-alpha,
+  unsigned-short, float32, rawValueToMeters), depth back-projection
+  with confidence, PLY point cloud, OBJ mesh, and ARKit mesh-anchor
+  JSON import with semantic classification.
+- Voxel downsampling, occupancy grid, machine-learning dataset
+  record (bounds, semantic histogram, conditioning vector, checksum,
+  deterministic split), and gamification hooks (floor spawns,
+  wall/table obstacles, collectibles).
+- Sensor demo with synthetic room, scan import, point-cloud view, and
+  dataset-record export. SENSORS.md documents exact device routes.
+
+Why: real spatial data should condition procedural generation and
+learning instead of synthetic data alone, with terminology matching
+what each device actually exposes.
+
+Proof: sensor tests cover depth decoding, back-projection, PLY/OBJ/
+ARKit import, dataset record, and hooks. Demo build and screenshot.
+
+Honest limits: iPhone LiDAR capture is native ARKit; Safari cannot
+read it from a web page. Quest 2 does not expose Meta Depth API depth
+maps (Quest 3/3S/VR Glasses); Quest 2 inputs are pose, planes,
+anchors, hit tests, tracking, and imported scans. No device scan was
+captured in this release; synthetic room is labeled synthetic.
+
 ## [3.32.1] - 2026-12-14
 
 ### Fixed

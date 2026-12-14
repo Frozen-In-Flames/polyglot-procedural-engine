@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polyglot Procedural Sensor Ingestion v3.33</title><style>
+body{margin:0;background:#07111f;color:#e5e7eb;font-family:system-ui}main{max-width:900px;margin:auto;padding:16px}
+canvas{width:100%;height:52vh;background:#0b1b2c;border:1px solid #164e63;border-radius:10px}button,input{font-size:16px;margin:6px 6px 6px 0;padding:9px 12px;border-radius:8px}
+pre{white-space:pre-wrap;color:#8be9c9;background:#0b1b2c;padding:12px;border-radius:10px}</style></head><body><main>
+<h1>Sensor ingestion</h1><p>Import an ARKit mesh JSON export, PLY point cloud, or OBJ reconstructed mesh. Polyglot normalizes it to metric points with semantic classification, voxel downsampling, occupancy, a machine-learning dataset record, and gamification hooks. Synthetic room loads first so the pipeline is visible without a device.</p>
+<input id="file" type="file" accept=".json,.ply,.obj"><button id="export" type="button">Export dataset record</button>
+<canvas id="view" width="900" height="520" aria-label="Top-down sensor point cloud"></canvas><pre id="stats" role="status"></pre>
+<p>iPhone LiDAR Scanner capture is native ARKit sceneDepth and ARMeshAnchor classification; Safari does not expose LiDAR depth to web pages. Quest 2 does not expose Meta Depth API depth maps; use Scene API planes, anchors, hit tests, pose, and imported scans there. WebXR depth sensing is ingested on devices that expose XRCPUDepthInformation.</p>
+</main><script type="module" src="./sensors.ts"></script></body></html>
