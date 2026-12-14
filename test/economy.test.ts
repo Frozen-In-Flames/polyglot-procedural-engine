@@ -20,7 +20,8 @@ test('economy prices shortages and trade routes respond to stock and climate', (
   assert.equal(state.tick, 24);
   assert.ok(state.priceIndex > 0);
   assert.ok(state.routes.every(r => r.profit > 0 && r.travelSeconds > 0));
-  const trade = economy.trade('commercial', 'food', 1, 1000);
+  const stocked = state.markets.find(m => m.goods.some(g => g.good === 'food' && g.stock > 2))!;
+  const trade = economy.trade(stocked.zone, 'food', 1, 1000);
   assert.equal(trade.ok, true);
   assert.ok(trade.gold < 1000);
 });
