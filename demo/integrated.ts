@@ -61,8 +61,8 @@ addMesh(root, 'ground', unitBox, colorMat({ r: 18, g: 52, b: 38 }), [0, -1.2, 0]
 
 const entityNodes = new Map<string, SceneNode>();
 for (const e of state.entities) {
-  const geo = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' ? ringGeo : unitBox;
-  const effects = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' ? ['pulse', 'fresnel'] as const : e.kind === 'building' ? ['noise'] as const : [] as const;
+  const geo = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' || e.id.startsWith('mod-beacon') ? ringGeo : unitBox;
+  const effects = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' || e.id.startsWith('mod-') ? ['pulse', 'fresnel'] as const : e.kind === 'building' ? ['noise'] as const : [] as const;
   const node = addMesh(root, e.id, geo, colorMat(e.color, [...effects], e.kind === 'gate'), e.position, e.scale);
   if (e.kind === 'gate') node.rotation = fromAxisAngle([0, 1, 0], 0.2);
   entityNodes.set(e.id, node);
@@ -197,11 +197,12 @@ visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVi
 function writeStats(): void {
   const c = state.climate;
   stats.textContent = [
-    `Integrated world v3.30 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Integrated world v3.31 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
     `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
     `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
     `Cast ${state.cast.map(c => `${c.name} (${c.role}, ${c.hairStyle}, ${c.outfit[2].kind})`).join(' | ')}`,
     `NPCs ${state.npcs.map(n => `${n.name}=${n.choice}/${n.activity}`).join(' ')}`,
+    `Mods ${state.mods.order.join(' then ')} spawned ${state.mods.spawned.join(',')} recolored ${state.mods.recolored.join(',')}`,
     `SaveSync checksum ${state.saveSync.checksum} delta ${state.saveSync.deltaChanges} changes ${state.saveSync.deltaBytes}/${state.saveSync.fullBytes} bytes`,
     `WeatherFX ${state.weatherFx.kind} particles ${state.weatherFx.count} fog ${state.weatherFx.fogMean} checksum ${state.weatherFx.checksum}`,
     `Economy index ${state.economy.priceIndex} stock ${state.economy.totalStock} routes ${state.economy.routes.length} shortages ${state.economy.shortages.map(x => `${x.good}@${x.zone}`).join(',') || 'none'}`,
@@ -279,7 +280,7 @@ function step(dt: number): void {
   get state() {
     return {
       player: state.player, playerCharacter: state.playerCharacter, cast: state.cast, npcs: state.npcs, climate: state.climate, music: state.music,
-      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, economy: state.economy, weatherFx: state.weatherFx, saveSync: state.saveSync, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
+      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, economy: state.economy, weatherFx: state.weatherFx, saveSync: state.saveSync, mods: state.mods, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
       entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
     };
   },

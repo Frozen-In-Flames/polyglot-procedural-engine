@@ -31,6 +31,7 @@ import { optimizeLiveWorld, evaluateLiveWorld } from '../quantum/live.js';
 import { generateCityDistrict, findRoadPath, validateCityDistrict } from '../world/citygen.js';
 import { Climate, type ClimateSample } from '../world/climate.js';
 import { AdaptiveMusicDirector, type BarDecision, type MusicState } from '../audio/director.js';
+import { SAMPLE_MODS, resolveModLoadOrder, applyMods } from '../modpackages/index.js';
 import { createSnapshot, encodeDelta, serializeSave, parseSave, type SaveSnapshot } from '../savesync/index.js';
 import { generateWeatherBuffer, summarizeWeatherBuffer } from '../weatherfx/index.js';
 import { Economy, type EconomyState } from '../economy/index.js';
@@ -58,7 +59,7 @@ export interface IntegratedState {
   entities: WorldEntity[]; npcs: IntegratedNpc[]; climate: ClimateSample;
   music: BarDecision; dialogue: { speaker: string; text: string; voiceId: string; mouth: number };
   quest: { id: string; status: string; objective: string };
-  generatedQuests: GeneratedQuest[]; vehicle: VehicleState; worldGraph: WorldGraph; conversations: GeneratedConversation[]; economy: EconomyState; weatherFx: Record<string, number | string>; saveSync: { checksum: number; deltaChanges: number; deltaBytes: number; fullBytes: number; clock: Record<string, number> }; weatherPositions: number[]; weatherSizes: number[]; activeDialogue: { conversationId: string; nodeId: string; choices: string[] }; dungeonRoute: Route | null; unlockedFastTravel: string[]; mount: VehicleState; driveMode: 'foot' | 'vehicle' | 'mount'; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
+  generatedQuests: GeneratedQuest[]; vehicle: VehicleState; worldGraph: WorldGraph; conversations: GeneratedConversation[]; economy: EconomyState; weatherFx: Record<string, number | string>; saveSync: { checksum: number; deltaChanges: number; deltaBytes: number; fullBytes: number; clock: Record<string, number> }; mods: { valid: boolean; order: string[]; applied: string[]; spawned: string[]; recolored: string[]; rejected: string[]; errors: string[] }; weatherPositions: number[]; weatherSizes: number[]; activeDialogue: { conversationId: string; nodeId: string; choices: string[] }; dungeonRoute: Route | null; unlockedFastTravel: string[]; mount: VehicleState; driveMode: 'foot' | 'vehicle' | 'mount'; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
   danger: number; zoneRadius: number; checksum: number; events: string[];
   cloth: Vec3[]; ragdoll: Vec3[];
   versions: VersionEvidence[]; exports: Record<string, unknown>;
@@ -111,6 +112,7 @@ export class IntegratedWorld {
   private readonly conversations: GeneratedConversation[];
   private readonly economy: Economy;
   private readonly baseSave: SaveSnapshot;
+  private readonly modSummary: IntegratedState['mods'];
   private economyTimer = 0;
   private dialogueNodeId = 'greeting';
   private dialogueChoiceIndex = 0;
@@ -389,6 +391,14 @@ export class IntegratedWorld {
     this.metrics.weatherChecksum = weather0.checksum;
     this.addVersion('v3.30.0', 'Save-game cloud sync format', `delta encoding, vector-clock conflict resolution, checksum chain; base save checksum ${this.baseSave.checksum}, paths ${Object.keys(this.baseSave.data).length}`);
     this.metrics.saveChecksum = this.baseSave.checksum;
+    const modResolution = resolveModLoadOrder(SAMPLE_MODS, '3.31.0');
+    const modResult = applyMods(this.entities, modResolution);
+    this.entities.splice(0, this.entities.length, ...modResult.entities);
+    this.events.push(...modResult.events);
+    this.modSummary = { valid: modResolution.valid, order: modResolution.order, applied: modResult.applied, spawned: modResult.spawned, recolored: modResult.recolored, rejected: modResult.rejected, errors: modResolution.errors };
+    this.addVersion('v3.31.0', 'Mod package format', `manifest validation, dependency resolution, permission sandbox, load order ${modResolution.order.join(' then ')}; spawned ${modResult.spawned.join(', ')}; recolored ${modResult.recolored.join(', ')}`);
+    this.metrics.modsApplied = modResult.applied.length;
+    this.metrics.modEntities = modResult.spawned.length;
     this.metrics.entities = this.entities.length;
     this.metrics.cityBuildings = this.city.buildings.length;
     this.metrics.population = this.city.stats.population;
@@ -586,7 +596,7 @@ export class IntegratedWorld {
       entities: this.entities, npcs: this.npcs.map(n => ({ ...n, position: [...n.position] as Vec3 })),
       climate: this.climateSample, music: this.music, dialogue: { ...this.dialogue },
       quest: { id: 'reach-gate', status: this.questClaimed ? 'complete' : String(this.questLog.state('reach-gate')), objective: this.questClaimed ? 'claimed' : 'meet guide, then reach north gate' },
-      generatedQuests: this.generatedQuests, worldGraph: this.worldGraph, conversations: this.conversations, economy: this.economy.state(), saveSync: (() => { const snap = createSnapshot('integrated-world', 'player', this.tickCount, { player: this.player, driveMode: this.driveMode, reputation: this.factionReputation, questIndex: this.generatedQuestIndex, objectiveIndex: this.generatedObjectiveIndex }, this.baseSave.clock); const delta = encodeDelta(this.baseSave, snap); return { checksum: snap.checksum, deltaChanges: Object.keys(delta.changes).length, deltaBytes: JSON.stringify(delta).length, fullBytes: serializeSave(snap).length, clock: snap.clock }; })(), weatherFx: summarizeWeatherBuffer(generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900)), weatherPositions: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).positions], weatherSizes: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).sizes], activeDialogue: (() => { const c = this.conversations[this.conversations.length - 1]; const n = c.nodes.find(x => x.id === this.dialogueNodeId) ?? c.nodes[0]; return { conversationId: c.id, nodeId: n.id, choices: n.choices.map(ch => ch.label) }; })(), dungeonRoute: this.dungeonRoute, unlockedFastTravel: [...this.unlockedFastTravel], vehicle: { ...this.vehicleBody.state, position: [...this.vehicleBody.state.position] as Vec3 }, mount: { ...this.mountBody.state, position: [...this.mountBody.state.position] as Vec3 }, driveMode: this.driveMode,
+      generatedQuests: this.generatedQuests, worldGraph: this.worldGraph, conversations: this.conversations, economy: this.economy.state(), saveSync: (() => { const snap = createSnapshot('integrated-world', 'player', this.tickCount, { player: this.player, driveMode: this.driveMode, reputation: this.factionReputation, questIndex: this.generatedQuestIndex, objectiveIndex: this.generatedObjectiveIndex }, this.baseSave.clock); const delta = encodeDelta(this.baseSave, snap); return { checksum: snap.checksum, deltaChanges: Object.keys(delta.changes).length, deltaBytes: JSON.stringify(delta).length, fullBytes: serializeSave(snap).length, clock: snap.clock }; })(), mods: this.modSummary, weatherFx: summarizeWeatherBuffer(generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900)), weatherPositions: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).positions], weatherSizes: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).sizes], activeDialogue: (() => { const c = this.conversations[this.conversations.length - 1]; const n = c.nodes.find(x => x.id === this.dialogueNodeId) ?? c.nodes[0]; return { conversationId: c.id, nodeId: n.id, choices: n.choices.map(ch => ch.label) }; })(), dungeonRoute: this.dungeonRoute, unlockedFastTravel: [...this.unlockedFastTravel], vehicle: { ...this.vehicleBody.state, position: [...this.vehicleBody.state.position] as Vec3 }, mount: { ...this.mountBody.state, position: [...this.mountBody.state.position] as Vec3 }, driveMode: this.driveMode,
       activeGeneratedQuest: (() => { const q = this.generatedQuests[this.generatedQuestIndex]; const o = q.objectives[Math.min(this.generatedObjectiveIndex, q.objectives.length - 1)]; return { questId: q.id, title: q.title, objectiveIndex: this.generatedObjectiveIndex, objective: o.label, status: 'active', reputation: this.factionReputation }; })(),
       danger: this.danger, zoneRadius: zone, events: [...this.events].slice(-8),
       cloth: this.cloth.pos.map(p => [...p] as Vec3), ragdoll: this.ragdoll.joints.map(p => [...p] as Vec3),

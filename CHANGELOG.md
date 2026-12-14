@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.31.0] - 2026-12-13
+
+### Added
+- Mod package format (`src/modpackages/index.ts`): `ppe-mod/1`
+  manifests, engine compatibility, dependency version checks,
+  deterministic topological load order, cycle and missing dependency
+  rejection, duplicate detection.
+- Permission sandbox for declarative actions only: spawn entity,
+  recolor entity, emit event. Script fields are rejected and no
+  package code is evaluated.
+- Integrated sample packages frozen-beacons and district-banners.
+  They spawn a beacon and two banners in the playable district and
+  recolor the gate. HUD reports load order and applied actions.
+
+Why: procedural generation needs an extension surface that cannot
+turn content into arbitrary code execution. Manifests declare what a
+package needs, permissions bound what it can change, and load order
+is resolved before any world mutation.
+
+Proof: targeted mod package and integrated tests pass; full suite in
+CI. Capture load order frozen-beacons then district-banners, 3 mod
+entities, 357 total entities, 25 systems.
+
+Honest limits: declarative actions only. No script runtime, package
+download, signing, or store is included. Permission scope is spawn,
+recolor, and event emission.
+
 ## [3.30.0] - 2026-12-13
 
 ### Added

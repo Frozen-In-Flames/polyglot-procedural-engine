@@ -29,9 +29,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 9. v3.29.0 Particle and weather rendering data: precipitation,
    fog density fields, wind-blown particles as deterministic buffers. (shipped)
 10. v3.30.0 Save-game cloud sync format: delta encoding, conflict
-   resolution, checksum chain. (this release)
+   resolution, checksum chain. (shipped)
 11. v3.31.0 Mod package format: manifest, dependency resolution,
-    sandboxed script permissions, load order validation.
+    sandboxed script permissions, load order validation. (this release)
 12. v3.32.0 Replay and spectator system: input recording, seek,
     ghost comparison, deterministic re-simulation check.
 13. Post-batch: hardware test session (AWS G4dn or IWER), simulator
