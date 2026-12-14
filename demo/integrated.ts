@@ -197,11 +197,12 @@ visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVi
 function writeStats(): void {
   const c = state.climate;
   stats.textContent = [
-    `Integrated world v3.29 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Integrated world v3.30 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
     `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
     `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
     `Cast ${state.cast.map(c => `${c.name} (${c.role}, ${c.hairStyle}, ${c.outfit[2].kind})`).join(' | ')}`,
     `NPCs ${state.npcs.map(n => `${n.name}=${n.choice}/${n.activity}`).join(' ')}`,
+    `SaveSync checksum ${state.saveSync.checksum} delta ${state.saveSync.deltaChanges} changes ${state.saveSync.deltaBytes}/${state.saveSync.fullBytes} bytes`,
     `WeatherFX ${state.weatherFx.kind} particles ${state.weatherFx.count} fog ${state.weatherFx.fogMean} checksum ${state.weatherFx.checksum}`,
     `Economy index ${state.economy.priceIndex} stock ${state.economy.totalStock} routes ${state.economy.routes.length} shortages ${state.economy.shortages.map(x => `${x.good}@${x.zone}`).join(',') || 'none'}`,
     `Dialogue ${state.activeDialogue.conversationId}/${state.activeDialogue.nodeId} choices ${state.activeDialogue.choices.join(' | ') || 'none'}`,
@@ -278,11 +279,11 @@ function step(dt: number): void {
   get state() {
     return {
       player: state.player, playerCharacter: state.playerCharacter, cast: state.cast, npcs: state.npcs, climate: state.climate, music: state.music,
-      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, economy: state.economy, weatherFx: state.weatherFx, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
+      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, economy: state.economy, weatherFx: state.weatherFx, saveSync: state.saveSync, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
       entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
     };
   },
-  interact, toggleDrive: () => world.toggleDrive(), setDanger: (v: number) => world.setDanger(v),
+  interact, toggleDrive: () => world.toggleDrive(), exportSave: () => world.exportSave(), importSave: (text: string) => world.importSave(text), setDanger: (v: number) => world.setDanger(v),
 };
 
 const renderer = new Renderer(canvas);

@@ -124,4 +124,5 @@ export * as worldgraph from './worldgraph/index.js';
 export * as dialoguegen from './dialoguegen/index.js';
 export * as economy from './economy/index.js';
 export * as weatherfx from './weatherfx/index.js';
+export * as savesync from './savesync/index.js';
 export * as integrated from './integrated/index.js';

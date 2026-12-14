@@ -27,9 +27,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 8. v3.28.0 Economy simulation: supply/demand pricing across city
    districts, trade routes, shortage events. (shipped)
 9. v3.29.0 Particle and weather rendering data: precipitation,
-   fog density fields, wind-blown particles as deterministic buffers. (this release)
+   fog density fields, wind-blown particles as deterministic buffers. (shipped)
 10. v3.30.0 Save-game cloud sync format: delta encoding, conflict
-   resolution, checksum chain.
+   resolution, checksum chain. (this release)
 11. v3.31.0 Mod package format: manifest, dependency resolution,
     sandboxed script permissions, load order validation.
 12. v3.32.0 Replay and spectator system: input recording, seek,

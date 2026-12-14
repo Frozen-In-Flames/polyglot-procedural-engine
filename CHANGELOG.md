@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.30.0] - 2026-12-13
+
+### Added
+- Save-game cloud sync format (`src/savesync/index.ts`): flattened
+  path snapshots, delta encoding, removal lists, vector clocks,
+  conflict resolution, checksum chain verification, tamper rejection.
+- Integrated export and import of player progression state: position,
+  heading, stamina, health, gold, level, drive mode, reputation,
+  generated quest index, and objective index.
+- HUD save checksum, delta changes, delta bytes, and full bytes.
+
+Why: procedural worlds need portable progression state that can move
+between devices without trusting a single full snapshot. Deltas carry
+only changed paths, vector clocks decide conflicts, and checksums
+make corruption detectable before import.
+
+Proof: targeted save sync and integrated tests pass; full suite in
+CI. Capture base checksum 894999244, end checksum 283931411, 5 delta
+changes, 336 delta bytes, 379 full bytes, 354 entities, 24 systems.
+
+Honest limits: format and integrated export/import are implemented.
+No hosted cloud service, account system, or network transport is
+included. Full entity state is not serialized in this release.
+
 ## [3.29.0] - 2026-12-13
 
 ### Added
