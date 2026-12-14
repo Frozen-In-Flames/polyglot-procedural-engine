@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.24.0] - 2026-12-13
+
+### Added
+- Quest generation from world state (`src/questgen/index.ts`): delivery,
+  survey, escort, repair, and gather quests bound to generated city
+  zones, landmarks, climate gates, faction reputation, and cast givers.
+- Solvability validation: every objective carries a road-graph path;
+  quests enter the world only with outbound and return paths proven.
+- Integrated quest markers, active objective HUD, interaction
+  progression, gold, reputation, and item rewards in the 3D district.
+
+Why: the integrated world had one fixed gate quest. Procedural worlds
+need objectives generated from the same city, climate, faction, and
+cast state the player sees, with solvability proven before play.
+
+Proof: targeted quest and integrated tests pass; full suite runs in CI.
+Gameplay video and measured state are in
+`proof/quest-generation-2026-12-13/`: 6 quests, 6 solvable, 351 entities.
+
+Honest limits: objective completion is proximity plus interaction;
+combat, escort following, and item consumption are not simulated in
+this release. Hardware timing remains post-batch proof.
+
 ## [3.23.0] - 2026-12-13
 
 ### Added

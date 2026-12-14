@@ -61,8 +61,8 @@ addMesh(root, 'ground', unitBox, colorMat({ r: 18, g: 52, b: 38 }), [0, -1.2, 0]
 
 const entityNodes = new Map<string, SceneNode>();
 for (const e of state.entities) {
-  const geo = e.kind === 'gate' || e.kind === 'landmark' ? ringGeo : unitBox;
-  const effects = e.kind === 'gate' || e.kind === 'landmark' ? ['pulse', 'fresnel'] as const : e.kind === 'building' ? ['noise'] as const : [] as const;
+  const geo = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' ? ringGeo : unitBox;
+  const effects = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' ? ['pulse', 'fresnel'] as const : e.kind === 'building' ? ['noise'] as const : [] as const;
   const node = addMesh(root, e.id, geo, colorMat(e.color, [...effects], e.kind === 'gate'), e.position, e.scale);
   if (e.kind === 'gate') node.rotation = fromAxisAngle([0, 1, 0], 0.2);
   entityNodes.set(e.id, node);
@@ -196,11 +196,12 @@ visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVi
 function writeStats(): void {
   const c = state.climate;
   stats.textContent = [
-    `Integrated world v3.23 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Integrated world v3.24 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
     `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
     `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
     `Cast ${state.cast.map(c => `${c.name} (${c.role}, ${c.hairStyle}, ${c.outfit[2].kind})`).join(' | ')}`,
     `NPCs ${state.npcs.map(n => `${n.name}=${n.choice}/${n.activity}`).join(' ')}`,
+    `Generated quest ${state.activeGeneratedQuest.title}: ${state.activeGeneratedQuest.objective} reputation ${state.activeGeneratedQuest.reputation}`,
     `Music ${state.music.state} bar ${state.music.bar} ${state.music.bpm}bpm checksum ${state.checksum}`,
   ].join('\n');
   if (!subtitle.textContent) subtitle.textContent = `${state.dialogue.speaker}: ${state.dialogue.text}`;
@@ -226,6 +227,7 @@ function step(dt: number): void {
   const gate = entityNodes.get('gate')!;
   gate.rotation = quatMultiply(fromAxisAngle([0, 1, 0], state.time * 0.35), fromAxisAngle([0, 0, 1], Math.sin(state.time) * 0.08));
   gate.markDirty();
+  for (const q of state.generatedQuests) { const marker = entityNodes.get(`marker-${q.id}`); if (marker) { marker.rotation = quatMultiply(fromAxisAngle([0, 1, 0], state.time * 0.8), fromAxisAngle([1, 0, 0], Math.PI / 2)); marker.markDirty(); } }
   zoneRing.scale = [state.zoneRadius, state.zoneRadius, state.zoneRadius];
   zoneRing.markDirty();
 
@@ -256,7 +258,7 @@ function step(dt: number): void {
   get state() {
     return {
       player: state.player, playerCharacter: state.playerCharacter, cast: state.cast, npcs: state.npcs, climate: state.climate, music: state.music,
-      quest: state.quest, danger: state.danger, checksum: state.checksum,
+      quest: state.quest, generatedQuests: state.generatedQuests, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
       entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
     };
   },

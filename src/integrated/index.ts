@@ -31,12 +31,13 @@ import { optimizeLiveWorld, evaluateLiveWorld } from '../quantum/live.js';
 import { generateCityDistrict, findRoadPath, validateCityDistrict } from '../world/citygen.js';
 import { Climate, type ClimateSample } from '../world/climate.js';
 import { AdaptiveMusicDirector, type BarDecision, type MusicState } from '../audio/director.js';
+import { generateQuests, validateGeneratedQuest, type GeneratedQuest } from '../questgen/index.js';
 import { generateCast, generateCharacter, validateCharacter, type CharacterAppearance, type CharacterRole } from '../characters/index.js';
 import { auditPalette, simulateColorVision, InputMap, subtitleCues, defaultProfile, effectIntensity, type ColorVision, type Rgb } from '../ui/accessibility.js';
 
 export type Vec3 = [number, number, number];
 export interface WorldEntity {
-  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner';
+  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner' | 'quest-marker';
   position: Vec3; scale: Vec3; color: Rgb; zone?: string; solid: boolean;
 }
 export interface IntegratedNpc {
@@ -51,6 +52,7 @@ export interface IntegratedState {
   entities: WorldEntity[]; npcs: IntegratedNpc[]; climate: ClimateSample;
   music: BarDecision; dialogue: { speaker: string; text: string; voiceId: string; mouth: number };
   quest: { id: string; status: string; objective: string };
+  generatedQuests: GeneratedQuest[]; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
   danger: number; zoneRadius: number; checksum: number; events: string[];
   cloth: Vec3[]; ragdoll: Vec3[];
   versions: VersionEvidence[]; exports: Record<string, unknown>;
@@ -112,6 +114,10 @@ export class IntegratedWorld {
   private readonly exportsMap: Record<string, unknown> = {};
   private readonly metrics: Record<string, number | string | boolean> = {};
   private questClaimed = false;
+  private readonly generatedQuests: GeneratedQuest[];
+  private generatedQuestIndex = 0;
+  private generatedObjectiveIndex = 0;
+  private factionReputation = 0;
   private voxelBlasted = false;
   readonly vision: ColorVision = 'typical';
 
@@ -124,6 +130,7 @@ export class IntegratedWorld {
     this.music = this.director.nextBar('explore', this.danger);
     this.cast = generateCast(this.seed);
     this.playerCharacter = generateCharacter(this.seed, 'player', 0);
+    this.generatedQuests = generateQuests(this.seed, this.city, this.climateSample, this.cast, 6);
     this.vehicle.position = [10, 0.8, 24];
     this.vehicle.heading = -0.5;
     for (let x = 0; x < 5; x++) for (let y = 0; y < 3; y++) this.voxels.add(x, y, 0);
@@ -160,6 +167,7 @@ export class IntegratedWorld {
       this.entities.push({ id: `landmark-${lm.kind}-${lm.id}`, kind: 'landmark', position: [lm.position.x, Math.max(7, lm.height), lm.position.z], scale: [5, 5, 5], color: rgb(253, 224, 71), solid: false });
     }
     this.entities.push({ id: 'gate', kind: 'gate', position: [0, 6, -24], scale: [7, 7, 7], color: rgb(249, 115, 22), solid: false });
+    for (const q of this.generatedQuests) this.entities.push({ id: `marker-${q.id}`, kind: 'quest-marker', position: q.objectives[0].position, scale: [3.2, 3.2, 3.2], color: rgb(34, 211, 238), solid: false });
     this.entities.push({ id: 'vehicle', kind: 'vehicle', position: [...this.vehicle.position], scale: [2.2, 1.1, 4.2], color: rgb(239, 68, 68), solid: false });
 
     // v3.17 AAA dungeon becomes a walkable 3D arena inside the district.
@@ -337,6 +345,10 @@ export class IntegratedWorld {
     const castValid = [...this.cast, this.playerCharacter].every(c => validateCharacter(c).valid);
     this.addVersion('v3.23.0', 'Procedural character generator', `${this.cast.length} NPC identities plus player generated from seed, valid ${castValid}, names ${this.cast.map(c => c.name).join(', ')}, five outfit layers each, proportions and gait drive 3D bodies, voice hooks assigned`);
     this.metrics.castValid = castValid;
+    const questProof = this.generatedQuests.map(q => validateGeneratedQuest(q, this.climateSample, 100).valid);
+    this.addVersion('v3.24.0', 'Quest generation from world state', `${this.generatedQuests.length} quests generated from city zones, landmarks, climate, factions, and cast; solvable ${this.generatedQuests.filter(q => q.solvable).length}/${this.generatedQuests.length}; validation ${questProof.filter(Boolean).length}/${questProof.length}; markers placed in 3D world`);
+    this.metrics.generatedQuests = this.generatedQuests.length;
+    this.metrics.generatedQuestsSolvable = this.generatedQuests.filter(q => q.solvable).length;
     this.metrics.entities = this.entities.length;
     this.metrics.cityBuildings = this.city.buildings.length;
     this.metrics.population = this.city.stats.population;
@@ -352,6 +364,28 @@ export class IntegratedWorld {
   setDanger(value: number): void { this.danger = Math.max(0, Math.min(1, value)); }
 
   interact(): string {
+    const generated = this.generatedQuests[this.generatedQuestIndex];
+    if (generated && this.generatedObjectiveIndex < generated.objectives.length) {
+      const objective = generated.objectives[this.generatedObjectiveIndex];
+      const dist = Math.hypot(this.player.position[0] - objective.position[0], this.player.position[2] - objective.position[2]);
+      if (dist < 14) {
+        this.generatedObjectiveIndex++;
+        if (this.generatedObjectiveIndex >= generated.objectives.length) {
+          this.player.gold += generated.rewards.gold;
+          this.factionReputation += generated.rewards.reputation;
+          this.inventory.add(generated.rewards.item);
+          this.events.push(`Generated quest complete: ${generated.title}, +${generated.rewards.gold} gold, +${generated.rewards.reputation} reputation.`);
+          this.dialogue = { speaker: generated.giverName, text: `Quest complete. ${generated.faction} reputation is now ${this.factionReputation}.`, voiceId: 'voice_aries', mouth: 0.6 };
+          this.generatedQuestIndex = Math.min(this.generatedQuests.length - 1, this.generatedQuestIndex + 1);
+          this.generatedObjectiveIndex = 0;
+          return 'generated-quest-complete';
+        }
+        const next = generated.objectives[this.generatedObjectiveIndex];
+        this.events.push(`Generated objective complete: ${objective.label}. Next: ${next.label}.`);
+        this.dialogue = { speaker: generated.giverName, text: next.label, voiceId: 'voice_aries', mouth: 0.6 };
+        return 'generated-objective-complete';
+      }
+    }
     const gateDist = Math.hypot(this.player.position[0], this.player.position[2] + 24);
     if (gateDist < 9 && !this.questClaimed) {
       this.questLog.completeObjective('reach-gate', 'meet-guide');
@@ -459,6 +493,8 @@ export class IntegratedWorld {
       entities: this.entities, npcs: this.npcs.map(n => ({ ...n, position: [...n.position] as Vec3 })),
       climate: this.climateSample, music: this.music, dialogue: { ...this.dialogue },
       quest: { id: 'reach-gate', status: this.questClaimed ? 'complete' : String(this.questLog.state('reach-gate')), objective: this.questClaimed ? 'claimed' : 'meet guide, then reach north gate' },
+      generatedQuests: this.generatedQuests,
+      activeGeneratedQuest: (() => { const q = this.generatedQuests[this.generatedQuestIndex]; const o = q.objectives[Math.min(this.generatedObjectiveIndex, q.objectives.length - 1)]; return { questId: q.id, title: q.title, objectiveIndex: this.generatedObjectiveIndex, objective: o.label, status: 'active', reputation: this.factionReputation }; })(),
       danger: this.danger, zoneRadius: zone, events: [...this.events].slice(-8),
       cloth: this.cloth.pos.map(p => [...p] as Vec3), ragdoll: this.ragdoll.joints.map(p => [...p] as Vec3),
       versions: this.versions, exports: this.exportsMap,

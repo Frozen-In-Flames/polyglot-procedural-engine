@@ -15,9 +15,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 2. v3.22.0 Integrated world: v3.6-v3.21 systems in one playable
    3D district. (shipped)
 3. v3.23.0 Procedural character generator: seeded body proportions,
-   palette, outfit layers, name/voice assignment hooks. (this release)
+   palette, outfit layers, name/voice assignment hooks. (shipped)
 4. v3.24.0 Quest generation from world state: objectives bound to
-   city/climate/faction data with solvability validation.
+   city/climate/faction data with solvability validation. (this release)
 5. v3.25.0 Vehicle and mount physics profiles: arcade handling model,
    terrain grip from climate modifiers.
 6. v3.26.0 Procedural dungeon-to-city link: multi-level world graph
