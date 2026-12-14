@@ -45,7 +45,7 @@ import { auditPalette, simulateColorVision, InputMap, subtitleCues, defaultProfi
 
 export type Vec3 = [number, number, number];
 export interface WorldEntity {
-  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner' | 'quest-marker' | 'mount' | 'portal';
+  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner' | 'quest-marker' | 'mount' | 'portal' | 'replay-ghost';
   position: Vec3; scale: Vec3; color: Rgb; zone?: string; solid: boolean;
 }
 export interface IntegratedNpc {
@@ -193,7 +193,7 @@ export class IntegratedWorld {
     for (const q of this.generatedQuests) this.entities.push({ id: `marker-${q.id}`, kind: 'quest-marker', position: q.objectives[0].position, scale: [3.2, 3.2, 3.2], color: rgb(34, 211, 238), solid: false });
     this.entities.push({ id: 'vehicle', kind: 'vehicle', position: [...this.vehicleBody.state.position], scale: [2.2, 1.1, 4.2], color: rgb(239, 68, 68), solid: false });
     this.entities.push({ id: 'mount', kind: 'mount', position: [...this.mountBody.state.position], scale: [1.4, 1.8, 3.2], color: rgb(180, 120, 70), solid: false });
-    this.entities.push({ id: 'replay-ghost', kind: 'quest-marker', position: [0, 2.4, 34], scale: [2.6, 2.6, 2.6], color: rgb(244, 114, 182), solid: false });
+    this.entities.push({ id: 'replay-ghost', kind: 'replay-ghost', position: [0, 2.4, 34], scale: [2.6, 2.6, 2.6], color: rgb(244, 114, 182), solid: false });
 
     // v3.17 AAA dungeon becomes a walkable 3D arena inside the district.
     const dungeon = generateDungeon(this.seed, { roomCount: 9, level: 2 });

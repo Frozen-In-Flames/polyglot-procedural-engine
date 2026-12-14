@@ -63,13 +63,13 @@ export class ReplayRecorder {
     this.events.push({ tick, action: { ...action } });
   }
   recordFrame(frame: Omit<ReplayFrame, 'checksum'>): ReplayFrame {
+    // Preserve exact inputs and transforms for re-simulation. Only the
+    // checksum text is rounded, so serialization remains stable without
+    // changing the simulated trajectory.
     const normalized: Omit<ReplayFrame, 'checksum'> = {
       ...frame,
-      dt: round(frame.dt),
-      move: [round(frame.move[0]), round(frame.move[1])],
-      heading: round(frame.heading),
-      position: [round(frame.position[0]), round(frame.position[1]), round(frame.position[2])],
-      playerHeading: round(frame.playerHeading),
+      move: [frame.move[0], frame.move[1]],
+      position: [frame.position[0], frame.position[1], frame.position[2]],
     };
     this.checksum = replayChecksum(this.checksum, normalized);
     const recorded = { ...normalized, checksum: this.checksum };

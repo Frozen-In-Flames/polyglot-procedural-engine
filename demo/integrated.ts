@@ -61,8 +61,8 @@ addMesh(root, 'ground', unitBox, colorMat({ r: 18, g: 52, b: 38 }), [0, -1.2, 0]
 
 const entityNodes = new Map<string, SceneNode>();
 for (const e of state.entities) {
-  const geo = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' || e.id.startsWith('mod-beacon') ? ringGeo : unitBox;
-  const effects = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' || e.id.startsWith('mod-') ? ['pulse', 'fresnel'] as const : e.kind === 'building' ? ['noise'] as const : [] as const;
+  const geo = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' || e.kind === 'replay-ghost' || e.id.startsWith('mod-beacon') ? ringGeo : unitBox;
+  const effects = e.kind === 'gate' || e.kind === 'landmark' || e.kind === 'quest-marker' || e.kind === 'portal' || e.kind === 'replay-ghost' || e.id.startsWith('mod-') ? ['pulse', 'fresnel'] as const : e.kind === 'building' ? ['noise'] as const : [] as const;
   const node = addMesh(root, e.id, geo, colorMat(e.color, [...effects], e.kind === 'gate'), e.position, e.scale);
   if (e.kind === 'gate') node.rotation = fromAxisAngle([0, 1, 0], 0.2);
   entityNodes.set(e.id, node);
