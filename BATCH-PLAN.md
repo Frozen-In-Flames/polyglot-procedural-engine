@@ -23,9 +23,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 6. v3.26.0 Procedural dungeon-to-city link: multi-level world graph
    with portal travel times and fast-travel validation. (shipped)
 7. v3.27.0 Dialogue generation: seeded conversation graphs with
-   faction, reputation, and climate-aware lines, lip-sync timing. (this release)
+   faction, reputation, and climate-aware lines, lip-sync timing. (shipped)
 8. v3.28.0 Economy simulation: supply/demand pricing across city
-   districts, trade routes, shortage events.
+   districts, trade routes, shortage events. (this release)
 9. v3.29.0 Particle and weather rendering data: precipitation,
    fog density fields, wind-blown particles as deterministic buffers.
 10. v3.30.0 Save-game cloud sync format: delta encoding, conflict

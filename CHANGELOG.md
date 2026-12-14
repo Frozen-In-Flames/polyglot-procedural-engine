@@ -1,5 +1,26 @@
 # Changelog
 
+## [3.28.0] - 2026-12-13
+
+### Added
+- Economy simulation (`src/economy/index.ts`): five district markets,
+  five goods, supply and demand per hour, stock scarcity pricing,
+  season and weather production modifiers, energy demand in cold.
+- Trade routes planned over the world graph: cheapest to priciest
+  district per good, executed only when arbitrage covers travel cost,
+  with transit loss. Shortage detection and events.
+- Integrated economy tick, HUD price index, stock, routes, shortages.
+
+Why: quests paid gold into a world with no prices. District zones,
+climate, and travel routes now determine what goods cost and where
+shortages form.
+
+Proof: targeted economy and integrated tests pass; full suite in CI.
+Measured price index 1.24 during capture, 354 entities, 22 systems.
+
+Honest limits: deterministic market model, not calibrated economics.
+Player shop UI is not included; trade API is module-tested.
+
 ## [3.27.0] - 2026-12-13
 
 ### Added

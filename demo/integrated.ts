@@ -197,11 +197,12 @@ visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVi
 function writeStats(): void {
   const c = state.climate;
   stats.textContent = [
-    `Integrated world v3.27 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Integrated world v3.28 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
     `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
     `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
     `Cast ${state.cast.map(c => `${c.name} (${c.role}, ${c.hairStyle}, ${c.outfit[2].kind})`).join(' | ')}`,
     `NPCs ${state.npcs.map(n => `${n.name}=${n.choice}/${n.activity}`).join(' ')}`,
+    `Economy index ${state.economy.priceIndex} stock ${state.economy.totalStock} routes ${state.economy.routes.length} shortages ${state.economy.shortages.map(x => `${x.good}@${x.zone}`).join(',') || 'none'}`,
     `Dialogue ${state.activeDialogue.conversationId}/${state.activeDialogue.nodeId} choices ${state.activeDialogue.choices.join(' | ') || 'none'}`,
     `World graph ${state.worldGraph.nodes.length} nodes connected ${state.worldGraph.validation.connected} dungeon route ${state.dungeonRoute?.travelSeconds.toFixed(1)}s portals ${state.dungeonRoute?.portals}`,
     `Drive ${state.driveMode} car ${state.vehicle.speed.toFixed(1)}m/s grip ${state.vehicle.grip.toFixed(2)} ${state.vehicle.surface} mount ${state.mount.speed.toFixed(1)}m/s stamina ${state.mount.stamina.toFixed(2)}`,
@@ -271,7 +272,7 @@ function step(dt: number): void {
   get state() {
     return {
       player: state.player, playerCharacter: state.playerCharacter, cast: state.cast, npcs: state.npcs, climate: state.climate, music: state.music,
-      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
+      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, economy: state.economy, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
       entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
     };
   },
