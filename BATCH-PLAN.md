@@ -21,9 +21,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 5. v3.25.0 Vehicle and mount physics profiles: arcade handling model,
    terrain grip from climate modifiers. (shipped)
 6. v3.26.0 Procedural dungeon-to-city link: multi-level world graph
-   with portal travel times and fast-travel validation. (this release)
+   with portal travel times and fast-travel validation. (shipped)
 7. v3.27.0 Dialogue generation: seeded conversation graphs with
-   faction, reputation, and climate-aware lines, lip-sync timing.
+   faction, reputation, and climate-aware lines, lip-sync timing. (this release)
 8. v3.28.0 Economy simulation: supply/demand pricing across city
    districts, trade routes, shortage events.
 9. v3.29.0 Particle and weather rendering data: precipitation,

@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.27.0] - 2026-12-13
+
+### Added
+- Dialogue generation (`src/dialoguegen/index.ts`): seeded conversation
+  graphs per cast member with greeting, climate, quest, reputation,
+  and farewell nodes; choices carry reputation deltas.
+- Lines bind speaker identity, role, faction, reputation, season,
+  weather, traction, and active quest title. Every line carries voice
+  model, pitch, rate, viseme timeline, and duration for lip-sync.
+- Integrated interaction advances generated dialogue in the 3D
+  district and updates faction reputation.
+
+Why: dialogue was two fixed guide lines. The cast, quests, factions,
+and climate now exist as world state, so conversation must generate
+from that state instead of ignoring it.
+
+Proof: targeted dialogue and integrated tests pass; full suite in CI.
+Measured: 6 conversations, 6 valid, 354 entities, 21 systems.
+
+Honest limits: generated templates bound to world state, not a
+language model. Visemes are grapheme timing, not phonetic analysis.
+
 ## [3.26.0] - 2026-12-13
 
 ### Added

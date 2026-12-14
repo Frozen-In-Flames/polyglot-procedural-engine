@@ -121,4 +121,5 @@ export * as characters from './characters/index.js';
 export * as questgen from './questgen/index.js';
 export * as vehicles from './vehicles/index.js';
 export * as worldgraph from './worldgraph/index.js';
+export * as dialoguegen from './dialoguegen/index.js';
 export * as integrated from './integrated/index.js';
