@@ -11,7 +11,7 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 ## Batch queue (10+ updates)
 
 1. v3.21.0 Behavior trees + utility AI, climate, city districts,
-   adaptive music director, accessibility profiles. (this release)
+   adaptive music director, accessibility profiles. (shipped)
 2. v3.22.0 Integrated world: v3.6-v3.21 systems in one playable
    3D district. (shipped)
 3. v3.23.0 Procedural character generator: seeded body proportions,
@@ -31,9 +31,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 10. v3.30.0 Save-game cloud sync format: delta encoding, conflict
    resolution, checksum chain. (shipped)
 11. v3.31.0 Mod package format: manifest, dependency resolution,
-    sandboxed script permissions, load order validation. (this release)
+    sandboxed script permissions, load order validation. (shipped)
 12. v3.32.0 Replay and spectator system: input recording, seek,
-    ghost comparison, deterministic re-simulation check.
+    ghost comparison, deterministic re-simulation check. (shipped)
 13. Post-batch: hardware test session (AWS G4dn or IWER), simulator
     proof, frame timing on real GPU, recorded.
 

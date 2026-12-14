@@ -1,5 +1,31 @@
 # Changelog
 
+## [3.32.0] - 2026-12-13
+
+### Added
+- Replay and spectator system (`src/replay/index.ts`): input frames,
+  discrete action events, chained frame checksums, JSON export and
+  parse verification, tick seek, ghost comparison.
+- Integrated recording of movement, heading, danger, drive mode, and
+  interaction. Pink ghost ring trails the recorded player path in the
+  playable district and follows spectator seek.
+- Deterministic re-simulation verification in a fresh integrated
+  world, comparing final checksum, player position, gold, and level.
+- HUD replay frames, events, checksum, ghost tick, ghost distance,
+  and verification state.
+
+Why: deterministic procedural worlds should be able to prove a run
+from seed plus inputs. Replay turns gameplay into a verifiable
+artifact for debugging, spectator review, and regression proof.
+
+Proof: targeted replay and integrated tests pass; full suite in CI.
+Capture recorded 432 frames, checksum 776083482, 358 entities, 26
+systems. Test re-simulation verified 120 frames with three actions.
+
+Honest limits: full NPC, economy, and entity state are not stored
+per frame; re-simulation depends on seeded determinism. Network
+spectator transport is not included.
+
 ## [3.31.0] - 2026-12-13
 
 ### Added

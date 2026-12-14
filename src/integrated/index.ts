@@ -31,6 +31,7 @@ import { optimizeLiveWorld, evaluateLiveWorld } from '../quantum/live.js';
 import { generateCityDistrict, findRoadPath, validateCityDistrict } from '../world/citygen.js';
 import { Climate, type ClimateSample } from '../world/climate.js';
 import { AdaptiveMusicDirector, type BarDecision, type MusicState } from '../audio/director.js';
+import { ReplayRecorder, seekReplay as seekReplayData, compareGhost, serializeReplay, type Replay } from '../replay/index.js';
 import { SAMPLE_MODS, resolveModLoadOrder, applyMods } from '../modpackages/index.js';
 import { createSnapshot, encodeDelta, serializeSave, parseSave, type SaveSnapshot } from '../savesync/index.js';
 import { generateWeatherBuffer, summarizeWeatherBuffer } from '../weatherfx/index.js';
@@ -59,7 +60,7 @@ export interface IntegratedState {
   entities: WorldEntity[]; npcs: IntegratedNpc[]; climate: ClimateSample;
   music: BarDecision; dialogue: { speaker: string; text: string; voiceId: string; mouth: number };
   quest: { id: string; status: string; objective: string };
-  generatedQuests: GeneratedQuest[]; vehicle: VehicleState; worldGraph: WorldGraph; conversations: GeneratedConversation[]; economy: EconomyState; weatherFx: Record<string, number | string>; saveSync: { checksum: number; deltaChanges: number; deltaBytes: number; fullBytes: number; clock: Record<string, number> }; mods: { valid: boolean; order: string[]; applied: string[]; spawned: string[]; recolored: string[]; rejected: string[]; errors: string[] }; weatherPositions: number[]; weatherSizes: number[]; activeDialogue: { conversationId: string; nodeId: string; choices: string[] }; dungeonRoute: Route | null; unlockedFastTravel: string[]; mount: VehicleState; driveMode: 'foot' | 'vehicle' | 'mount'; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
+  generatedQuests: GeneratedQuest[]; vehicle: VehicleState; worldGraph: WorldGraph; conversations: GeneratedConversation[]; economy: EconomyState; weatherFx: Record<string, number | string>; saveSync: { checksum: number; deltaChanges: number; deltaBytes: number; fullBytes: number; clock: Record<string, number> }; mods: { valid: boolean; order: string[]; applied: string[]; spawned: string[]; recolored: string[]; rejected: string[]; errors: string[] }; replay: { frames: number; events: number; durationSeconds: number; finalChecksum: number; spectatorTick: number; ghostPosition: Vec3; ghostDistance: number; verified: boolean | null }; weatherPositions: number[]; weatherSizes: number[]; activeDialogue: { conversationId: string; nodeId: string; choices: string[] }; dungeonRoute: Route | null; unlockedFastTravel: string[]; mount: VehicleState; driveMode: 'foot' | 'vehicle' | 'mount'; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
   danger: number; zoneRadius: number; checksum: number; events: string[];
   cloth: Vec3[]; ragdoll: Vec3[];
   versions: VersionEvidence[]; exports: Record<string, unknown>;
@@ -113,6 +114,9 @@ export class IntegratedWorld {
   private readonly economy: Economy;
   private readonly baseSave: SaveSnapshot;
   private readonly modSummary: IntegratedState['mods'];
+  private readonly replayRecorder: ReplayRecorder;
+  private spectatorTick = 0;
+  private replayVerified: boolean | null = null;
   private economyTimer = 0;
   private dialogueNodeId = 'greeting';
   private dialogueChoiceIndex = 0;
@@ -142,6 +146,7 @@ export class IntegratedWorld {
 
   constructor(seed = 2026) {
     this.seed = seed >>> 0;
+    this.replayRecorder = new ReplayRecorder(this.seed);
     this.city = generateCityDistrict({ seed: this.seed, cols: 5, rows: 4, blockSize: 42 });
     this.climateObj = new Climate(this.seed);
     this.climateSample = this.climateObj.advance(24 * 100 + 9);
@@ -188,6 +193,7 @@ export class IntegratedWorld {
     for (const q of this.generatedQuests) this.entities.push({ id: `marker-${q.id}`, kind: 'quest-marker', position: q.objectives[0].position, scale: [3.2, 3.2, 3.2], color: rgb(34, 211, 238), solid: false });
     this.entities.push({ id: 'vehicle', kind: 'vehicle', position: [...this.vehicleBody.state.position], scale: [2.2, 1.1, 4.2], color: rgb(239, 68, 68), solid: false });
     this.entities.push({ id: 'mount', kind: 'mount', position: [...this.mountBody.state.position], scale: [1.4, 1.8, 3.2], color: rgb(180, 120, 70), solid: false });
+    this.entities.push({ id: 'replay-ghost', kind: 'quest-marker', position: [0, 2.4, 34], scale: [2.6, 2.6, 2.6], color: rgb(244, 114, 182), solid: false });
 
     // v3.17 AAA dungeon becomes a walkable 3D arena inside the district.
     const dungeon = generateDungeon(this.seed, { roomCount: 9, level: 2 });
@@ -399,6 +405,9 @@ export class IntegratedWorld {
     this.addVersion('v3.31.0', 'Mod package format', `manifest validation, dependency resolution, permission sandbox, load order ${modResolution.order.join(' then ')}; spawned ${modResult.spawned.join(', ')}; recolored ${modResult.recolored.join(', ')}`);
     this.metrics.modsApplied = modResult.applied.length;
     this.metrics.modEntities = modResult.spawned.length;
+    this.addVersion('v3.32.0', 'Replay and spectator system', 'input and action recording, chained frame checksums, tick seek, ghost comparison, deterministic re-simulation verification; pink ghost ring trails or spectates recorded player path in 3D district');
+    this.metrics.replayFrames = 0;
+    this.metrics.replayChecksum = this.replayRecorder.finalChecksum;
     this.metrics.entities = this.entities.length;
     this.metrics.cityBuildings = this.city.buildings.length;
     this.metrics.population = this.city.stats.population;
@@ -411,7 +420,7 @@ export class IntegratedWorld {
     this.versions.push({ version, system, evidence, activeInWorld: true });
   }
 
-  setDanger(value: number): void { this.danger = Math.max(0, Math.min(1, value)); }
+  setDanger(value: number): void { this.danger = Math.max(0, Math.min(1, value)); this.replayRecorder.recordAction(this.tickCount, { type: 'set-danger', value: this.danger }); }
 
   exportSave(): string {
     return serializeSave(createSnapshot('integrated-world', 'player', this.tickCount, {
@@ -431,9 +440,10 @@ export class IntegratedWorld {
     this.events.push(`Save imported at tick ${snapshot.tick}, checksum ${snapshot.checksum}.`);
     return 'save-imported';
   }
-  toggleDrive(): string { this.driveMode = this.driveMode === 'foot' ? 'vehicle' : this.driveMode === 'vehicle' ? 'mount' : 'foot'; this.events.push(`Drive mode: ${this.driveMode}.`); return this.driveMode; }
+  toggleDrive(): string { this.replayRecorder.recordAction(this.tickCount, { type: 'toggle-drive' }); this.driveMode = this.driveMode === 'foot' ? 'vehicle' : this.driveMode === 'vehicle' ? 'mount' : 'foot'; this.events.push(`Drive mode: ${this.driveMode}.`); return this.driveMode; }
 
   interact(): string {
+    this.replayRecorder.recordAction(this.tickCount, { type: 'interact' });
     for (const [fromId, toId] of [['portal-city', 'portal-dungeon'], ['portal-dungeon', 'portal-city']] as const) {
       const from = this.worldGraph.nodes.find(n => n.id === fromId)!;
       const to = this.worldGraph.nodes.find(n => n.id === toId)!;
@@ -511,6 +521,41 @@ export class IntegratedWorld {
     return 'dialogue';
   }
 
+  exportReplay(): string { return serializeReplay(this.replayRecorder.replay()); }
+  seekReplay(tick: number): IntegratedState['replay'] {
+    this.spectatorTick = Math.max(0, Math.min(this.tickCount, Math.floor(tick)));
+    const seek = seekReplayData(this.replayRecorder.replay(), this.spectatorTick);
+    const ghost = this.entities.find(e => e.id === 'replay-ghost');
+    if (ghost) ghost.position = [seek.ghostPosition[0], 2.4, seek.ghostPosition[2]];
+    this.events.push(`Replay spectator seek to tick ${this.spectatorTick}.`);
+    return this.state().replay;
+  }
+  verifyReplay(): { valid: boolean; frames: number; finalChecksum: number; resimulatedChecksum: number; positionDelta: number } {
+    const replay: Replay = this.replayRecorder.replay();
+    const fresh = new IntegratedWorld(this.seed);
+    const applied = new Set<number>();
+    const applyEvents = (beforeTick: number) => {
+      replay.events.forEach((event, index) => {
+        if (applied.has(index) || event.tick >= beforeTick) return;
+        applied.add(index);
+        if (event.action.type === 'interact') fresh.interact();
+        else if (event.action.type === 'toggle-drive') fresh.toggleDrive();
+        else fresh.setDanger(event.action.value);
+      });
+    };
+    for (const frame of replay.frames) {
+      applyEvents(frame.tick);
+      fresh.step(frame.dt, frame.move, frame.heading);
+    }
+    applyEvents(Number.POSITIVE_INFINITY);
+    const freshState = fresh.state();
+    const positionDelta = Math.hypot(freshState.player.position[0] - this.player.position[0], freshState.player.position[2] - this.player.position[2]);
+    const valid = freshState.replay.finalChecksum === replay.finalChecksum && positionDelta < 0.001 && freshState.player.gold === this.player.gold && freshState.player.level === this.player.level;
+    this.replayVerified = valid;
+    this.events.push(`Replay re-simulation ${valid ? 'verified' : 'mismatch'} across ${replay.frames.length} frames.`);
+    return { valid, frames: replay.frames.length, finalChecksum: replay.finalChecksum, resimulatedChecksum: freshState.replay.finalChecksum, positionDelta };
+  }
+
   step(dtSeconds: number, move: [number, number], heading = this.player.heading): IntegratedState {
     const dt = Math.max(0, Math.min(0.05, dtSeconds));
     this.tickCount++; this.time += dt; this.player.heading = heading;
@@ -584,6 +629,14 @@ export class IntegratedWorld {
       this.music = this.director.nextBar(state, this.danger);
     }
     this.dialogue.mouth = mouthOpennessAt(this.dialogueTimeline, this.time % 2.4);
+    this.replayRecorder.recordFrame({ tick: this.tickCount, dt, move: [move[0], move[1]], heading, position: [...this.player.position] as Vec3, playerHeading: this.player.heading, gold: this.player.gold, level: this.player.level });
+    if (this.spectatorTick > 0 && this.spectatorTick < this.tickCount) this.spectatorTick++;
+    const ghostTick = this.spectatorTick > 0 ? this.spectatorTick : Math.max(0, this.tickCount - 90);
+    const ghostSeek = seekReplayData(this.replayRecorder.replay(), ghostTick);
+    const ghost = this.entities.find(e => e.id === 'replay-ghost');
+    if (ghost) ghost.position = [ghostSeek.ghostPosition[0], 2.4, ghostSeek.ghostPosition[2]];
+    this.metrics.replayFrames = this.replayRecorder.frameCount;
+    this.metrics.replayChecksum = this.replayRecorder.finalChecksum;
     return this.state();
   }
 
@@ -596,7 +649,7 @@ export class IntegratedWorld {
       entities: this.entities, npcs: this.npcs.map(n => ({ ...n, position: [...n.position] as Vec3 })),
       climate: this.climateSample, music: this.music, dialogue: { ...this.dialogue },
       quest: { id: 'reach-gate', status: this.questClaimed ? 'complete' : String(this.questLog.state('reach-gate')), objective: this.questClaimed ? 'claimed' : 'meet guide, then reach north gate' },
-      generatedQuests: this.generatedQuests, worldGraph: this.worldGraph, conversations: this.conversations, economy: this.economy.state(), saveSync: (() => { const snap = createSnapshot('integrated-world', 'player', this.tickCount, { player: this.player, driveMode: this.driveMode, reputation: this.factionReputation, questIndex: this.generatedQuestIndex, objectiveIndex: this.generatedObjectiveIndex }, this.baseSave.clock); const delta = encodeDelta(this.baseSave, snap); return { checksum: snap.checksum, deltaChanges: Object.keys(delta.changes).length, deltaBytes: JSON.stringify(delta).length, fullBytes: serializeSave(snap).length, clock: snap.clock }; })(), mods: this.modSummary, weatherFx: summarizeWeatherBuffer(generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900)), weatherPositions: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).positions], weatherSizes: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).sizes], activeDialogue: (() => { const c = this.conversations[this.conversations.length - 1]; const n = c.nodes.find(x => x.id === this.dialogueNodeId) ?? c.nodes[0]; return { conversationId: c.id, nodeId: n.id, choices: n.choices.map(ch => ch.label) }; })(), dungeonRoute: this.dungeonRoute, unlockedFastTravel: [...this.unlockedFastTravel], vehicle: { ...this.vehicleBody.state, position: [...this.vehicleBody.state.position] as Vec3 }, mount: { ...this.mountBody.state, position: [...this.mountBody.state.position] as Vec3 }, driveMode: this.driveMode,
+      generatedQuests: this.generatedQuests, worldGraph: this.worldGraph, conversations: this.conversations, economy: this.economy.state(), saveSync: (() => { const snap = createSnapshot('integrated-world', 'player', this.tickCount, { player: this.player, driveMode: this.driveMode, reputation: this.factionReputation, questIndex: this.generatedQuestIndex, objectiveIndex: this.generatedObjectiveIndex }, this.baseSave.clock); const delta = encodeDelta(this.baseSave, snap); return { checksum: snap.checksum, deltaChanges: Object.keys(delta.changes).length, deltaBytes: JSON.stringify(delta).length, fullBytes: serializeSave(snap).length, clock: snap.clock }; })(), mods: this.modSummary, replay: (() => { const replay = this.replayRecorder.replay(); const ghostTick = this.spectatorTick > 0 ? this.spectatorTick : Math.max(0, this.tickCount - 90); const seek = seekReplayData(replay, ghostTick); const comparison = compareGhost({ tick: this.tickCount, position: this.player.position, heading: this.player.heading }, seek); return { frames: replay.frames.length, events: replay.events.length, durationSeconds: replay.durationSeconds, finalChecksum: replay.finalChecksum, spectatorTick: ghostTick, ghostPosition: [seek.ghostPosition[0], 2.4, seek.ghostPosition[2]] as Vec3, ghostDistance: Math.round(comparison.distance * 1000) / 1000, verified: this.replayVerified }; })(), weatherFx: summarizeWeatherBuffer(generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900)), weatherPositions: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).positions], weatherSizes: [...generateWeatherBuffer(this.seed, this.climateSample, this.tickCount, this.player.position, 900).sizes], activeDialogue: (() => { const c = this.conversations[this.conversations.length - 1]; const n = c.nodes.find(x => x.id === this.dialogueNodeId) ?? c.nodes[0]; return { conversationId: c.id, nodeId: n.id, choices: n.choices.map(ch => ch.label) }; })(), dungeonRoute: this.dungeonRoute, unlockedFastTravel: [...this.unlockedFastTravel], vehicle: { ...this.vehicleBody.state, position: [...this.vehicleBody.state.position] as Vec3 }, mount: { ...this.mountBody.state, position: [...this.mountBody.state.position] as Vec3 }, driveMode: this.driveMode,
       activeGeneratedQuest: (() => { const q = this.generatedQuests[this.generatedQuestIndex]; const o = q.objectives[Math.min(this.generatedObjectiveIndex, q.objectives.length - 1)]; return { questId: q.id, title: q.title, objectiveIndex: this.generatedObjectiveIndex, objective: o.label, status: 'active', reputation: this.factionReputation }; })(),
       danger: this.danger, zoneRadius: zone, events: [...this.events].slice(-8),
       cloth: this.cloth.pos.map(p => [...p] as Vec3), ragdoll: this.ragdoll.joints.map(p => [...p] as Vec3),
