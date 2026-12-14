@@ -13,7 +13,7 @@ zero asset dependence.
 
 All demonstrations run in the browser; no installation is required.
 
-- [Integrated world](https://frozen-in-flames.github.io/polyglot-procedural-engine/integrated.html): v3.6-v3.21 systems operating in one playable 3D district. Inverse-rendered BSP geometry, city, dungeon, NPC behavior and navigation, climate, quest and economy, physics, generated character cast, voice and dialogue, adaptive music, accessibility, optimization, exports, and publishing share one world state (v3.32.0).
+- [Integrated world](https://frozen-in-flames.github.io/polyglot-procedural-engine/integrated.html): v3.6-v3.21 systems operating in one playable 3D district. Inverse-rendered BSP geometry, city, dungeon, NPC behavior and navigation, climate, quest and economy, physics, generated character cast, voice and dialogue, adaptive music, accessibility, optimization, exports, and publishing share one world state (v3.32.1).
 - [Engine overview](https://frozen-in-flames.github.io/polyglot-procedural-engine/): the demonstration index and entry point.
 - [Living world](https://frozen-in-flames.github.io/polyglot-procedural-engine/living.html): a playable procedural environment generated at runtime.
 - [Director mode](https://frozen-in-flames.github.io/polyglot-procedural-engine/director.html): real-time virtual production (v3.4.0). Record a performance of the living world as a take (the seed plus a track sheet of camera, light, emission, action, and cue events), replay it exactly, and punch in live during playback to re-perform one channel over the script.

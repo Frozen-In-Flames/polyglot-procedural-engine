@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.32.1] - 2026-12-14
+
+### Fixed
+- Integrated world menu can be opened and closed with a persistent
+  button (or the M key). On phone-width screens it starts closed, so
+  the 3D district and movement pad are visible for navigation. The
+  status panel and controls return together when the menu is opened.
+
+Why: on a phone the status and control panels covered the world,
+leaving too little of the district visible to navigate.
+
+Proof: demo build and integrated tests; phone-viewport screenshot
+with the menu closed and open.
+
+Honest limits: this changes panel visibility only. It does not
+change world simulation, rendering, or input behavior.
+
 ## [3.32.0] - 2026-12-13
 
 ### Added
