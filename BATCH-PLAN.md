@@ -12,27 +12,29 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 
 1. v3.21.0 Behavior trees + utility AI, climate, city districts,
    adaptive music director, accessibility profiles. (this release)
-2. v3.22.0 Procedural character generator: seeded body proportions,
-   palette, outfit layers, name/voice assignment hooks.
-3. v3.23.0 Quest generation from world state: objectives bound to
+2. v3.22.0 Integrated world: v3.6-v3.21 systems in one playable
+   3D district. (shipped)
+3. v3.23.0 Procedural character generator: seeded body proportions,
+   palette, outfit layers, name/voice assignment hooks. (this release)
+4. v3.24.0 Quest generation from world state: objectives bound to
    city/climate/faction data with solvability validation.
-4. v3.24.0 Vehicle and mount physics profiles: arcade handling model,
+5. v3.25.0 Vehicle and mount physics profiles: arcade handling model,
    terrain grip from climate modifiers.
-5. v3.25.0 Procedural dungeon-to-city link: multi-level world graph
+6. v3.26.0 Procedural dungeon-to-city link: multi-level world graph
    with portal travel times and fast-travel validation.
-6. v3.26.0 Dialogue generation: seeded conversation graphs with
+7. v3.27.0 Dialogue generation: seeded conversation graphs with
    faction, reputation, and climate-aware lines, lip-sync timing.
-7. v3.27.0 Economy simulation: supply/demand pricing across city
+8. v3.28.0 Economy simulation: supply/demand pricing across city
    districts, trade routes, shortage events.
-8. v3.28.0 Particle and weather rendering data: precipitation,
+9. v3.29.0 Particle and weather rendering data: precipitation,
    fog density fields, wind-blown particles as deterministic buffers.
-9. v3.29.0 Save-game cloud sync format: delta encoding, conflict
+10. v3.30.0 Save-game cloud sync format: delta encoding, conflict
    resolution, checksum chain.
-10. v3.30.0 Mod package format: manifest, dependency resolution,
+11. v3.31.0 Mod package format: manifest, dependency resolution,
     sandboxed script permissions, load order validation.
-11. v3.31.0 Replay and spectator system: input recording, seek,
+12. v3.32.0 Replay and spectator system: input recording, seek,
     ghost comparison, deterministic re-simulation check.
-12. Post-batch: hardware test session (AWS G4dn or IWER), simulator
+13. Post-batch: hardware test session (AWS G4dn or IWER), simulator
     proof, frame timing on real GPU, recorded.
 
 ## Rules

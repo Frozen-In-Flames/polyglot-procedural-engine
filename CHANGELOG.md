@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.23.0] - 2026-12-13
+
+### Added
+- Procedural character generator (`src/characters/index.ts`): seeded
+  identity, body proportions, palette, hair style, five outfit layers,
+  gait parameters, traits, and voice assignment hooks for player and
+  NPC roles. Same seed and role regenerate the same character.
+- Integrated cast: six generated NPC identities drive names, editor
+  records, voice hooks, 3D body proportions, outfit geometry, hair,
+  and gait in the playable integrated district. The player record is
+  Frozen In Flames with the owner voice as default.
+- Character tests for determinism, seed sensitivity, unique cast
+  identities, valid proportions, outfit layers, voice hooks, and
+  integrated NPC state.
+
+Why: NPCs were role labels on identical bodies. A procedural engine
+needs a stable cast generated from the world seed, with appearance and
+voice data shared by gameplay, editor, dialogue, and rendering.
+
+Proof: 902 tests pass, 1 skipped. Gameplay video and measured state
+are in `proof/character-generator-2026-12-13/`.
+
+Honest limits: bodies are procedural primitive assemblies, not skinned
+meshes. Voice hooks assign models and prosody parameters; role-variant
+voice synthesis quality is not measured in this release. Hardware GPU
+and headset timing remain the post-batch hardware test.
+
 ## [3.22.0] - 2026-12-13
 
 ### Added

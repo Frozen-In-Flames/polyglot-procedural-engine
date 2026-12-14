@@ -76,39 +76,41 @@ for (let i = 0; i < 24; i++) {
 const zoneRing = addMesh(root, 'zone-ring', ringGeo, colorMat({ r: 239, g: 68, b: 68 }, ['pulse'], true), [0, 0.5, -10], [120, 120, 120]);
 zoneRing.rotation = fromAxisAngle([1, 0, 0], Math.PI / 2);
 
-interface Character { node: SceneNode; body: SceneNode; head: SceneNode; armL: SceneNode; armR: SceneNode; legL: SceneNode; legR: SceneNode; ring: SceneNode }
-function makeCharacter(name: string, rgb: Rgb): Character {
+interface Character { node: SceneNode; body: SceneNode; head: SceneNode; armL: SceneNode; armR: SceneNode; legL: SceneNode; legR: SceneNode; ring: SceneNode; appearance: IntegratedState['playerCharacter'] }
+function makeCharacter(name: string, appearance: IntegratedState['playerCharacter']): Character {
+  const rgb = appearance.palette.primary;
   const node = new SceneNode(name);
-  const body = addMesh(node, `${name}-body`, unitSphere, colorMat(rgb, ['fresnel']), [0, 2.0, 0], [1.05, 1.65, 1.05]);
-  const head = addMesh(node, `${name}-head`, unitSphere, colorMat({ r: 241, g: 196, b: 160 }), [0, 4.15, 0], [0.62, 0.62, 0.62]);
-  const limbMat = colorMat(rgb);
-  const armL = addMesh(node, `${name}-arm-l`, unitBox, limbMat, [-1.25, 2.5, 0], [0.42, 2.0, 0.42]);
-  const armR = addMesh(node, `${name}-arm-r`, unitBox, limbMat, [1.25, 2.5, 0], [0.42, 2.0, 0.42]);
-  const legL = addMesh(node, `${name}-leg-l`, unitBox, colorMat({ r: 30, g: 41, b: 59 }), [-0.5, 0.75, 0], [0.5, 1.5, 0.5]);
-  const legR = addMesh(node, `${name}-leg-r`, unitBox, colorMat({ r: 30, g: 41, b: 59 }), [0.5, 0.75, 0], [0.5, 1.5, 0.5]);
+  const body = addMesh(node, `${name}-body`, unitSphere, colorMat(appearance.outfit[1].color, ['fresnel']), [0, 2.0 * appearance.height, 0], [1.05 * appearance.shoulderWidth, 1.65 * appearance.torsoScale, 1.05]);
+  addMesh(node, `${name}-outer`, unitBox, colorMat(appearance.outfit[2].color), [0, 2.25 * appearance.height, -0.72], [1.7 * appearance.shoulderWidth, 2.1 * appearance.torsoScale, 0.28]);
+  addMesh(node, `${name}-sash`, unitBox, colorMat(appearance.outfit[4].color, ['pulse'], true), [0, 2.45 * appearance.height, 0.78], [1.55 * appearance.shoulderWidth, 0.28, 0.18]);
+  const head = addMesh(node, `${name}-head`, unitSphere, colorMat(appearance.palette.skin), [0, 4.15 * appearance.height, 0], [0.62 * appearance.headScale, 0.62 * appearance.headScale, 0.62 * appearance.headScale]);
+  const hairScale: Vec3 = appearance.hairStyle === 'crest' ? [0.22, 0.85, 0.9] : appearance.hairStyle === 'braid' ? [0.32, 1.25, 0.32] : [0.68, 0.34, 0.68];
+  addMesh(node, `${name}-hair-${appearance.hairStyle}`, appearance.hairStyle === 'wave' ? unitSphere : unitBox, colorMat(appearance.palette.hair), [0, 4.62 * appearance.height, appearance.hairStyle === 'braid' ? -0.48 : 0], hairScale);
+  const limbMat = colorMat(appearance.outfit[1].color);
+  const armL = addMesh(node, `${name}-arm-l`, unitBox, limbMat, [-1.25 * appearance.shoulderWidth, 2.5 * appearance.height, 0], [0.42, 2.0 * appearance.limbLength, 0.42]);
+  const armR = addMesh(node, `${name}-arm-r`, unitBox, limbMat, [1.25 * appearance.shoulderWidth, 2.5 * appearance.height, 0], [0.42, 2.0 * appearance.limbLength, 0.42]);
+  const legL = addMesh(node, `${name}-leg-l`, unitBox, colorMat(appearance.outfit[3].color), [-0.5, 0.75 * appearance.limbLength, 0], [0.5, 1.5 * appearance.limbLength, 0.5]);
+  const legR = addMesh(node, `${name}-leg-r`, unitBox, colorMat(appearance.outfit[3].color), [0.5, 0.75 * appearance.limbLength, 0], [0.5, 1.5 * appearance.limbLength, 0.5]);
   const ring = addMesh(node, `${name}-ring`, ringGeo, colorMat(rgb, ['pulse'], true), [0, 0.22, 0], [1.8, 1.8, 1.8]);
   ring.rotation = fromAxisAngle([1, 0, 0], Math.PI / 2);
   root.addChild(node);
-  return { node, body, head, armL, armR, legL, legR, ring };
+  return { node, body, head, armL, armR, legL, legR, ring, appearance };
 }
 function poseCharacter(c: Character, pos: Vec3, heading: number, phase: number, mouth: number): void {
-  const bob = reduced.checked ? 0 : Math.abs(Math.sin(phase)) * 0.28;
+  const bob = reduced.checked ? 0 : Math.abs(Math.sin(phase * c.appearance.gait.cadence)) * 0.28 * c.appearance.gait.stride;
   c.node.setPosition(pos[0], bob, pos[2]);
   c.node.rotation = fromAxisAngle([0, 1, 0], heading);
-  const swing = reduced.checked ? 0 : Math.sin(phase) * 0.55;
+  const swing = reduced.checked ? 0 : Math.sin(phase * c.appearance.gait.cadence) * 0.55 * c.appearance.gait.armSwing;
   c.armL.rotation = fromAxisAngle([1, 0, 0], swing);
   c.armR.rotation = fromAxisAngle([1, 0, 0], -swing);
   c.legL.rotation = fromAxisAngle([1, 0, 0], -swing);
   c.legR.rotation = fromAxisAngle([1, 0, 0], swing);
-  c.head.scale = [0.62, 0.62 + mouth * 0.12, 0.62];
+  const hs = 0.62 * c.appearance.headScale; c.head.scale = [hs, hs + mouth * 0.12, hs];
   c.node.markDirty();
 }
 
-const avatar = makeCharacter('you', { r: 248, g: 250, b: 252 });
-const npcChars = state.npcs.map((npc, i) => makeCharacter(npc.id, [
-  { r: 56, g: 189, b: 248 }, { r: 34, g: 197, b: 94 }, { r: 245, g: 158, b: 11 },
-  { r: 168, g: 85, b: 247 }, { r: 239, g: 68, b: 68 }, { r: 253, g: 224, b: 71 },
-][i] as Rgb));
+const avatar = makeCharacter('you', state.playerCharacter);
+const npcChars = state.npcs.map(npc => makeCharacter(npc.id, npc.appearance));
 const clothNodes = state.cloth.map((p, i) => addMesh(root, `cloth-${i}`, unitSphere, colorMat({ r: 249, g: 115, b: 22 }, [], true), p, [0.32, 0.32, 0.32]));
 const ragdollNodes = state.ragdoll.map((p, i) => addMesh(root, `ragdoll-${i}`, unitSphere, colorMat({ r: 125, g: 211, b: 252 }, [], true), p, [0.45, 0.45, 0.45]));
 
@@ -194,10 +196,11 @@ visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVi
 function writeStats(): void {
   const c = state.climate;
   stats.textContent = [
-    `Integrated world v3.22 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Integrated world v3.23 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
     `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
     `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
-    `NPCs ${state.npcs.map(n => `${n.role}=${n.choice}/${n.activity}`).join(' ')}`,
+    `Cast ${state.cast.map(c => `${c.name} (${c.role}, ${c.hairStyle}, ${c.outfit[2].kind})`).join(' | ')}`,
+    `NPCs ${state.npcs.map(n => `${n.name}=${n.choice}/${n.activity}`).join(' ')}`,
     `Music ${state.music.state} bar ${state.music.bar} ${state.music.bpm}bpm checksum ${state.checksum}`,
   ].join('\n');
   if (!subtitle.textContent) subtitle.textContent = `${state.dialogue.speaker}: ${state.dialogue.text}`;
@@ -252,7 +255,7 @@ function step(dt: number): void {
 (window as unknown as { __ppeIntegrated: unknown }).__ppeIntegrated = {
   get state() {
     return {
-      player: state.player, npcs: state.npcs, climate: state.climate, music: state.music,
+      player: state.player, playerCharacter: state.playerCharacter, cast: state.cast, npcs: state.npcs, climate: state.climate, music: state.music,
       quest: state.quest, danger: state.danger, checksum: state.checksum,
       entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
     };

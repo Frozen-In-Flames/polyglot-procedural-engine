@@ -31,6 +31,7 @@ import { optimizeLiveWorld, evaluateLiveWorld } from '../quantum/live.js';
 import { generateCityDistrict, findRoadPath, validateCityDistrict } from '../world/citygen.js';
 import { Climate, type ClimateSample } from '../world/climate.js';
 import { AdaptiveMusicDirector, type BarDecision, type MusicState } from '../audio/director.js';
+import { generateCast, generateCharacter, validateCharacter, type CharacterAppearance, type CharacterRole } from '../characters/index.js';
 import { auditPalette, simulateColorVision, InputMap, subtitleCues, defaultProfile, effectIntensity, type ColorVision, type Rgb } from '../ui/accessibility.js';
 
 export type Vec3 = [number, number, number];
@@ -39,13 +40,14 @@ export interface WorldEntity {
   position: Vec3; scale: Vec3; color: Rgb; zone?: string; solid: boolean;
 }
 export interface IntegratedNpc {
-  id: string; role: string; position: Vec3; heading: number; choice: string;
+  id: string; role: string; name: string; appearance: CharacterAppearance; position: Vec3; heading: number; choice: string;
   activity: string; voiceId: string; mouth: number; posePhase: number;
 }
 export interface VersionEvidence { version: string; system: string; evidence: string; activeInWorld: boolean }
 export interface IntegratedState {
   format: 'ppe-integrated-world/1'; seed: number; tick: number; time: number;
   player: { position: Vec3; heading: number; stamina: number; hp: number; gold: number; level: number };
+  playerCharacter: CharacterAppearance; cast: CharacterAppearance[];
   entities: WorldEntity[]; npcs: IntegratedNpc[]; climate: ClimateSample;
   music: BarDecision; dialogue: { speaker: string; text: string; voiceId: string; mouth: number };
   quest: { id: string; status: string; objective: string };
@@ -76,6 +78,8 @@ export class IntegratedWorld {
   private music: BarDecision;
   private musicTimer = 0;
   private readonly npcs: IntegratedNpc[] = [];
+  private readonly cast: CharacterAppearance[];
+  private readonly playerCharacter: CharacterAppearance;
   private readonly npcAgents: NavAgent[] = [];
   private readonly npcTrees: BehaviorTree[] = [];
   private readonly npcBoards: Blackboard[] = [];
@@ -118,6 +122,8 @@ export class IntegratedWorld {
     this.climateSample = this.climateObj.advance(24 * 100 + 9);
     this.director = new AdaptiveMusicDirector(this.seed);
     this.music = this.director.nextBar('explore', this.danger);
+    this.cast = generateCast(this.seed);
+    this.playerCharacter = generateCharacter(this.seed, 'player', 0);
     this.vehicle.position = [10, 0.8, 24];
     this.vehicle.heading = -0.5;
     for (let x = 0; x < 5; x++) for (let y = 0; y < 3; y++) this.voxels.add(x, y, 0);
@@ -203,7 +209,7 @@ export class IntegratedWorld {
     this.addVersion('v3.12.0', 'Navigation, animation, lockstep, publishing', `nav grid ${this.nav.width}x${this.nav.height}, gait/IK live, project checksum verified, playable HTML ${playableHtml(project).length} bytes`);
 
     // NPCs: behavior trees + utility + nav + animation + schedules + voice.
-    const roles = ['scout', 'gardener', 'builder', 'renderer', 'director', 'guide'];
+    const roles: CharacterRole[] = ['scout', 'gardener', 'builder', 'renderer', 'director', 'guide'];
     roles.forEach((role, i) => {
       const start = this.city.intersections[(i * 7 + 3) % this.city.intersections.length];
       const board = new Blackboard();
@@ -222,8 +228,9 @@ export class IntegratedWorld {
       this.npcBoards.push(board); this.npcTrees.push(tree);
       const agent = new NavAgent([start.x, start.z], 4.2);
       this.npcAgents.push(agent);
-      this.npcs.push({ id: `npc-${role}`, role, position: [start.x, 0, start.z], heading: 0, choice: 'work', activity: 'work', voiceId: voiceModel.id, mouth: 0, posePhase: i });
-      this.editor.add({ id: `npc-${role}`, kind: 'npc', position: [start.x, 0, start.z], rotationDeg: [0, 0, 0], scale: [1, 1, 1], props: { role, voice: voiceModel.id } });
+      const appearance = this.cast[i];
+      this.npcs.push({ id: `npc-${role}`, role, name: appearance.name, appearance, position: [start.x, 0, start.z], heading: 0, choice: 'work', activity: 'work', voiceId: appearance.voice.modelId, mouth: 0, posePhase: i });
+      this.editor.add({ id: `npc-${role}`, kind: 'npc', position: [start.x, 0, start.z], rotationDeg: [0, 0, 0], scale: [1, 1, 1], props: { role, name: appearance.name, voice: appearance.voice.modelId, outfit: appearance.outfit.map(o => o.kind).join('/') } });
     });
     this.editor.addKeyframe('npc-guide', 0);
     this.editor.transform('npc-guide', { position: [0, 0, -10] });
@@ -327,6 +334,9 @@ export class IntegratedWorld {
     this.exportsMap.accessibility = { palette, conflicts: inputMap.conflicts(), subtitles, flash: effectIntensity(profile, 'flash', 1), simulated: simulateColorVision(ZONE_RGB.commercial, 'deuteranopia') };
     this.addVersion('v3.21.0', 'Behavior, climate, city, music, accessibility', `city valid ${cityAudit.valid}, ${this.city.buildings.length} buildings, ${this.city.stats.population} population, climate ${this.climateSample.weather}, music ${this.music.state}, palette confusable ${palette.confusablePairs.length}`);
 
+    const castValid = [...this.cast, this.playerCharacter].every(c => validateCharacter(c).valid);
+    this.addVersion('v3.23.0', 'Procedural character generator', `${this.cast.length} NPC identities plus player generated from seed, valid ${castValid}, names ${this.cast.map(c => c.name).join(', ')}, five outfit layers each, proportions and gait drive 3D bodies, voice hooks assigned`);
+    this.metrics.castValid = castValid;
     this.metrics.entities = this.entities.length;
     this.metrics.cityBuildings = this.city.buildings.length;
     this.metrics.population = this.city.stats.population;
@@ -445,6 +455,7 @@ export class IntegratedWorld {
     const base = {
       format: 'ppe-integrated-world/1' as const, seed: this.seed, tick: this.tickCount, time: this.time,
       player: { ...this.player, position: [...this.player.position] as Vec3 },
+      playerCharacter: this.playerCharacter, cast: this.cast,
       entities: this.entities, npcs: this.npcs.map(n => ({ ...n, position: [...n.position] as Vec3 })),
       climate: this.climateSample, music: this.music, dialogue: { ...this.dialogue },
       quest: { id: 'reach-gate', status: this.questClaimed ? 'complete' : String(this.questLog.state('reach-gate')), objective: this.questClaimed ? 'claimed' : 'meet guide, then reach north gate' },

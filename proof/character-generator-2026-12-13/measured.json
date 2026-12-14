@@ -1,0 +1,6524 @@
+{
+  "version": "v3.23.0",
+  "slug": "character-generator",
+  "states": {
+    "start": {
+      "player": {
+        "position": [
+          0,
+          0,
+          34
+        ],
+        "heading": 3.141592653589793,
+        "stamina": 1,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "playerCharacter": {
+        "format": "ppe-character/1",
+        "id": "character-player-0",
+        "name": "Frozen In Flames",
+        "role": "player",
+        "seed": 881844658,
+        "height": 0.9216078472137451,
+        "shoulderWidth": 1.114898133277893,
+        "torsoScale": 0.9200045573711395,
+        "limbLength": 1.1465122842788695,
+        "headScale": 0.9770225942134858,
+        "gait": {
+          "stride": 0.8822272396087646,
+          "cadence": 1.1152603197097777,
+          "armSwing": 0.9514694362878799
+        },
+        "palette": {
+          "skin": {
+            "r": 198,
+            "g": 140,
+            "b": 102
+          },
+          "hair": {
+            "r": 24,
+            "g": 20,
+            "b": 18
+          },
+          "primary": {
+            "r": 248,
+            "g": 250,
+            "b": 252
+          },
+          "secondary": {
+            "r": 15,
+            "g": 23,
+            "b": 42
+          },
+          "accent": {
+            "r": 249,
+            "g": 115,
+            "b": 22
+          }
+        },
+        "outfit": [
+          {
+            "layer": "base",
+            "kind": "travel suit",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "torso",
+            "kind": "utility vest",
+            "color": {
+              "r": 248,
+              "g": 250,
+              "b": 252
+            }
+          },
+          {
+            "layer": "outer",
+            "kind": "ice fire coat",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "legs",
+            "kind": "road leggings",
+            "color": {
+              "r": 30,
+              "g": 41,
+              "b": 59
+            }
+          },
+          {
+            "layer": "accent",
+            "kind": "ember sash",
+            "color": {
+              "r": 249,
+              "g": 115,
+              "b": 22
+            }
+          }
+        ],
+        "hairStyle": "wave",
+        "voice": {
+          "modelId": "voice_aries",
+          "pitch": 0.9789479207992554,
+          "rate": 0.9934721660614014,
+          "assignment": "default-owner"
+        },
+        "traits": [
+          "patient",
+          "curious"
+        ]
+      },
+      "cast": [
+        {
+          "format": "ppe-character/1",
+          "id": "character-scout-0",
+          "name": "Orin Bloom",
+          "role": "scout",
+          "seed": 1775585827,
+          "height": 1.0047757339477539,
+          "shoulderWidth": 1.1936611580848693,
+          "torsoScale": 1.108641849756241,
+          "limbLength": 0.9346768462657928,
+          "headScale": 1.0012209582328797,
+          "gait": {
+            "stride": 0.9171772992610931,
+            "cadence": 0.8848482394218444,
+            "armSwing": 0.8682351529598236
+          },
+          "palette": {
+            "skin": {
+              "r": 241,
+              "g": 196,
+              "b": 160
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            },
+            "secondary": {
+              "r": 30,
+              "g": 64,
+              "b": 175
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "field suit",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "signal vest",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "weather shell",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "trail leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "route sash",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_scout_td4ysj",
+            "pitch": 0.9545239543914795,
+            "rate": 0.9561902713775635,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "patient",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-gardener-1",
+          "name": "Remy Glass",
+          "role": "gardener",
+          "seed": 402317682,
+          "height": 0.9721963477134705,
+          "shoulderWidth": 0.9509765386581421,
+          "torsoScale": 1.123954688310623,
+          "limbLength": 1.0958776223659514,
+          "headScale": 1.0101947498321533,
+          "gait": {
+            "stride": 0.8237420582771301,
+            "cadence": 1.0836772894859312,
+            "armSwing": 0.8896759271621704
+          },
+          "palette": {
+            "skin": {
+              "r": 166,
+              "g": 112,
+              "b": 78
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 34,
+              "g": 197,
+              "b": 94
+            },
+            "secondary": {
+              "r": 21,
+              "g": 101,
+              "b": 52
+            },
+            "accent": {
+              "r": 190,
+              "g": 242,
+              "b": 100
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "seed apron",
+              "color": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "rain coat",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "canvas leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "leaf clasp",
+              "color": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_gardener_6nj2b6",
+            "pitch": 0.9043103265762329,
+            "rate": 1.0049953365325928,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "bold"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-builder-2",
+          "name": "Cato Stone",
+          "role": "builder",
+          "seed": 4068726700,
+          "height": 0.9227975797653198,
+          "shoulderWidth": 1.0976002240180969,
+          "torsoScale": 1.1555730867385865,
+          "limbLength": 0.9573330199718475,
+          "headScale": 1.0841569423675539,
+          "gait": {
+            "stride": 0.9471648859977722,
+            "cadence": 0.8841372275352478,
+            "armSwing": 0.8269047766923904
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 245,
+              "g": 158,
+              "b": 11
+            },
+            "secondary": {
+              "r": 124,
+              "g": 45,
+              "b": 18
+            },
+            "accent": {
+              "r": 254,
+              "g": 240,
+              "b": 138
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "tool vest",
+              "color": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "safety shell",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "reinforced leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "measure strap",
+              "color": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            }
+          ],
+          "hairStyle": "wave",
+          "voice": {
+            "modelId": "voice_builder_1vaexm4",
+            "pitch": 1.0490348291397096,
+            "rate": 0.9505798625946046,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "precise",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-renderer-3",
+          "name": "Orin Cinder",
+          "role": "renderer",
+          "seed": 2300746941,
+          "height": 1.1067169857025148,
+          "shoulderWidth": 1.1554573392868042,
+          "torsoScale": 1.0855381774902344,
+          "limbLength": 1.0351829481124877,
+          "headScale": 1.0543699169158935,
+          "gait": {
+            "stride": 1.1692974281311035,
+            "cadence": 1.0591606140136718,
+            "armSwing": 0.7060210734605789
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 210,
+              "g": 214,
+              "b": 220
+            },
+            "primary": {
+              "r": 168,
+              "g": 85,
+              "b": 247
+            },
+            "secondary": {
+              "r": 76,
+              "g": 29,
+              "b": 149
+            },
+            "accent": {
+              "r": 103,
+              "g": 232,
+              "b": 249
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "studio suit",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "light vest",
+              "color": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "prism coat",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "dark leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "lens band",
+              "color": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_renderer_121szp9",
+            "pitch": 0.9544128465652466,
+            "rate": 1.0678563022613525,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "observant"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-director-4",
+          "name": "Ezra Marsh",
+          "role": "director",
+          "seed": 294164811,
+          "height": 1.0711445999145508,
+          "shoulderWidth": 1.0991133546829224,
+          "torsoScale": 0.9083287405967713,
+          "limbLength": 1.05932807803154,
+          "headScale": 1.0785365879535675,
+          "gait": {
+            "stride": 0.9604716455936432,
+            "cadence": 1.1222954940795897,
+            "armSwing": 0.8022394448518753
+          },
+          "palette": {
+            "skin": {
+              "r": 92,
+              "g": 58,
+              "b": 40
+            },
+            "hair": {
+              "r": 24,
+              "g": 20,
+              "b": 18
+            },
+            "primary": {
+              "r": 239,
+              "g": 68,
+              "b": 68
+            },
+            "secondary": {
+              "r": 127,
+              "g": 29,
+              "b": 29
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "stage suit",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "cue vest",
+              "color": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "formal coat",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "tailored leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "signal pin",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_director_4v4z0r",
+            "pitch": 0.9209422826766968,
+            "rate": 1.0613796138763427,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-guide-5",
+          "name": "Jules Field",
+          "role": "guide",
+          "seed": 1381990516,
+          "height": 0.9994962644577027,
+          "shoulderWidth": 1.0044184589385985,
+          "torsoScale": 1.0355283725261688,
+          "limbLength": 1.0392446887493134,
+          "headScale": 0.979642071723938,
+          "gait": {
+            "stride": 1.1217030918598174,
+            "cadence": 1.0747908651828766,
+            "armSwing": 0.8643417656421661
+          },
+          "palette": {
+            "skin": {
+              "r": 198,
+              "g": 140,
+              "b": 102
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            },
+            "secondary": {
+              "r": 161,
+              "g": 98,
+              "b": 7
+            },
+            "accent": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "travel suit",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "map vest",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "lantern coat",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "road leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "compass sash",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_aries",
+            "pitch": 1.0920358467102051,
+            "rate": 0.9308158969879151,
+            "assignment": "default-owner"
+          },
+          "traits": [
+            "curious",
+            "steady"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "name": "Orin Bloom",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-scout-0",
+            "name": "Orin Bloom",
+            "role": "scout",
+            "seed": 1775585827,
+            "height": 1.0047757339477539,
+            "shoulderWidth": 1.1936611580848693,
+            "torsoScale": 1.108641849756241,
+            "limbLength": 0.9346768462657928,
+            "headScale": 1.0012209582328797,
+            "gait": {
+              "stride": 0.9171772992610931,
+              "cadence": 0.8848482394218444,
+              "armSwing": 0.8682351529598236
+            },
+            "palette": {
+              "skin": {
+                "r": 241,
+                "g": 196,
+                "b": 160
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              },
+              "secondary": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "field suit",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "signal vest",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "weather shell",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "trail leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "route sash",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_scout_td4ysj",
+              "pitch": 0.9545239543914795,
+              "rate": 0.9561902713775635,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "patient",
+              "inventive"
+            ]
+          },
+          "position": [
+            7.206724330793196,
+            0,
+            -85.48371511440433
+          ],
+          "heading": -0.36856405053014996,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_scout_td4ysj",
+          "mouth": 0.25,
+          "posePhase": 1.5994000000005126
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "name": "Remy Glass",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-gardener-1",
+            "name": "Remy Glass",
+            "role": "gardener",
+            "seed": 402317682,
+            "height": 0.9721963477134705,
+            "shoulderWidth": 0.9509765386581421,
+            "torsoScale": 1.123954688310623,
+            "limbLength": 1.0958776223659514,
+            "headScale": 1.0101947498321533,
+            "gait": {
+              "stride": 0.8237420582771301,
+              "cadence": 1.0836772894859312,
+              "armSwing": 0.8896759271621704
+            },
+            "palette": {
+              "skin": {
+                "r": 166,
+                "g": 112,
+                "b": 78
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              },
+              "secondary": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              },
+              "accent": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "seed apron",
+                "color": {
+                  "r": 34,
+                  "g": 197,
+                  "b": 94
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "rain coat",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "canvas leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "leaf clasp",
+                "color": {
+                  "r": 190,
+                  "g": 242,
+                  "b": 100
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_gardener_6nj2b6",
+              "pitch": 0.9043103265762329,
+              "rate": 1.0049953365325928,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "bold"
+            ]
+          },
+          "position": [
+            56.619751600657594,
+            0,
+            -42.272273949241566
+          ],
+          "heading": -1.4013704658234838,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_gardener_6nj2b6",
+          "mouth": 0.35,
+          "posePhase": 2.5994000000005135
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "name": "Cato Stone",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-builder-2",
+            "name": "Cato Stone",
+            "role": "builder",
+            "seed": 4068726700,
+            "height": 0.9227975797653198,
+            "shoulderWidth": 1.0976002240180969,
+            "torsoScale": 1.1555730867385865,
+            "limbLength": 0.9573330199718475,
+            "headScale": 1.0841569423675539,
+            "gait": {
+              "stride": 0.9471648859977722,
+              "cadence": 0.8841372275352478,
+              "armSwing": 0.8269047766923904
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              },
+              "secondary": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              },
+              "accent": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "tool vest",
+                "color": {
+                  "r": 245,
+                  "g": 158,
+                  "b": 11
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "safety shell",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "reinforced leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "measure strap",
+                "color": {
+                  "r": 254,
+                  "g": 240,
+                  "b": 138
+                }
+              }
+            ],
+            "hairStyle": "wave",
+            "voice": {
+              "modelId": "voice_builder_1vaexm4",
+              "pitch": 1.0490348291397096,
+              "rate": 0.9505798625946046,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "precise",
+              "inventive"
+            ]
+          },
+          "position": [
+            106.61526434801843,
+            0,
+            5.23322744317263
+          ],
+          "heading": -1.5191768911728583,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_builder_1vaexm4",
+          "mouth": 0.25,
+          "posePhase": 3.5994000000005135
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "name": "Orin Cinder",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-renderer-3",
+            "name": "Orin Cinder",
+            "role": "renderer",
+            "seed": 2300746941,
+            "height": 1.1067169857025148,
+            "shoulderWidth": 1.1554573392868042,
+            "torsoScale": 1.0855381774902344,
+            "limbLength": 1.0351829481124877,
+            "headScale": 1.0543699169158935,
+            "gait": {
+              "stride": 1.1692974281311035,
+              "cadence": 1.0591606140136718,
+              "armSwing": 0.7060210734605789
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 210,
+                "g": 214,
+                "b": 220
+              },
+              "primary": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              },
+              "secondary": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              },
+              "accent": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "studio suit",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "light vest",
+                "color": {
+                  "r": 168,
+                  "g": 85,
+                  "b": 247
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "prism coat",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "dark leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "lens band",
+                "color": {
+                  "r": 103,
+                  "g": 232,
+                  "b": 249
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_renderer_121szp9",
+              "pitch": 0.9544128465652466,
+              "rate": 1.0678563022613525,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "observant"
+            ]
+          },
+          "position": [
+            -106.84723337936013,
+            0,
+            87.60575254019811
+          ],
+          "heading": 1.9323197648178367,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_renderer_121szp9",
+          "mouth": 0.35,
+          "posePhase": 4.599400000000511
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "name": "Ezra Marsh",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-director-4",
+            "name": "Ezra Marsh",
+            "role": "director",
+            "seed": 294164811,
+            "height": 1.0711445999145508,
+            "shoulderWidth": 1.0991133546829224,
+            "torsoScale": 0.9083287405967713,
+            "limbLength": 1.05932807803154,
+            "headScale": 1.0785365879535675,
+            "gait": {
+              "stride": 0.9604716455936432,
+              "cadence": 1.1222954940795897,
+              "armSwing": 0.8022394448518753
+            },
+            "palette": {
+              "skin": {
+                "r": 92,
+                "g": 58,
+                "b": 40
+              },
+              "hair": {
+                "r": 24,
+                "g": 20,
+                "b": 18
+              },
+              "primary": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              },
+              "secondary": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "stage suit",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "cue vest",
+                "color": {
+                  "r": 239,
+                  "g": 68,
+                  "b": 68
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "formal coat",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "tailored leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "signal pin",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_director_4v4z0r",
+              "pitch": 0.9209422826766968,
+              "rate": 1.0613796138763427,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "inventive"
+            ]
+          },
+          "position": [
+            -72.92832808964276,
+            0,
+            -85.24481536426352
+          ],
+          "heading": -0.06252227789433257,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_director_4v4z0r",
+          "mouth": 0.9,
+          "posePhase": 5.599400000000506
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "name": "Jules Field",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-guide-5",
+            "name": "Jules Field",
+            "role": "guide",
+            "seed": 1381990516,
+            "height": 0.9994962644577027,
+            "shoulderWidth": 1.0044184589385985,
+            "torsoScale": 1.0355283725261688,
+            "limbLength": 1.0392446887493134,
+            "headScale": 0.979642071723938,
+            "gait": {
+              "stride": 1.1217030918598174,
+              "cadence": 1.0747908651828766,
+              "armSwing": 0.8643417656421661
+            },
+            "palette": {
+              "skin": {
+                "r": 198,
+                "g": 140,
+                "b": 102
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              },
+              "secondary": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              },
+              "accent": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "travel suit",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "map vest",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "lantern coat",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "road leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "compass sash",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_aries",
+              "pitch": 1.0920358467102051,
+              "rate": 0.9308158969879151,
+              "assignment": "default-owner"
+            },
+            "traits": [
+              "curious",
+              "steady"
+            ]
+          },
+          "position": [
+            -37.20555965738907,
+            0,
+            -41.69015985005273
+          ],
+          "heading": -1.2371537264935613,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.9,
+          "posePhase": 6.599400000000506
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.0218099999993,
+        "dayIndex": 100,
+        "hourOfDay": 9.021809999999277,
+        "dayPhase": 0.37590874999996987,
+        "yearPhase": 0.2788219687499999,
+        "season": "summer",
+        "seasonPhase": 0.1152878749999997,
+        "isDay": true,
+        "sunElevationDeg": 46.59467773761846,
+        "sunAzimuthDeg": 105.04773187535312,
+        "sunIntensity": 0.7298365792836146,
+        "dayLengthHours": 14.276984623369213,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.007654843005636,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 0,
+        "state": "explore",
+        "intensity": 0.18,
+        "gains": {
+          "pad": 0.7259000000000001,
+          "bass": 0.3335,
+          "arp": 0.3335,
+          "percussion": 0.13340000000000002,
+          "lead": 0.41480000000000006,
+          "texture": 0.41480000000000006
+        },
+        "chordRootMidi": 57,
+        "chordNotesMidi": [
+          57,
+          60,
+          64
+        ],
+        "bpm": 96
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.18,
+      "checksum": 3650699763,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.23.0",
+          "system": "Procedural character generator",
+          "evidence": "6 NPC identities plus player generated from seed, valid true, names Orin Bloom, Remy Glass, Cato Stone, Orin Cinder, Ezra Marsh, Jules Field, five outfit layers each, proportions and gait drive 3D bodies, voice hooks assigned",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "castValid": true,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.003765161633390468,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 1.1870898520388593,
+        "voxels": 15,
+        "sentinelHp": 60,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -39.901210473911995,
+        "lockstepTick": 24,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state."
+      ]
+    },
+    "walk": {
+      "player": {
+        "position": [
+          1.4452404044744347,
+          0,
+          43.56256538378093
+        ],
+        "heading": -2.991592653589793,
+        "stamina": 0.9624999999999995,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "playerCharacter": {
+        "format": "ppe-character/1",
+        "id": "character-player-0",
+        "name": "Frozen In Flames",
+        "role": "player",
+        "seed": 881844658,
+        "height": 0.9216078472137451,
+        "shoulderWidth": 1.114898133277893,
+        "torsoScale": 0.9200045573711395,
+        "limbLength": 1.1465122842788695,
+        "headScale": 0.9770225942134858,
+        "gait": {
+          "stride": 0.8822272396087646,
+          "cadence": 1.1152603197097777,
+          "armSwing": 0.9514694362878799
+        },
+        "palette": {
+          "skin": {
+            "r": 198,
+            "g": 140,
+            "b": 102
+          },
+          "hair": {
+            "r": 24,
+            "g": 20,
+            "b": 18
+          },
+          "primary": {
+            "r": 248,
+            "g": 250,
+            "b": 252
+          },
+          "secondary": {
+            "r": 15,
+            "g": 23,
+            "b": 42
+          },
+          "accent": {
+            "r": 249,
+            "g": 115,
+            "b": 22
+          }
+        },
+        "outfit": [
+          {
+            "layer": "base",
+            "kind": "travel suit",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "torso",
+            "kind": "utility vest",
+            "color": {
+              "r": 248,
+              "g": 250,
+              "b": 252
+            }
+          },
+          {
+            "layer": "outer",
+            "kind": "ice fire coat",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "legs",
+            "kind": "road leggings",
+            "color": {
+              "r": 30,
+              "g": 41,
+              "b": 59
+            }
+          },
+          {
+            "layer": "accent",
+            "kind": "ember sash",
+            "color": {
+              "r": 249,
+              "g": 115,
+              "b": 22
+            }
+          }
+        ],
+        "hairStyle": "wave",
+        "voice": {
+          "modelId": "voice_aries",
+          "pitch": 0.9789479207992554,
+          "rate": 0.9934721660614014,
+          "assignment": "default-owner"
+        },
+        "traits": [
+          "patient",
+          "curious"
+        ]
+      },
+      "cast": [
+        {
+          "format": "ppe-character/1",
+          "id": "character-scout-0",
+          "name": "Orin Bloom",
+          "role": "scout",
+          "seed": 1775585827,
+          "height": 1.0047757339477539,
+          "shoulderWidth": 1.1936611580848693,
+          "torsoScale": 1.108641849756241,
+          "limbLength": 0.9346768462657928,
+          "headScale": 1.0012209582328797,
+          "gait": {
+            "stride": 0.9171772992610931,
+            "cadence": 0.8848482394218444,
+            "armSwing": 0.8682351529598236
+          },
+          "palette": {
+            "skin": {
+              "r": 241,
+              "g": 196,
+              "b": 160
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            },
+            "secondary": {
+              "r": 30,
+              "g": 64,
+              "b": 175
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "field suit",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "signal vest",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "weather shell",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "trail leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "route sash",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_scout_td4ysj",
+            "pitch": 0.9545239543914795,
+            "rate": 0.9561902713775635,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "patient",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-gardener-1",
+          "name": "Remy Glass",
+          "role": "gardener",
+          "seed": 402317682,
+          "height": 0.9721963477134705,
+          "shoulderWidth": 0.9509765386581421,
+          "torsoScale": 1.123954688310623,
+          "limbLength": 1.0958776223659514,
+          "headScale": 1.0101947498321533,
+          "gait": {
+            "stride": 0.8237420582771301,
+            "cadence": 1.0836772894859312,
+            "armSwing": 0.8896759271621704
+          },
+          "palette": {
+            "skin": {
+              "r": 166,
+              "g": 112,
+              "b": 78
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 34,
+              "g": 197,
+              "b": 94
+            },
+            "secondary": {
+              "r": 21,
+              "g": 101,
+              "b": 52
+            },
+            "accent": {
+              "r": 190,
+              "g": 242,
+              "b": 100
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "seed apron",
+              "color": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "rain coat",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "canvas leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "leaf clasp",
+              "color": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_gardener_6nj2b6",
+            "pitch": 0.9043103265762329,
+            "rate": 1.0049953365325928,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "bold"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-builder-2",
+          "name": "Cato Stone",
+          "role": "builder",
+          "seed": 4068726700,
+          "height": 0.9227975797653198,
+          "shoulderWidth": 1.0976002240180969,
+          "torsoScale": 1.1555730867385865,
+          "limbLength": 0.9573330199718475,
+          "headScale": 1.0841569423675539,
+          "gait": {
+            "stride": 0.9471648859977722,
+            "cadence": 0.8841372275352478,
+            "armSwing": 0.8269047766923904
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 245,
+              "g": 158,
+              "b": 11
+            },
+            "secondary": {
+              "r": 124,
+              "g": 45,
+              "b": 18
+            },
+            "accent": {
+              "r": 254,
+              "g": 240,
+              "b": 138
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "tool vest",
+              "color": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "safety shell",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "reinforced leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "measure strap",
+              "color": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            }
+          ],
+          "hairStyle": "wave",
+          "voice": {
+            "modelId": "voice_builder_1vaexm4",
+            "pitch": 1.0490348291397096,
+            "rate": 0.9505798625946046,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "precise",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-renderer-3",
+          "name": "Orin Cinder",
+          "role": "renderer",
+          "seed": 2300746941,
+          "height": 1.1067169857025148,
+          "shoulderWidth": 1.1554573392868042,
+          "torsoScale": 1.0855381774902344,
+          "limbLength": 1.0351829481124877,
+          "headScale": 1.0543699169158935,
+          "gait": {
+            "stride": 1.1692974281311035,
+            "cadence": 1.0591606140136718,
+            "armSwing": 0.7060210734605789
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 210,
+              "g": 214,
+              "b": 220
+            },
+            "primary": {
+              "r": 168,
+              "g": 85,
+              "b": 247
+            },
+            "secondary": {
+              "r": 76,
+              "g": 29,
+              "b": 149
+            },
+            "accent": {
+              "r": 103,
+              "g": 232,
+              "b": 249
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "studio suit",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "light vest",
+              "color": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "prism coat",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "dark leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "lens band",
+              "color": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_renderer_121szp9",
+            "pitch": 0.9544128465652466,
+            "rate": 1.0678563022613525,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "observant"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-director-4",
+          "name": "Ezra Marsh",
+          "role": "director",
+          "seed": 294164811,
+          "height": 1.0711445999145508,
+          "shoulderWidth": 1.0991133546829224,
+          "torsoScale": 0.9083287405967713,
+          "limbLength": 1.05932807803154,
+          "headScale": 1.0785365879535675,
+          "gait": {
+            "stride": 0.9604716455936432,
+            "cadence": 1.1222954940795897,
+            "armSwing": 0.8022394448518753
+          },
+          "palette": {
+            "skin": {
+              "r": 92,
+              "g": 58,
+              "b": 40
+            },
+            "hair": {
+              "r": 24,
+              "g": 20,
+              "b": 18
+            },
+            "primary": {
+              "r": 239,
+              "g": 68,
+              "b": 68
+            },
+            "secondary": {
+              "r": 127,
+              "g": 29,
+              "b": 29
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "stage suit",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "cue vest",
+              "color": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "formal coat",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "tailored leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "signal pin",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_director_4v4z0r",
+            "pitch": 0.9209422826766968,
+            "rate": 1.0613796138763427,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-guide-5",
+          "name": "Jules Field",
+          "role": "guide",
+          "seed": 1381990516,
+          "height": 0.9994962644577027,
+          "shoulderWidth": 1.0044184589385985,
+          "torsoScale": 1.0355283725261688,
+          "limbLength": 1.0392446887493134,
+          "headScale": 0.979642071723938,
+          "gait": {
+            "stride": 1.1217030918598174,
+            "cadence": 1.0747908651828766,
+            "armSwing": 0.8643417656421661
+          },
+          "palette": {
+            "skin": {
+              "r": 198,
+              "g": 140,
+              "b": 102
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            },
+            "secondary": {
+              "r": 161,
+              "g": 98,
+              "b": 7
+            },
+            "accent": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "travel suit",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "map vest",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "lantern coat",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "road leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "compass sash",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_aries",
+            "pitch": 1.0920358467102051,
+            "rate": 0.9308158969879151,
+            "assignment": "default-owner"
+          },
+          "traits": [
+            "curious",
+            "steady"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "name": "Orin Bloom",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-scout-0",
+            "name": "Orin Bloom",
+            "role": "scout",
+            "seed": 1775585827,
+            "height": 1.0047757339477539,
+            "shoulderWidth": 1.1936611580848693,
+            "torsoScale": 1.108641849756241,
+            "limbLength": 0.9346768462657928,
+            "headScale": 1.0012209582328797,
+            "gait": {
+              "stride": 0.9171772992610931,
+              "cadence": 0.8848482394218444,
+              "armSwing": 0.8682351529598236
+            },
+            "palette": {
+              "skin": {
+                "r": 241,
+                "g": 196,
+                "b": 160
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              },
+              "secondary": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "field suit",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "signal vest",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "weather shell",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "trail leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "route sash",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_scout_td4ysj",
+              "pitch": 0.9545239543914795,
+              "rate": 0.9561902713775635,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "patient",
+              "inventive"
+            ]
+          },
+          "position": [
+            5.390931856153082,
+            0,
+            -80.78217306003086
+          ],
+          "heading": -0.36856405053012226,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_scout_td4ysj",
+          "mouth": 0.35,
+          "posePhase": 3.7994000000005155
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "name": "Remy Glass",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-gardener-1",
+            "name": "Remy Glass",
+            "role": "gardener",
+            "seed": 402317682,
+            "height": 0.9721963477134705,
+            "shoulderWidth": 0.9509765386581421,
+            "torsoScale": 1.123954688310623,
+            "limbLength": 1.0958776223659514,
+            "headScale": 1.0101947498321533,
+            "gait": {
+              "stride": 0.8237420582771301,
+              "cadence": 1.0836772894859312,
+              "armSwing": 0.8896759271621704
+            },
+            "palette": {
+              "skin": {
+                "r": 166,
+                "g": 112,
+                "b": 78
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              },
+              "secondary": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              },
+              "accent": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "seed apron",
+                "color": {
+                  "r": 34,
+                  "g": 197,
+                  "b": 94
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "rain coat",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "canvas leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "leaf clasp",
+                "color": {
+                  "r": 190,
+                  "g": 242,
+                  "b": 100
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_gardener_6nj2b6",
+              "pitch": 0.9043103265762329,
+              "rate": 1.0049953365325928,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "bold"
+            ]
+          },
+          "position": [
+            51.651915637852255,
+            0,
+            -41.42244699823445
+          ],
+          "heading": -1.4013704658234825,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_gardener_6nj2b6",
+          "mouth": 0.45,
+          "posePhase": 4.799400000000511
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "name": "Cato Stone",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-builder-2",
+            "name": "Cato Stone",
+            "role": "builder",
+            "seed": 4068726700,
+            "height": 0.9227975797653198,
+            "shoulderWidth": 1.0976002240180969,
+            "torsoScale": 1.1555730867385865,
+            "limbLength": 0.9573330199718475,
+            "headScale": 1.0841569423675539,
+            "gait": {
+              "stride": 0.9471648859977722,
+              "cadence": 0.8841372275352478,
+              "armSwing": 0.8269047766923904
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              },
+              "secondary": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              },
+              "accent": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "tool vest",
+                "color": {
+                  "r": 245,
+                  "g": 158,
+                  "b": 11
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "safety shell",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "reinforced leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "measure strap",
+                "color": {
+                  "r": 254,
+                  "g": 240,
+                  "b": 138
+                }
+              }
+            ],
+            "hairStyle": "wave",
+            "voice": {
+              "modelId": "voice_builder_1vaexm4",
+              "pitch": 1.0490348291397096,
+              "rate": 0.9505798625946046,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "precise",
+              "inventive"
+            ]
+          },
+          "position": [
+            101.58197756382677,
+            0,
+            5.493273877643467
+          ],
+          "heading": -1.519176891172853,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_builder_1vaexm4",
+          "mouth": 0,
+          "posePhase": 5.799400000000505
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "name": "Orin Cinder",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-renderer-3",
+            "name": "Orin Cinder",
+            "role": "renderer",
+            "seed": 2300746941,
+            "height": 1.1067169857025148,
+            "shoulderWidth": 1.1554573392868042,
+            "torsoScale": 1.0855381774902344,
+            "limbLength": 1.0351829481124877,
+            "headScale": 1.0543699169158935,
+            "gait": {
+              "stride": 1.1692974281311035,
+              "cadence": 1.0591606140136718,
+              "armSwing": 0.7060210734605789
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 210,
+                "g": 214,
+                "b": 220
+              },
+              "primary": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              },
+              "secondary": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              },
+              "accent": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "studio suit",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "light vest",
+                "color": {
+                  "r": 168,
+                  "g": 85,
+                  "b": 247
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "prism coat",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "dark leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "lens band",
+                "color": {
+                  "r": 103,
+                  "g": 232,
+                  "b": 249
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_renderer_121szp9",
+              "pitch": 0.9544128465652466,
+              "rate": 1.0678563022613525,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "observant"
+            ]
+          },
+          "position": [
+            -102.13302366716509,
+            0,
+            85.82310653230768
+          ],
+          "heading": 1.9323197648177732,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_renderer_121szp9",
+          "mouth": 0.35,
+          "posePhase": 6.7994000000004995
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "name": "Ezra Marsh",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-director-4",
+            "name": "Ezra Marsh",
+            "role": "director",
+            "seed": 294164811,
+            "height": 1.0711445999145508,
+            "shoulderWidth": 1.0991133546829224,
+            "torsoScale": 0.9083287405967713,
+            "limbLength": 1.05932807803154,
+            "headScale": 1.0785365879535675,
+            "gait": {
+              "stride": 0.9604716455936432,
+              "cadence": 1.1222954940795897,
+              "armSwing": 0.8022394448518753
+            },
+            "palette": {
+              "skin": {
+                "r": 92,
+                "g": 58,
+                "b": 40
+              },
+              "hair": {
+                "r": 24,
+                "g": 20,
+                "b": 18
+              },
+              "primary": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              },
+              "secondary": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "stage suit",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "cue vest",
+                "color": {
+                  "r": 239,
+                  "g": 68,
+                  "b": 68
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "formal coat",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "tailored leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "signal pin",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_director_4v4z0r",
+              "pitch": 0.9209422826766968,
+              "rate": 1.0613796138763427,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "inventive"
+            ]
+          },
+          "position": [
+            -73.24323511285104,
+            0,
+            -80.21466292455212
+          ],
+          "heading": -0.06252227789427636,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_director_4v4z0r",
+          "mouth": 0.35,
+          "posePhase": 7.799400000000495
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "name": "Jules Field",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-guide-5",
+            "name": "Jules Field",
+            "role": "guide",
+            "seed": 1381990516,
+            "height": 0.9994962644577027,
+            "shoulderWidth": 1.0044184589385985,
+            "torsoScale": 1.0355283725261688,
+            "limbLength": 1.0392446887493134,
+            "headScale": 0.979642071723938,
+            "gait": {
+              "stride": 1.1217030918598174,
+              "cadence": 1.0747908651828766,
+              "armSwing": 0.8643417656421661
+            },
+            "palette": {
+              "skin": {
+                "r": 198,
+                "g": 140,
+                "b": 102
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              },
+              "secondary": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              },
+              "accent": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "travel suit",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "map vest",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "lantern coat",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "road leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "compass sash",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_aries",
+              "pitch": 1.0920358467102051,
+              "rate": 0.9308158969879151,
+              "assignment": "default-owner"
+            },
+            "traits": [
+              "curious",
+              "steady"
+            ]
+          },
+          "position": [
+            -41.96763243888261,
+            0,
+            -40.039625747479505
+          ],
+          "heading": -1.2371537264935644,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.05,
+          "posePhase": 8.799400000000496
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.051809999998,
+        "dayIndex": 100,
+        "hourOfDay": 9.051809999998113,
+        "dayPhase": 0.3771587499999214,
+        "yearPhase": 0.278825440972222,
+        "season": "summer",
+        "seasonPhase": 0.11530176388888802,
+        "isDay": true,
+        "sunElevationDeg": 46.92745499368159,
+        "sunAzimuthDeg": 105.43302044535017,
+        "sunIntensity": 0.7330324110181922,
+        "dayLengthHours": 14.277022795612517,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.039217979425224,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 1,
+        "state": "explore",
+        "intensity": 0.18,
+        "gains": {
+          "pad": 0.7259000000000001,
+          "bass": 0.3335,
+          "arp": 0.3335,
+          "percussion": 0.13340000000000002,
+          "lead": 0.41480000000000006,
+          "texture": 0.41480000000000006
+        },
+        "chordRootMidi": 65,
+        "chordNotesMidi": [
+          65,
+          69,
+          72
+        ],
+        "bpm": 96
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.18,
+      "checksum": 3930135438,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.23.0",
+          "system": "Procedural character generator",
+          "evidence": "6 NPC identities plus player generated from seed, valid true, names Orin Bloom, Remy Glass, Cato Stone, Orin Cinder, Ezra Marsh, Jules Field, five outfit layers each, proportions and gait drive 3D bodies, voice hooks assigned",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "castValid": true,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.007885023494607735,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 2.1621404595836617,
+        "voxels": 15,
+        "sentinelHp": 60,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -35.789948206084006,
+        "lockstepTick": 56,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state."
+      ]
+    },
+    "danger": {
+      "player": {
+        "position": [
+          9.40253570911858,
+          0,
+          40.001452754347
+        ],
+        "heading": -2.720796326794896,
+        "stamina": 0.9662249999999994,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "playerCharacter": {
+        "format": "ppe-character/1",
+        "id": "character-player-0",
+        "name": "Frozen In Flames",
+        "role": "player",
+        "seed": 881844658,
+        "height": 0.9216078472137451,
+        "shoulderWidth": 1.114898133277893,
+        "torsoScale": 0.9200045573711395,
+        "limbLength": 1.1465122842788695,
+        "headScale": 0.9770225942134858,
+        "gait": {
+          "stride": 0.8822272396087646,
+          "cadence": 1.1152603197097777,
+          "armSwing": 0.9514694362878799
+        },
+        "palette": {
+          "skin": {
+            "r": 198,
+            "g": 140,
+            "b": 102
+          },
+          "hair": {
+            "r": 24,
+            "g": 20,
+            "b": 18
+          },
+          "primary": {
+            "r": 248,
+            "g": 250,
+            "b": 252
+          },
+          "secondary": {
+            "r": 15,
+            "g": 23,
+            "b": 42
+          },
+          "accent": {
+            "r": 249,
+            "g": 115,
+            "b": 22
+          }
+        },
+        "outfit": [
+          {
+            "layer": "base",
+            "kind": "travel suit",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "torso",
+            "kind": "utility vest",
+            "color": {
+              "r": 248,
+              "g": 250,
+              "b": 252
+            }
+          },
+          {
+            "layer": "outer",
+            "kind": "ice fire coat",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "legs",
+            "kind": "road leggings",
+            "color": {
+              "r": 30,
+              "g": 41,
+              "b": 59
+            }
+          },
+          {
+            "layer": "accent",
+            "kind": "ember sash",
+            "color": {
+              "r": 249,
+              "g": 115,
+              "b": 22
+            }
+          }
+        ],
+        "hairStyle": "wave",
+        "voice": {
+          "modelId": "voice_aries",
+          "pitch": 0.9789479207992554,
+          "rate": 0.9934721660614014,
+          "assignment": "default-owner"
+        },
+        "traits": [
+          "patient",
+          "curious"
+        ]
+      },
+      "cast": [
+        {
+          "format": "ppe-character/1",
+          "id": "character-scout-0",
+          "name": "Orin Bloom",
+          "role": "scout",
+          "seed": 1775585827,
+          "height": 1.0047757339477539,
+          "shoulderWidth": 1.1936611580848693,
+          "torsoScale": 1.108641849756241,
+          "limbLength": 0.9346768462657928,
+          "headScale": 1.0012209582328797,
+          "gait": {
+            "stride": 0.9171772992610931,
+            "cadence": 0.8848482394218444,
+            "armSwing": 0.8682351529598236
+          },
+          "palette": {
+            "skin": {
+              "r": 241,
+              "g": 196,
+              "b": 160
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            },
+            "secondary": {
+              "r": 30,
+              "g": 64,
+              "b": 175
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "field suit",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "signal vest",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "weather shell",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "trail leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "route sash",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_scout_td4ysj",
+            "pitch": 0.9545239543914795,
+            "rate": 0.9561902713775635,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "patient",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-gardener-1",
+          "name": "Remy Glass",
+          "role": "gardener",
+          "seed": 402317682,
+          "height": 0.9721963477134705,
+          "shoulderWidth": 0.9509765386581421,
+          "torsoScale": 1.123954688310623,
+          "limbLength": 1.0958776223659514,
+          "headScale": 1.0101947498321533,
+          "gait": {
+            "stride": 0.8237420582771301,
+            "cadence": 1.0836772894859312,
+            "armSwing": 0.8896759271621704
+          },
+          "palette": {
+            "skin": {
+              "r": 166,
+              "g": 112,
+              "b": 78
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 34,
+              "g": 197,
+              "b": 94
+            },
+            "secondary": {
+              "r": 21,
+              "g": 101,
+              "b": 52
+            },
+            "accent": {
+              "r": 190,
+              "g": 242,
+              "b": 100
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "seed apron",
+              "color": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "rain coat",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "canvas leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "leaf clasp",
+              "color": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_gardener_6nj2b6",
+            "pitch": 0.9043103265762329,
+            "rate": 1.0049953365325928,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "bold"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-builder-2",
+          "name": "Cato Stone",
+          "role": "builder",
+          "seed": 4068726700,
+          "height": 0.9227975797653198,
+          "shoulderWidth": 1.0976002240180969,
+          "torsoScale": 1.1555730867385865,
+          "limbLength": 0.9573330199718475,
+          "headScale": 1.0841569423675539,
+          "gait": {
+            "stride": 0.9471648859977722,
+            "cadence": 0.8841372275352478,
+            "armSwing": 0.8269047766923904
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 245,
+              "g": 158,
+              "b": 11
+            },
+            "secondary": {
+              "r": 124,
+              "g": 45,
+              "b": 18
+            },
+            "accent": {
+              "r": 254,
+              "g": 240,
+              "b": 138
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "tool vest",
+              "color": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "safety shell",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "reinforced leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "measure strap",
+              "color": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            }
+          ],
+          "hairStyle": "wave",
+          "voice": {
+            "modelId": "voice_builder_1vaexm4",
+            "pitch": 1.0490348291397096,
+            "rate": 0.9505798625946046,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "precise",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-renderer-3",
+          "name": "Orin Cinder",
+          "role": "renderer",
+          "seed": 2300746941,
+          "height": 1.1067169857025148,
+          "shoulderWidth": 1.1554573392868042,
+          "torsoScale": 1.0855381774902344,
+          "limbLength": 1.0351829481124877,
+          "headScale": 1.0543699169158935,
+          "gait": {
+            "stride": 1.1692974281311035,
+            "cadence": 1.0591606140136718,
+            "armSwing": 0.7060210734605789
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 210,
+              "g": 214,
+              "b": 220
+            },
+            "primary": {
+              "r": 168,
+              "g": 85,
+              "b": 247
+            },
+            "secondary": {
+              "r": 76,
+              "g": 29,
+              "b": 149
+            },
+            "accent": {
+              "r": 103,
+              "g": 232,
+              "b": 249
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "studio suit",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "light vest",
+              "color": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "prism coat",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "dark leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "lens band",
+              "color": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_renderer_121szp9",
+            "pitch": 0.9544128465652466,
+            "rate": 1.0678563022613525,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "observant"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-director-4",
+          "name": "Ezra Marsh",
+          "role": "director",
+          "seed": 294164811,
+          "height": 1.0711445999145508,
+          "shoulderWidth": 1.0991133546829224,
+          "torsoScale": 0.9083287405967713,
+          "limbLength": 1.05932807803154,
+          "headScale": 1.0785365879535675,
+          "gait": {
+            "stride": 0.9604716455936432,
+            "cadence": 1.1222954940795897,
+            "armSwing": 0.8022394448518753
+          },
+          "palette": {
+            "skin": {
+              "r": 92,
+              "g": 58,
+              "b": 40
+            },
+            "hair": {
+              "r": 24,
+              "g": 20,
+              "b": 18
+            },
+            "primary": {
+              "r": 239,
+              "g": 68,
+              "b": 68
+            },
+            "secondary": {
+              "r": 127,
+              "g": 29,
+              "b": 29
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "stage suit",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "cue vest",
+              "color": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "formal coat",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "tailored leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "signal pin",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_director_4v4z0r",
+            "pitch": 0.9209422826766968,
+            "rate": 1.0613796138763427,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-guide-5",
+          "name": "Jules Field",
+          "role": "guide",
+          "seed": 1381990516,
+          "height": 0.9994962644577027,
+          "shoulderWidth": 1.0044184589385985,
+          "torsoScale": 1.0355283725261688,
+          "limbLength": 1.0392446887493134,
+          "headScale": 0.979642071723938,
+          "gait": {
+            "stride": 1.1217030918598174,
+            "cadence": 1.0747908651828766,
+            "armSwing": 0.8643417656421661
+          },
+          "palette": {
+            "skin": {
+              "r": 198,
+              "g": 140,
+              "b": 102
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            },
+            "secondary": {
+              "r": 161,
+              "g": 98,
+              "b": 7
+            },
+            "accent": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "travel suit",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "map vest",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "lantern coat",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "road leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "compass sash",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_aries",
+            "pitch": 1.0920358467102051,
+            "rate": 0.9308158969879151,
+            "assignment": "default-owner"
+          },
+          "traits": [
+            "curious",
+            "steady"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "name": "Orin Bloom",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-scout-0",
+            "name": "Orin Bloom",
+            "role": "scout",
+            "seed": 1775585827,
+            "height": 1.0047757339477539,
+            "shoulderWidth": 1.1936611580848693,
+            "torsoScale": 1.108641849756241,
+            "limbLength": 0.9346768462657928,
+            "headScale": 1.0012209582328797,
+            "gait": {
+              "stride": 0.9171772992610931,
+              "cadence": 0.8848482394218444,
+              "armSwing": 0.8682351529598236
+            },
+            "palette": {
+              "skin": {
+                "r": 241,
+                "g": 196,
+                "b": 160
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              },
+              "secondary": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "field suit",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "signal vest",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "weather shell",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "trail leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "route sash",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_scout_td4ysj",
+              "pitch": 0.9545239543914795,
+              "rate": 0.9561902713775635,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "patient",
+              "inventive"
+            ]
+          },
+          "position": [
+            -14.150604526502793,
+            0,
+            -65.58383971278894
+          ],
+          "heading": -1.5707963267948966,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_scout_td4ysj",
+          "mouth": 0.9,
+          "posePhase": 16.928780000000273
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "name": "Remy Glass",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-gardener-1",
+            "name": "Remy Glass",
+            "role": "gardener",
+            "seed": 402317682,
+            "height": 0.9721963477134705,
+            "shoulderWidth": 0.9509765386581421,
+            "torsoScale": 1.123954688310623,
+            "limbLength": 1.0958776223659514,
+            "headScale": 1.0101947498321533,
+            "gait": {
+              "stride": 0.8237420582771301,
+              "cadence": 1.0836772894859312,
+              "armSwing": 0.8896759271621704
+            },
+            "palette": {
+              "skin": {
+                "r": 166,
+                "g": 112,
+                "b": 78
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              },
+              "secondary": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              },
+              "accent": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "seed apron",
+                "color": {
+                  "r": 34,
+                  "g": 197,
+                  "b": 94
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "rain coat",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "canvas leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "leaf clasp",
+                "color": {
+                  "r": 190,
+                  "g": 242,
+                  "b": 100
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_gardener_6nj2b6",
+              "pitch": 0.9043103265762329,
+              "rate": 1.0049953365325928,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "bold"
+            ]
+          },
+          "position": [
+            22.004367395426748,
+            0,
+            -36.3507647373198
+          ],
+          "heading": -1.4013704658234911,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_gardener_6nj2b6",
+          "mouth": 0.45,
+          "posePhase": 17.928780000000295
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "name": "Cato Stone",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-builder-2",
+            "name": "Cato Stone",
+            "role": "builder",
+            "seed": 4068726700,
+            "height": 0.9227975797653198,
+            "shoulderWidth": 1.0976002240180969,
+            "torsoScale": 1.1555730867385865,
+            "limbLength": 0.9573330199718475,
+            "headScale": 1.0841569423675539,
+            "gait": {
+              "stride": 0.9471648859977722,
+              "cadence": 0.8841372275352478,
+              "armSwing": 0.8269047766923904
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              },
+              "secondary": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              },
+              "accent": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "tool vest",
+                "color": {
+                  "r": 245,
+                  "g": 158,
+                  "b": 11
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "safety shell",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "reinforced leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "measure strap",
+                "color": {
+                  "r": 254,
+                  "g": 240,
+                  "b": 138
+                }
+              }
+            ],
+            "hairStyle": "wave",
+            "voice": {
+              "modelId": "voice_builder_1vaexm4",
+              "pitch": 1.0490348291397096,
+              "rate": 0.9505798625946046,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "precise",
+              "inventive"
+            ]
+          },
+          "position": [
+            71.5438253644498,
+            0,
+            7.045204993921945
+          ],
+          "heading": -1.5191768911728543,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_builder_1vaexm4",
+          "mouth": 0.25,
+          "posePhase": 18.92878000000029
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "name": "Orin Cinder",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-renderer-3",
+            "name": "Orin Cinder",
+            "role": "renderer",
+            "seed": 2300746941,
+            "height": 1.1067169857025148,
+            "shoulderWidth": 1.1554573392868042,
+            "torsoScale": 1.0855381774902344,
+            "limbLength": 1.0351829481124877,
+            "headScale": 1.0543699169158935,
+            "gait": {
+              "stride": 1.1692974281311035,
+              "cadence": 1.0591606140136718,
+              "armSwing": 0.7060210734605789
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 210,
+                "g": 214,
+                "b": 220
+              },
+              "primary": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              },
+              "secondary": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              },
+              "accent": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "studio suit",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "light vest",
+                "color": {
+                  "r": 168,
+                  "g": 85,
+                  "b": 247
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "prism coat",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "dark leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "lens band",
+                "color": {
+                  "r": 103,
+                  "g": 232,
+                  "b": 249
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_renderer_121szp9",
+              "pitch": 0.9544128465652466,
+              "rate": 1.0678563022613525,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "observant"
+            ]
+          },
+          "position": [
+            -90.47884852650324,
+            0,
+            63.806904287211665
+          ],
+          "heading": 3.141592653589793,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_renderer_121szp9",
+          "mouth": 0.35,
+          "posePhase": 19.92878000000031
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "name": "Ezra Marsh",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-director-4",
+            "name": "Ezra Marsh",
+            "role": "director",
+            "seed": 294164811,
+            "height": 1.0711445999145508,
+            "shoulderWidth": 1.0991133546829224,
+            "torsoScale": 0.9083287405967713,
+            "limbLength": 1.05932807803154,
+            "headScale": 1.0785365879535675,
+            "gait": {
+              "stride": 0.9604716455936432,
+              "cadence": 1.1222954940795897,
+              "armSwing": 0.8022394448518753
+            },
+            "palette": {
+              "skin": {
+                "r": 92,
+                "g": 58,
+                "b": 40
+              },
+              "hair": {
+                "r": 24,
+                "g": 20,
+                "b": 18
+              },
+              "primary": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              },
+              "secondary": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "stage suit",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "cue vest",
+                "color": {
+                  "r": 239,
+                  "g": 68,
+                  "b": 68
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "formal coat",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "tailored leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "signal pin",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_director_4v4z0r",
+              "pitch": 0.9209422826766968,
+              "rate": 1.0613796138763427,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "inventive"
+            ]
+          },
+          "position": [
+            -75.12256873665531,
+            0,
+            -50.195216179598944
+          ],
+          "heading": -0.0625222778943485,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_director_4v4z0r",
+          "mouth": 0.25,
+          "posePhase": 20.92878000000033
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "name": "Jules Field",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-guide-5",
+            "name": "Jules Field",
+            "role": "guide",
+            "seed": 1381990516,
+            "height": 0.9994962644577027,
+            "shoulderWidth": 1.0044184589385985,
+            "torsoScale": 1.0355283725261688,
+            "limbLength": 1.0392446887493134,
+            "headScale": 0.979642071723938,
+            "gait": {
+              "stride": 1.1217030918598174,
+              "cadence": 1.0747908651828766,
+              "armSwing": 0.8643417656421661
+            },
+            "palette": {
+              "skin": {
+                "r": 198,
+                "g": 140,
+                "b": 102
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              },
+              "secondary": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              },
+              "accent": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "travel suit",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "map vest",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "lantern coat",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "road leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "compass sash",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_aries",
+              "pitch": 1.0920358467102051,
+              "rate": 0.9308158969879151,
+              "assignment": "default-owner"
+            },
+            "traits": [
+              "curious",
+              "steady"
+            ]
+          },
+          "position": [
+            -66.85431032086237,
+            0,
+            -26.207967434555123
+          ],
+          "heading": -0.4868992318112427,
+          "choice": "flee",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.35,
+          "posePhase": 21.92878000000036
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.230846999992,
+        "dayIndex": 100,
+        "hourOfDay": 9.230846999992082,
+        "dayPhase": 0.3846186249996701,
+        "yearPhase": 0.2788461628472213,
+        "season": "summer",
+        "seasonPhase": 0.1153846513888852,
+        "isDay": true,
+        "sunElevationDeg": 48.89981718887284,
+        "sunAzimuthDeg": 107.80905503484286,
+        "sunIntensity": 0.7514962411664384,
+        "dayLengthHours": 14.277250582699542,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.2274472424747,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 5,
+        "state": "combat",
+        "intensity": 0.95,
+        "gains": {
+          "pad": 0.4759000000000001,
+          "bass": 0.5835,
+          "arp": 0.5835,
+          "percussion": 0.3834,
+          "lead": 0.6140000000000001,
+          "texture": 0.23025
+        },
+        "chordRootMidi": 62,
+        "chordNotesMidi": [
+          62,
+          65,
+          69
+        ],
+        "bpm": 104
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.95,
+      "checksum": 3560147823,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.23.0",
+          "system": "Procedural character generator",
+          "evidence": "6 NPC identities plus player generated from seed, valid true, names Orin Bloom, Remy Glass, Cato Stone, Orin Cinder, Ezra Marsh, Jules Field, five outfit layers each, proportions and gait drive 3D bodies, voice hooks assigned",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "castValid": true,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.006753338774785567,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 5.87628362319933,
+        "voxels": 15,
+        "sentinelHp": 60,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -11.254346117913734,
+        "lockstepTick": 247,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state."
+      ]
+    },
+    "end": {
+      "player": {
+        "position": [
+          1.3706570674428473,
+          0,
+          43.5959435170888
+        ],
+        "heading": 0.42079632679489715,
+        "stamina": 0.9720150000000014,
+        "hp": 100,
+        "gold": 0,
+        "level": 1
+      },
+      "playerCharacter": {
+        "format": "ppe-character/1",
+        "id": "character-player-0",
+        "name": "Frozen In Flames",
+        "role": "player",
+        "seed": 881844658,
+        "height": 0.9216078472137451,
+        "shoulderWidth": 1.114898133277893,
+        "torsoScale": 0.9200045573711395,
+        "limbLength": 1.1465122842788695,
+        "headScale": 0.9770225942134858,
+        "gait": {
+          "stride": 0.8822272396087646,
+          "cadence": 1.1152603197097777,
+          "armSwing": 0.9514694362878799
+        },
+        "palette": {
+          "skin": {
+            "r": 198,
+            "g": 140,
+            "b": 102
+          },
+          "hair": {
+            "r": 24,
+            "g": 20,
+            "b": 18
+          },
+          "primary": {
+            "r": 248,
+            "g": 250,
+            "b": 252
+          },
+          "secondary": {
+            "r": 15,
+            "g": 23,
+            "b": 42
+          },
+          "accent": {
+            "r": 249,
+            "g": 115,
+            "b": 22
+          }
+        },
+        "outfit": [
+          {
+            "layer": "base",
+            "kind": "travel suit",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "torso",
+            "kind": "utility vest",
+            "color": {
+              "r": 248,
+              "g": 250,
+              "b": 252
+            }
+          },
+          {
+            "layer": "outer",
+            "kind": "ice fire coat",
+            "color": {
+              "r": 15,
+              "g": 23,
+              "b": 42
+            }
+          },
+          {
+            "layer": "legs",
+            "kind": "road leggings",
+            "color": {
+              "r": 30,
+              "g": 41,
+              "b": 59
+            }
+          },
+          {
+            "layer": "accent",
+            "kind": "ember sash",
+            "color": {
+              "r": 249,
+              "g": 115,
+              "b": 22
+            }
+          }
+        ],
+        "hairStyle": "wave",
+        "voice": {
+          "modelId": "voice_aries",
+          "pitch": 0.9789479207992554,
+          "rate": 0.9934721660614014,
+          "assignment": "default-owner"
+        },
+        "traits": [
+          "patient",
+          "curious"
+        ]
+      },
+      "cast": [
+        {
+          "format": "ppe-character/1",
+          "id": "character-scout-0",
+          "name": "Orin Bloom",
+          "role": "scout",
+          "seed": 1775585827,
+          "height": 1.0047757339477539,
+          "shoulderWidth": 1.1936611580848693,
+          "torsoScale": 1.108641849756241,
+          "limbLength": 0.9346768462657928,
+          "headScale": 1.0012209582328797,
+          "gait": {
+            "stride": 0.9171772992610931,
+            "cadence": 0.8848482394218444,
+            "armSwing": 0.8682351529598236
+          },
+          "palette": {
+            "skin": {
+              "r": 241,
+              "g": 196,
+              "b": 160
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            },
+            "secondary": {
+              "r": 30,
+              "g": 64,
+              "b": 175
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "field suit",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "signal vest",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "weather shell",
+              "color": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "trail leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "route sash",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_scout_td4ysj",
+            "pitch": 0.9545239543914795,
+            "rate": 0.9561902713775635,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "patient",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-gardener-1",
+          "name": "Remy Glass",
+          "role": "gardener",
+          "seed": 402317682,
+          "height": 0.9721963477134705,
+          "shoulderWidth": 0.9509765386581421,
+          "torsoScale": 1.123954688310623,
+          "limbLength": 1.0958776223659514,
+          "headScale": 1.0101947498321533,
+          "gait": {
+            "stride": 0.8237420582771301,
+            "cadence": 1.0836772894859312,
+            "armSwing": 0.8896759271621704
+          },
+          "palette": {
+            "skin": {
+              "r": 166,
+              "g": 112,
+              "b": 78
+            },
+            "hair": {
+              "r": 196,
+              "g": 160,
+              "b": 96
+            },
+            "primary": {
+              "r": 34,
+              "g": 197,
+              "b": 94
+            },
+            "secondary": {
+              "r": 21,
+              "g": 101,
+              "b": 52
+            },
+            "accent": {
+              "r": 190,
+              "g": 242,
+              "b": 100
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "seed apron",
+              "color": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "rain coat",
+              "color": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "canvas leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "leaf clasp",
+              "color": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_gardener_6nj2b6",
+            "pitch": 0.9043103265762329,
+            "rate": 1.0049953365325928,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "bold"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-builder-2",
+          "name": "Cato Stone",
+          "role": "builder",
+          "seed": 4068726700,
+          "height": 0.9227975797653198,
+          "shoulderWidth": 1.0976002240180969,
+          "torsoScale": 1.1555730867385865,
+          "limbLength": 0.9573330199718475,
+          "headScale": 1.0841569423675539,
+          "gait": {
+            "stride": 0.9471648859977722,
+            "cadence": 0.8841372275352478,
+            "armSwing": 0.8269047766923904
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 245,
+              "g": 158,
+              "b": 11
+            },
+            "secondary": {
+              "r": 124,
+              "g": 45,
+              "b": 18
+            },
+            "accent": {
+              "r": 254,
+              "g": 240,
+              "b": 138
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "work suit",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "tool vest",
+              "color": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "safety shell",
+              "color": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "reinforced leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "measure strap",
+              "color": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            }
+          ],
+          "hairStyle": "wave",
+          "voice": {
+            "modelId": "voice_builder_1vaexm4",
+            "pitch": 1.0490348291397096,
+            "rate": 0.9505798625946046,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "precise",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-renderer-3",
+          "name": "Orin Cinder",
+          "role": "renderer",
+          "seed": 2300746941,
+          "height": 1.1067169857025148,
+          "shoulderWidth": 1.1554573392868042,
+          "torsoScale": 1.0855381774902344,
+          "limbLength": 1.0351829481124877,
+          "headScale": 1.0543699169158935,
+          "gait": {
+            "stride": 1.1692974281311035,
+            "cadence": 1.0591606140136718,
+            "armSwing": 0.7060210734605789
+          },
+          "palette": {
+            "skin": {
+              "r": 224,
+              "g": 172,
+              "b": 132
+            },
+            "hair": {
+              "r": 210,
+              "g": 214,
+              "b": 220
+            },
+            "primary": {
+              "r": 168,
+              "g": 85,
+              "b": 247
+            },
+            "secondary": {
+              "r": 76,
+              "g": 29,
+              "b": 149
+            },
+            "accent": {
+              "r": 103,
+              "g": 232,
+              "b": 249
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "studio suit",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "light vest",
+              "color": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "prism coat",
+              "color": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "dark leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "lens band",
+              "color": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_renderer_121szp9",
+            "pitch": 0.9544128465652466,
+            "rate": 1.0678563022613525,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "observant"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-director-4",
+          "name": "Ezra Marsh",
+          "role": "director",
+          "seed": 294164811,
+          "height": 1.0711445999145508,
+          "shoulderWidth": 1.0991133546829224,
+          "torsoScale": 0.9083287405967713,
+          "limbLength": 1.05932807803154,
+          "headScale": 1.0785365879535675,
+          "gait": {
+            "stride": 0.9604716455936432,
+            "cadence": 1.1222954940795897,
+            "armSwing": 0.8022394448518753
+          },
+          "palette": {
+            "skin": {
+              "r": 92,
+              "g": 58,
+              "b": 40
+            },
+            "hair": {
+              "r": 24,
+              "g": 20,
+              "b": 18
+            },
+            "primary": {
+              "r": 239,
+              "g": 68,
+              "b": 68
+            },
+            "secondary": {
+              "r": 127,
+              "g": 29,
+              "b": 29
+            },
+            "accent": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "stage suit",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "cue vest",
+              "color": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "formal coat",
+              "color": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "tailored leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "signal pin",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            }
+          ],
+          "hairStyle": "crop",
+          "voice": {
+            "modelId": "voice_director_4v4z0r",
+            "pitch": 0.9209422826766968,
+            "rate": 1.0613796138763427,
+            "assignment": "role-variant"
+          },
+          "traits": [
+            "wry",
+            "inventive"
+          ]
+        },
+        {
+          "format": "ppe-character/1",
+          "id": "character-guide-5",
+          "name": "Jules Field",
+          "role": "guide",
+          "seed": 1381990516,
+          "height": 0.9994962644577027,
+          "shoulderWidth": 1.0044184589385985,
+          "torsoScale": 1.0355283725261688,
+          "limbLength": 1.0392446887493134,
+          "headScale": 0.979642071723938,
+          "gait": {
+            "stride": 1.1217030918598174,
+            "cadence": 1.0747908651828766,
+            "armSwing": 0.8643417656421661
+          },
+          "palette": {
+            "skin": {
+              "r": 198,
+              "g": 140,
+              "b": 102
+            },
+            "hair": {
+              "r": 92,
+              "g": 48,
+              "b": 120
+            },
+            "primary": {
+              "r": 253,
+              "g": 224,
+              "b": 71
+            },
+            "secondary": {
+              "r": 161,
+              "g": 98,
+              "b": 7
+            },
+            "accent": {
+              "r": 56,
+              "g": 189,
+              "b": 248
+            }
+          },
+          "outfit": [
+            {
+              "layer": "base",
+              "kind": "travel suit",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "torso",
+              "kind": "map vest",
+              "color": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            {
+              "layer": "outer",
+              "kind": "lantern coat",
+              "color": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              }
+            },
+            {
+              "layer": "legs",
+              "kind": "road leggings",
+              "color": {
+                "r": 30,
+                "g": 41,
+                "b": 59
+              }
+            },
+            {
+              "layer": "accent",
+              "kind": "compass sash",
+              "color": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            }
+          ],
+          "hairStyle": "wrap",
+          "voice": {
+            "modelId": "voice_aries",
+            "pitch": 1.0920358467102051,
+            "rate": 0.9308158969879151,
+            "assignment": "default-owner"
+          },
+          "traits": [
+            "curious",
+            "steady"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc-scout",
+          "role": "scout",
+          "name": "Orin Bloom",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-scout-0",
+            "name": "Orin Bloom",
+            "role": "scout",
+            "seed": 1775585827,
+            "height": 1.0047757339477539,
+            "shoulderWidth": 1.1936611580848693,
+            "torsoScale": 1.108641849756241,
+            "limbLength": 0.9346768462657928,
+            "headScale": 1.0012209582328797,
+            "gait": {
+              "stride": 0.9171772992610931,
+              "cadence": 0.8848482394218444,
+              "armSwing": 0.8682351529598236
+            },
+            "palette": {
+              "skin": {
+                "r": 241,
+                "g": 196,
+                "b": 160
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              },
+              "secondary": {
+                "r": 30,
+                "g": 64,
+                "b": 175
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "field suit",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "signal vest",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "weather shell",
+                "color": {
+                  "r": 30,
+                  "g": 64,
+                  "b": 175
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "trail leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "route sash",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_scout_td4ysj",
+              "pitch": 0.9545239543914795,
+              "rate": 0.9561902713775635,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "patient",
+              "inventive"
+            ]
+          },
+          "position": [
+            -26.41897252650249,
+            0,
+            -65.58383971278894
+          ],
+          "heading": -1.5707963267948966,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_scout_td4ysj",
+          "mouth": 0.05,
+          "posePhase": 22.284020000000275
+        },
+        {
+          "id": "npc-gardener",
+          "role": "gardener",
+          "name": "Remy Glass",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-gardener-1",
+            "name": "Remy Glass",
+            "role": "gardener",
+            "seed": 402317682,
+            "height": 0.9721963477134705,
+            "shoulderWidth": 0.9509765386581421,
+            "torsoScale": 1.123954688310623,
+            "limbLength": 1.0958776223659514,
+            "headScale": 1.0101947498321533,
+            "gait": {
+              "stride": 0.8237420582771301,
+              "cadence": 1.0836772894859312,
+              "armSwing": 0.8896759271621704
+            },
+            "palette": {
+              "skin": {
+                "r": 166,
+                "g": 112,
+                "b": 78
+              },
+              "hair": {
+                "r": 196,
+                "g": 160,
+                "b": 96
+              },
+              "primary": {
+                "r": 34,
+                "g": 197,
+                "b": 94
+              },
+              "secondary": {
+                "r": 21,
+                "g": 101,
+                "b": 52
+              },
+              "accent": {
+                "r": 190,
+                "g": 242,
+                "b": 100
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "seed apron",
+                "color": {
+                  "r": 34,
+                  "g": 197,
+                  "b": 94
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "rain coat",
+                "color": {
+                  "r": 21,
+                  "g": 101,
+                  "b": 52
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "canvas leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "leaf clasp",
+                "color": {
+                  "r": 190,
+                  "g": 242,
+                  "b": 100
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_gardener_6nj2b6",
+              "pitch": 0.9043103265762329,
+              "rate": 1.0049953365325928,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "bold"
+            ]
+          },
+          "position": [
+            11.592403748204013,
+            0,
+            -30.64321660837838
+          ],
+          "heading": -0.8760580505981992,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_gardener_6nj2b6",
+          "mouth": 0.25,
+          "posePhase": 23.284020000000297
+        },
+        {
+          "id": "npc-builder",
+          "role": "builder",
+          "name": "Cato Stone",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-builder-2",
+            "name": "Cato Stone",
+            "role": "builder",
+            "seed": 4068726700,
+            "height": 0.9227975797653198,
+            "shoulderWidth": 1.0976002240180969,
+            "torsoScale": 1.1555730867385865,
+            "limbLength": 0.9573330199718475,
+            "headScale": 1.0841569423675539,
+            "gait": {
+              "stride": 0.9471648859977722,
+              "cadence": 0.8841372275352478,
+              "armSwing": 0.8269047766923904
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 245,
+                "g": 158,
+                "b": 11
+              },
+              "secondary": {
+                "r": 124,
+                "g": 45,
+                "b": 18
+              },
+              "accent": {
+                "r": 254,
+                "g": 240,
+                "b": 138
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "work suit",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "tool vest",
+                "color": {
+                  "r": 245,
+                  "g": 158,
+                  "b": 11
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "safety shell",
+                "color": {
+                  "r": 124,
+                  "g": 45,
+                  "b": 18
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "reinforced leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "measure strap",
+                "color": {
+                  "r": 254,
+                  "g": 240,
+                  "b": 138
+                }
+              }
+            ],
+            "hairStyle": "wave",
+            "voice": {
+              "modelId": "voice_builder_1vaexm4",
+              "pitch": 1.0490348291397096,
+              "rate": 0.9505798625946046,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "precise",
+              "inventive"
+            ]
+          },
+          "position": [
+            59.291798674370696,
+            0,
+            7.6782100247108405
+          ],
+          "heading": -1.519176891172853,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_builder_1vaexm4",
+          "mouth": 0.45,
+          "posePhase": 24.284020000000293
+        },
+        {
+          "id": "npc-renderer",
+          "role": "renderer",
+          "name": "Orin Cinder",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-renderer-3",
+            "name": "Orin Cinder",
+            "role": "renderer",
+            "seed": 2300746941,
+            "height": 1.1067169857025148,
+            "shoulderWidth": 1.1554573392868042,
+            "torsoScale": 1.0855381774902344,
+            "limbLength": 1.0351829481124877,
+            "headScale": 1.0543699169158935,
+            "gait": {
+              "stride": 1.1692974281311035,
+              "cadence": 1.0591606140136718,
+              "armSwing": 0.7060210734605789
+            },
+            "palette": {
+              "skin": {
+                "r": 224,
+                "g": 172,
+                "b": 132
+              },
+              "hair": {
+                "r": 210,
+                "g": 214,
+                "b": 220
+              },
+              "primary": {
+                "r": 168,
+                "g": 85,
+                "b": 247
+              },
+              "secondary": {
+                "r": 76,
+                "g": 29,
+                "b": 149
+              },
+              "accent": {
+                "r": 103,
+                "g": 232,
+                "b": 249
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "studio suit",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "light vest",
+                "color": {
+                  "r": 168,
+                  "g": 85,
+                  "b": 247
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "prism coat",
+                "color": {
+                  "r": 76,
+                  "g": 29,
+                  "b": 149
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "dark leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "lens band",
+                "color": {
+                  "r": 103,
+                  "g": 232,
+                  "b": 249
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_renderer_121szp9",
+              "pitch": 0.9544128465652466,
+              "rate": 1.0678563022613525,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "observant"
+            ]
+          },
+          "position": [
+            -90.47884852650324,
+            0,
+            51.53853628721197
+          ],
+          "heading": 3.141592653589793,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_renderer_121szp9",
+          "mouth": 0.35,
+          "posePhase": 25.28402000000031
+        },
+        {
+          "id": "npc-director",
+          "role": "director",
+          "name": "Ezra Marsh",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-director-4",
+            "name": "Ezra Marsh",
+            "role": "director",
+            "seed": 294164811,
+            "height": 1.0711445999145508,
+            "shoulderWidth": 1.0991133546829224,
+            "torsoScale": 0.9083287405967713,
+            "limbLength": 1.05932807803154,
+            "headScale": 1.0785365879535675,
+            "gait": {
+              "stride": 0.9604716455936432,
+              "cadence": 1.1222954940795897,
+              "armSwing": 0.8022394448518753
+            },
+            "palette": {
+              "skin": {
+                "r": 92,
+                "g": 58,
+                "b": 40
+              },
+              "hair": {
+                "r": 24,
+                "g": 20,
+                "b": 18
+              },
+              "primary": {
+                "r": 239,
+                "g": 68,
+                "b": 68
+              },
+              "secondary": {
+                "r": 127,
+                "g": 29,
+                "b": 29
+              },
+              "accent": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "stage suit",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "cue vest",
+                "color": {
+                  "r": 239,
+                  "g": 68,
+                  "b": 68
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "formal coat",
+                "color": {
+                  "r": 127,
+                  "g": 29,
+                  "b": 29
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "tailored leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "signal pin",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              }
+            ],
+            "hairStyle": "crop",
+            "voice": {
+              "modelId": "voice_director_4v4z0r",
+              "pitch": 0.9209422826766968,
+              "rate": 1.0613796138763427,
+              "assignment": "role-variant"
+            },
+            "traits": [
+              "wry",
+              "inventive"
+            ]
+          },
+          "position": [
+            -75.88911541254869,
+            0,
+            -37.9508191108537
+          ],
+          "heading": -0.06252227789436642,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_director_4v4z0r",
+          "mouth": 0.35,
+          "posePhase": 26.284020000000332
+        },
+        {
+          "id": "npc-guide",
+          "role": "guide",
+          "name": "Jules Field",
+          "appearance": {
+            "format": "ppe-character/1",
+            "id": "character-guide-5",
+            "name": "Jules Field",
+            "role": "guide",
+            "seed": 1381990516,
+            "height": 0.9994962644577027,
+            "shoulderWidth": 1.0044184589385985,
+            "torsoScale": 1.0355283725261688,
+            "limbLength": 1.0392446887493134,
+            "headScale": 0.979642071723938,
+            "gait": {
+              "stride": 1.1217030918598174,
+              "cadence": 1.0747908651828766,
+              "armSwing": 0.8643417656421661
+            },
+            "palette": {
+              "skin": {
+                "r": 198,
+                "g": 140,
+                "b": 102
+              },
+              "hair": {
+                "r": 92,
+                "g": 48,
+                "b": 120
+              },
+              "primary": {
+                "r": 253,
+                "g": 224,
+                "b": 71
+              },
+              "secondary": {
+                "r": 161,
+                "g": 98,
+                "b": 7
+              },
+              "accent": {
+                "r": 56,
+                "g": 189,
+                "b": 248
+              }
+            },
+            "outfit": [
+              {
+                "layer": "base",
+                "kind": "travel suit",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "torso",
+                "kind": "map vest",
+                "color": {
+                  "r": 253,
+                  "g": 224,
+                  "b": 71
+                }
+              },
+              {
+                "layer": "outer",
+                "kind": "lantern coat",
+                "color": {
+                  "r": 161,
+                  "g": 98,
+                  "b": 7
+                }
+              },
+              {
+                "layer": "legs",
+                "kind": "road leggings",
+                "color": {
+                  "r": 30,
+                  "g": 41,
+                  "b": 59
+                }
+              },
+              {
+                "layer": "accent",
+                "kind": "compass sash",
+                "color": {
+                  "r": 56,
+                  "g": 189,
+                  "b": 248
+                }
+              }
+            ],
+            "hairStyle": "wrap",
+            "voice": {
+              "modelId": "voice_aries",
+              "pitch": 1.0920358467102051,
+              "rate": 0.9308158969879151,
+              "assignment": "default-owner"
+            },
+            "traits": [
+              "curious",
+              "steady"
+            ]
+          },
+          "position": [
+            -72.59452905764417,
+            0,
+            -15.365332042856442
+          ],
+          "heading": -0.4868992318112778,
+          "choice": "work",
+          "activity": "work",
+          "voiceId": "voice_aries",
+          "mouth": 0.05,
+          "posePhase": 27.28402000000036
+        }
+      ],
+      "climate": {
+        "timeHours": 2409.3038729999885,
+        "dayIndex": 100,
+        "hourOfDay": 9.30387299998847,
+        "dayPhase": 0.38766137499951964,
+        "yearPhase": 0.27885461493055425,
+        "season": "summer",
+        "seasonPhase": 0.11541845972221698,
+        "isDay": true,
+        "sunElevationDeg": 49.69688240778222,
+        "sunAzimuthDeg": 108.81886674585746,
+        "sunIntensity": 0.7587251538235995,
+        "dayLengthHours": 14.27734348263968,
+        "weather": "clear",
+        "weatherIntensity": 0.4800602472387254,
+        "cloudCover": 0.07200903708580882,
+        "precipitation": 0,
+        "humidity": 0.3720090370858088,
+        "windSpeed": 1.7001506180968136,
+        "temperatureC": 25.30409347384926,
+        "modifiers": {
+          "visibility": 1,
+          "traction": 1,
+          "staminaDrain": 1
+        }
+      },
+      "music": {
+        "bar": 7,
+        "state": "explore",
+        "intensity": 0.12,
+        "gains": {
+          "pad": 0.7406,
+          "bass": 0.314,
+          "arp": 0.314,
+          "percussion": 0.12560000000000002,
+          "lead": 0.4232,
+          "texture": 0.4232
+        },
+        "chordRootMidi": 64,
+        "chordNotesMidi": [
+          64,
+          67,
+          71
+        ],
+        "bpm": 96
+      },
+      "quest": {
+        "id": "reach-gate",
+        "status": "active",
+        "objective": "meet guide, then reach north gate"
+      },
+      "danger": 0.12,
+      "checksum": 3738725611,
+      "entities": 345,
+      "versions": [
+        {
+          "version": "v3.6.0",
+          "system": "Blender inverse rendering",
+          "evidence": "coverage 1, RMSE 7.24e-4, recovered light drives district sun",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.7.0",
+          "system": "BSP/entity level",
+          "evidence": "63 BSP nodes, 239 brushes placed as 3D geometry, 4 entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.8.0",
+          "system": "Unified pipeline",
+          "evidence": "xr-unified-pipeline/1, playable trigger true, collisions 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.9.0",
+          "system": "Voice models",
+          "evidence": "voice_aries resolved for guide, 60982 parametric samples, labeled synthesized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.10.0",
+          "system": "Guided workflow",
+          "evidence": "100% complete, template first-person, export manifest generated from this world",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.11.0",
+          "system": "Quality tiers",
+          "evidence": "production score 40, ready false, missing playthrough, perf, save",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.12.0",
+          "system": "Navigation, animation, lockstep, publishing",
+          "evidence": "nav grid 68x54, gait/IK live, project checksum verified, playable HTML 3289 bytes",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.13.0",
+          "system": "Quest, editor, gameplay, physics",
+          "evidence": "editor 67 entities, quest active, cloth/ragdoll/vehicle/voxels simulated in world, Quest input normalized",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.14.0",
+          "system": "Innovator systems",
+          "evidence": "prefab/modifiers/logic live, 0 LOD clusters selected, 3 cinematic shots, seed code round-trip true, warped field -0.668",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.15.0",
+          "system": "Studio, material graph, WebGPU path, exports",
+          "evidence": "material albedo 0.44/0.70/0.88, GLSL/WGSL compiled, 9 export targets generated from world entities",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.16.0",
+          "system": "Company/platform systems",
+          "evidence": "50 companies audited, platform manifests generated, zone schedule shrinks in world, localization/quest/RNG audits pass",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.17.0",
+          "system": "Rendering ceiling, AAA, matchmaking, store",
+          "evidence": "SDF mesh 4776 tris Euler 2, dungeon valid true, lobby open, room code valid true, region b",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.18.0",
+          "system": "Quantum-inspired optimization",
+          "evidence": "energy landscape searched, best 0.0000, parameters seed the district",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.19.0",
+          "system": "Live world-quality optimization",
+          "evidence": "generated world energy 0.0311, reachable true, frame estimate 2.88 ms",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.20.0",
+          "system": "NPC recursive self-improvement",
+          "evidence": "1 promotions, 29 rollbacks, held-out energy 1.081 to 1.075, final genome applied to fog/warmth/density",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.21.0",
+          "system": "Behavior, climate, city, music, accessibility",
+          "evidence": "city valid true, 61 buildings, 607 population, climate clear, music explore, palette confusable 0",
+          "activeInWorld": true
+        },
+        {
+          "version": "v3.23.0",
+          "system": "Procedural character generator",
+          "evidence": "6 NPC identities plus player generated from seed, valid true, names Orin Bloom, Remy Glass, Cato Stone, Orin Cinder, Ezra Marsh, Jules Field, five outfit layers each, proportions and gait drive 3D bodies, voice hooks assigned",
+          "activeInWorld": true
+        }
+      ],
+      "metrics": {
+        "prefab": "gold/7/0",
+        "ceiling": "4776 tris, Euler 2, BVH hit true, shaded 0.40/0.19/0.08",
+        "worldParameters": "0.622,0.000,0.593,0.987,0.580,0.270",
+        "liveEnergy": 0.031082512628818733,
+        "castValid": true,
+        "entities": 345,
+        "cityBuildings": 61,
+        "population": 607,
+        "jobs": 822,
+        "roadPath": 10,
+        "ikReached": true,
+        "poseJoints": 5,
+        "clothError": 0.007884350350620961,
+        "ragdollY": 2.7,
+        "vehicleSpeed": 3.915474481817446,
+        "voxels": 14,
+        "sentinelHp": 52,
+        "inventoryKey": 1,
+        "emergenceAlive": 4,
+        "frameVerdict": "within-budget",
+        "editorEntities": 67,
+        "guideTimelineY": -10,
+        "lockstepTick": 325,
+        "strands": 1,
+        "virtue": 0,
+        "crowdOccupancy": 48
+      },
+      "events": [
+        "Integrated world spawned: inverse geometry, city, dungeon, NPCs, climate, quest, and gate share one state.",
+        "Voxel wall blast destroyed 1 cells; sentinel HP 52."
+      ]
+    }
+  },
+  "frames": 38
+}
