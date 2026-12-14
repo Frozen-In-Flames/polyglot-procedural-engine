@@ -1,16 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Polyglot Procedural Integrated World v3.32</title>
+<title>Polyglot Procedural Integrated World v3.32.1</title>
 <style>
 html,body{margin:0;height:100%;background:#07111f;color:#e5e7eb;font-family:system-ui;overflow:hidden}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.hud{position:fixed;left:12px;top:12px;max-width:min(680px,92vw);background:rgba(7,17,31,.8);border:1px solid #164e63;border-radius:10px;padding:10px 14px;pointer-events:none}
+.hud{position:fixed;left:12px;top:58px;max-height:calc(100dvh - 190px);overflow:auto;max-width:min(680px,92vw);background:rgba(7,17,31,.8);border:1px solid #164e63;border-radius:10px;padding:10px 14px;pointer-events:none}
 .hud h1{font-size:19px;margin:0 0 4px}.hud p{margin:2px 0;font-size:13px;line-height:1.45}
 #stats{color:#8be9c9;white-space:pre-wrap;font-size:12.5px}
 .controls{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(7,17,31,.82);border:1px solid #164e63;border-radius:10px;padding:8px 10px}
 button,select{font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid #164e63;background:#0e2233;color:#e5e7eb}
 .pad{position:fixed;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,50px);gap:6px}
 .pad button{height:46px;background:rgba(14,34,51,.88)}
+#menuToggle{position:fixed;left:12px;top:12px;z-index:20;min-width:112px;min-height:44px;background:rgba(14,34,51,.94);font-weight:700}
+body.menu-closed .hud,body.menu-closed .controls{display:none}
+@media(max-width:760px){.hud{left:8px;right:8px;top:64px;max-width:none;max-height:58dvh}.controls{left:8px;right:8px;bottom:108px;max-height:34dvh;overflow:auto}.pad{right:8px;bottom:8px}#subtitle{bottom:112px}}
 #subtitle{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;max-width:92vw;text-align:center;background:rgba(0,0,0,.74);padding:7px 14px;border-radius:8px;font-size:15px;pointer-events:none}
 </style>  <script type="module" crossorigin src="./assets/integrated-DxOTN7tU.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
@@ -33,11 +36,12 @@ button,select{font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid
   <link rel="modulepreload" crossorigin href="./assets/matchmaking-BAWkl6VA.js">
 </head><body>
 <canvas id="view" width="1280" height="720" aria-label="Integrated 3D Polyglot Procedural world gameplay"></canvas>
-<div class="hud"><h1>Polyglot Procedural integrated world</h1>
+<button id="menuToggle" type="button" aria-expanded="true" aria-controls="worldMenu worldControls">Close menu</button>
+<div class="hud" id="worldMenu"><h1>Polyglot Procedural integrated world</h1>
 <p>WASD walks inside the 3D district. Drag orbits. E interacts. V cycles foot, vehicle, mount. Inverse-rendered brushes, BSP entities, city, dungeon, generated cast, NPCs, climate, quest, physics, voice, music, and accessibility share one world state.</p>
 <p id="stats" role="status">Generating integrated world</p></div>
 <div id="subtitle" role="status" aria-live="polite"></div>
-<div class="controls">
+<div class="controls" id="worldControls">
 <button id="interact" type="button">Interact (E)</button>
 <button id="danger" type="button">Raise danger</button>
 <button id="calm" type="button">Calm city</button>
@@ -46,4 +50,11 @@ button,select{font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid
 <label><input id="reduced" type="checkbox"> Reduced motion</label>
 </div>
 <div class="pad" aria-label="Move avatar"><span></span><button type="button" data-move="0,1" aria-label="Move forward">&#9650;</button><span></span><button type="button" data-move="-1,0" aria-label="Move left">&#9664;</button><button type="button" data-move="0,-1" aria-label="Move back">&#9660;</button><button type="button" data-move="1,0" aria-label="Move right">&#9654;</button></div>
+<script>
+const menuToggle=document.getElementById('menuToggle');
+function setMenu(open){document.body.classList.toggle('menu-closed',!open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'Close menu':'Open menu';}
+setMenu(!window.matchMedia('(max-width: 760px)').matches);
+menuToggle.addEventListener('click',()=>setMenu(document.body.classList.contains('menu-closed')));
+window.addEventListener('keydown',event=>{if(event.key.toLowerCase()==='m'&&!event.metaKey&&!event.ctrlKey&&!event.altKey)setMenu(document.body.classList.contains('menu-closed'));});
+</script>
 </body></html>
