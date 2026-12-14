@@ -19,9 +19,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 4. v3.24.0 Quest generation from world state: objectives bound to
    city/climate/faction data with solvability validation. (shipped)
 5. v3.25.0 Vehicle and mount physics profiles: arcade handling model,
-   terrain grip from climate modifiers. (this release)
+   terrain grip from climate modifiers. (shipped)
 6. v3.26.0 Procedural dungeon-to-city link: multi-level world graph
-   with portal travel times and fast-travel validation.
+   with portal travel times and fast-travel validation. (this release)
 7. v3.27.0 Dialogue generation: seeded conversation graphs with
    faction, reputation, and climate-aware lines, lip-sync timing.
 8. v3.28.0 Economy simulation: supply/demand pricing across city

@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.26.0] - 2026-12-13
+
+### Added
+- Dungeon-to-city world graph (`src/worldgraph/index.ts`): spawn, gate,
+  landmarks, zones, portals, and dungeon rooms as one multi-level
+  graph with road, portal, stairs, and corridor edges.
+- Dijkstra route finding with distance, travel seconds, and portal
+  count; connectivity validation; fast travel unlock rules.
+- Portal rings in the integrated 3D district. Interaction near a
+  portal validates the route, unlocks the destination, and moves the
+  player between city and dungeon.
+
+Why: city and dungeon were adjacent geometry without a travel model.
+Quests, NPCs, economy, and fast travel need one graph that proves
+where the player can go and how long it takes.
+
+Proof: targeted world graph and integrated tests pass; full suite in
+CI. Measured graph: 22 nodes, 32 edges, connected true, 10 fast
+travel nodes, dungeon route 32.5 seconds through 1 portal.
+
+Honest limits: travel time is modeled from graph distance and fixed
+portal or stair costs, not measured player traversal. Dungeon rooms
+are graph nodes over the existing dungeon geometry, not separate
+loaded levels yet.
+
 ## [3.25.0] - 2026-12-13
 
 ### Added

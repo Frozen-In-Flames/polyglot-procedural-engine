@@ -31,6 +31,7 @@ import { optimizeLiveWorld, evaluateLiveWorld } from '../quantum/live.js';
 import { generateCityDistrict, findRoadPath, validateCityDistrict } from '../world/citygen.js';
 import { Climate, type ClimateSample } from '../world/climate.js';
 import { AdaptiveMusicDirector, type BarDecision, type MusicState } from '../audio/director.js';
+import { buildWorldGraph, findRoute, fastTravel, type WorldGraph, type Route } from '../worldgraph/index.js';
 import { HANDLING_PROFILES, HandlingBody, surfaceAt, type VehicleState } from '../vehicles/index.js';
 import { generateQuests, validateGeneratedQuest, type GeneratedQuest } from '../questgen/index.js';
 import { generateCast, generateCharacter, validateCharacter, type CharacterAppearance, type CharacterRole } from '../characters/index.js';
@@ -38,7 +39,7 @@ import { auditPalette, simulateColorVision, InputMap, subtitleCues, defaultProfi
 
 export type Vec3 = [number, number, number];
 export interface WorldEntity {
-  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner' | 'quest-marker' | 'mount';
+  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner' | 'quest-marker' | 'mount' | 'portal';
   position: Vec3; scale: Vec3; color: Rgb; zone?: string; solid: boolean;
 }
 export interface IntegratedNpc {
@@ -53,7 +54,7 @@ export interface IntegratedState {
   entities: WorldEntity[]; npcs: IntegratedNpc[]; climate: ClimateSample;
   music: BarDecision; dialogue: { speaker: string; text: string; voiceId: string; mouth: number };
   quest: { id: string; status: string; objective: string };
-  generatedQuests: GeneratedQuest[]; vehicle: VehicleState; mount: VehicleState; driveMode: 'foot' | 'vehicle' | 'mount'; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
+  generatedQuests: GeneratedQuest[]; vehicle: VehicleState; worldGraph: WorldGraph; dungeonRoute: Route | null; unlockedFastTravel: string[]; mount: VehicleState; driveMode: 'foot' | 'vehicle' | 'mount' | 'portal'; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
   danger: number; zoneRadius: number; checksum: number; events: string[];
   cloth: Vec3[]; ragdoll: Vec3[];
   versions: VersionEvidence[]; exports: Record<string, unknown>;
@@ -102,6 +103,9 @@ export class IntegratedWorld {
   private readonly ragdoll = new RagdollChain([8, 5, -14], [0.8, 0.8, 0.7]);
   private readonly vehicleBody = new HandlingBody(HANDLING_PROFILES[0], [10, 0.8, 24], -0.5);
   private readonly mountBody = new HandlingBody(HANDLING_PROFILES[1], [-8, 0.8, 28], 0.4);
+  private readonly worldGraph: WorldGraph;
+  private readonly dungeonRoute: Route | null;
+  private readonly unlockedFastTravel = new Set(['spawn', 'gate', 'portal-city']);
   private driveMode: 'foot' | 'vehicle' | 'mount' = 'foot';
   private readonly voxels = new DestructibleVoxels(12);
   private readonly signals = new SignalBus();
@@ -175,6 +179,9 @@ export class IntegratedWorld {
     // v3.17 AAA dungeon becomes a walkable 3D arena inside the district.
     const dungeon = generateDungeon(this.seed, { roomCount: 9, level: 2 });
     const dungeonAudit = validateDungeon(dungeon);
+    this.worldGraph = buildWorldGraph(this.city, dungeon);
+    this.dungeonRoute = findRoute(this.worldGraph, 'spawn', `dungeon-room-${dungeon.rooms.length - 1}`);
+    for (const node of this.worldGraph.nodes.filter(n => n.kind === 'portal')) this.entities.push({ id: node.id, kind: 'portal', position: [node.position[0], 4, node.position[2]], scale: [4.5, 4.5, 4.5], color: rgb(34, 211, 238), solid: false });
     dungeon.tiles.forEach((row, y) => {
       row.forEach((tile, x) => {
         const adjacentFloor = [[1,0],[-1,0],[0,1],[0,-1]].some(([dx, dy]) => dungeon.tiles[y + dy]?.[x + dx] !== 'wall');
@@ -353,6 +360,9 @@ export class IntegratedWorld {
     this.metrics.generatedQuestsSolvable = this.generatedQuests.filter(q => q.solvable).length;
     this.addVersion('v3.25.0', 'Vehicle and mount physics profiles', `${HANDLING_PROFILES.length} profiles, arcade steering, climate and surface grip, drift, suspension, mount stamina; drive mode moves player with vehicle or mount in 3D district`);
     this.metrics.handlingProfiles = HANDLING_PROFILES.length;
+    this.addVersion('v3.26.0', 'Dungeon-to-city world graph', `${this.worldGraph.nodes.length} nodes, ${this.worldGraph.edges.length} edges, connected ${this.worldGraph.validation.connected}, fast travel nodes ${this.worldGraph.validation.fastTravelNodes}, spawn to dungeon route ${this.dungeonRoute?.nodes.length ?? 0} nodes in ${this.dungeonRoute?.travelSeconds.toFixed(1) ?? '0'}s with ${this.dungeonRoute?.portals ?? 0} portal`);
+    this.metrics.worldGraphNodes = this.worldGraph.nodes.length;
+    this.metrics.worldGraphConnected = this.worldGraph.validation.connected;
     this.metrics.entities = this.entities.length;
     this.metrics.cityBuildings = this.city.buildings.length;
     this.metrics.population = this.city.stats.population;
@@ -370,6 +380,20 @@ export class IntegratedWorld {
   toggleDrive(): string { this.driveMode = this.driveMode === 'foot' ? 'vehicle' : this.driveMode === 'vehicle' ? 'mount' : 'foot'; this.events.push(`Drive mode: ${this.driveMode}.`); return this.driveMode; }
 
   interact(): string {
+    for (const [fromId, toId] of [['portal-city', 'portal-dungeon'], ['portal-dungeon', 'portal-city']] as const) {
+      const from = this.worldGraph.nodes.find(n => n.id === fromId)!;
+      const to = this.worldGraph.nodes.find(n => n.id === toId)!;
+      if (Math.hypot(this.player.position[0] - from.position[0], this.player.position[2] - from.position[2]) < 8) {
+        this.unlockedFastTravel.add(toId);
+        const travel = fastTravel(this.worldGraph, fromId, toId, this.unlockedFastTravel);
+        if (travel.ok) {
+          this.player.position = [to.position[0], 0, to.position[2]];
+          this.events.push(`Portal travel ${from.name} to ${to.name}, route ${travel.route?.travelSeconds.toFixed(1)}s.`);
+          this.dialogue = { speaker: 'Guide', text: `Portal route validated. You are at ${to.name}.`, voiceId: 'voice_aries', mouth: 0.6 };
+          return 'portal-travel';
+        }
+      }
+    }
     const generated = this.generatedQuests[this.generatedQuestIndex];
     if (generated && this.generatedObjectiveIndex < generated.objectives.length) {
       const objective = generated.objectives[this.generatedObjectiveIndex];
@@ -504,7 +528,7 @@ export class IntegratedWorld {
       entities: this.entities, npcs: this.npcs.map(n => ({ ...n, position: [...n.position] as Vec3 })),
       climate: this.climateSample, music: this.music, dialogue: { ...this.dialogue },
       quest: { id: 'reach-gate', status: this.questClaimed ? 'complete' : String(this.questLog.state('reach-gate')), objective: this.questClaimed ? 'claimed' : 'meet guide, then reach north gate' },
-      generatedQuests: this.generatedQuests, vehicle: { ...this.vehicleBody.state, position: [...this.vehicleBody.state.position] as Vec3 }, mount: { ...this.mountBody.state, position: [...this.mountBody.state.position] as Vec3 }, driveMode: this.driveMode,
+      generatedQuests: this.generatedQuests, worldGraph: this.worldGraph, dungeonRoute: this.dungeonRoute, unlockedFastTravel: [...this.unlockedFastTravel], vehicle: { ...this.vehicleBody.state, position: [...this.vehicleBody.state.position] as Vec3 }, mount: { ...this.mountBody.state, position: [...this.mountBody.state.position] as Vec3 }, driveMode: this.driveMode,
       activeGeneratedQuest: (() => { const q = this.generatedQuests[this.generatedQuestIndex]; const o = q.objectives[Math.min(this.generatedObjectiveIndex, q.objectives.length - 1)]; return { questId: q.id, title: q.title, objectiveIndex: this.generatedObjectiveIndex, objective: o.label, status: 'active', reputation: this.factionReputation }; })(),
       danger: this.danger, zoneRadius: zone, events: [...this.events].slice(-8),
       cloth: this.cloth.pos.map(p => [...p] as Vec3), ragdoll: this.ragdoll.joints.map(p => [...p] as Vec3),
