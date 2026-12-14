@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.25.0] - 2026-12-13
+
+### Added
+- Vehicle and mount handling profiles (`src/vehicles/index.ts`):
+  city car, trail mount, and cargo trike with arcade bicycle-model
+  steering, throttle and brake, drag, drift, suspension bounce,
+  surface grip, climate traction grip, and mount stamina.
+- Integrated drive mode: V cycles foot, vehicle, mount. WASD drives
+  the selected body and the player follows it through the 3D district.
+  Vehicle and mount entities rotate with heading and report speed,
+  grip, surface, and stamina in the HUD.
+
+Why: the vehicle was a moving box with one simple steering rule.
+Traversal needs handling that reacts to the same climate and surfaces
+as the rest of the world, plus a mount with stamina instead of an
+engine.
+
+Proof: targeted vehicle and integrated tests pass; full suite in CI.
+Gameplay video in `proof/vehicle-mount-physics-2026-12-13/` shows
+vehicle drive mode at 7.86 m/s with grip 0.81 on industrial surface.
+
+Honest limits: no wheel contact patch simulation or vehicle collision
+response in this release. Bodies are procedural primitives. Hardware
+timing remains post-batch proof.
+
 ## [3.24.0] - 2026-12-13
 
 ### Added

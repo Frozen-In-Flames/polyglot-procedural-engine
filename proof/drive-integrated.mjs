@@ -86,6 +86,7 @@ await drag(260, -50);
 await click('#danger');
 await hold('KeyA', 'a', 65, 1800);
 measured.states.danger = await evalJs('window.__ppeIntegrated?.state');
+await hold('KeyV', 'v', 86, 250);
 await click('#calm');
 await hold('KeyW', 'w', 87, 4200);
 await click('#interact');

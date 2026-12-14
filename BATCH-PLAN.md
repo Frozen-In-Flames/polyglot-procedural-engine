@@ -17,9 +17,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 3. v3.23.0 Procedural character generator: seeded body proportions,
    palette, outfit layers, name/voice assignment hooks. (shipped)
 4. v3.24.0 Quest generation from world state: objectives bound to
-   city/climate/faction data with solvability validation. (this release)
+   city/climate/faction data with solvability validation. (shipped)
 5. v3.25.0 Vehicle and mount physics profiles: arcade handling model,
-   terrain grip from climate modifiers.
+   terrain grip from climate modifiers. (this release)
 6. v3.26.0 Procedural dungeon-to-city link: multi-level world graph
    with portal travel times and fast-travel validation.
 7. v3.27.0 Dialogue generation: seeded conversation graphs with

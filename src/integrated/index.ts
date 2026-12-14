@@ -16,7 +16,7 @@ import { exportAFrame, exportGodotScene, exportBabylonManifest, exportThreeScene
 import { FrameBudgetTelemetry, normalizeQuestInput, openxrManifest, webxrQuestSessionInit } from '../quest/index.js';
 import { ProjectEditor } from '../editor/index.js';
 import { Inventory, Combatant, QuestLog, DialogueRuntime, visemeTimeline, mouthOpennessAt } from '../gameplay/index.js';
-import { Cloth, RagdollChain, Vehicle, DestructibleVoxels } from '../physics/depth.js';
+import { Cloth, RagdollChain, DestructibleVoxels } from '../physics/depth.js';
 import { resolvePrefab, runModifiers, SignalBus, evalLogic, selectClusters, AdaptiveResolution, predictPose, npcActivity, VirtueLedger, emergenceStep, StrandBoard, planShots, seedShareCode, parseSeedShareCode, warpedField } from '../innovators/index.js';
 import { MaterialGraphEditor, defaultIceFireGraph, evaluateGraph, compileGraph } from '../material/graph.js';
 import { chooseBackend, wgslRaymarchShader } from '../render/webgpu.js';
@@ -31,13 +31,14 @@ import { optimizeLiveWorld, evaluateLiveWorld } from '../quantum/live.js';
 import { generateCityDistrict, findRoadPath, validateCityDistrict } from '../world/citygen.js';
 import { Climate, type ClimateSample } from '../world/climate.js';
 import { AdaptiveMusicDirector, type BarDecision, type MusicState } from '../audio/director.js';
+import { HANDLING_PROFILES, HandlingBody, surfaceAt, type VehicleState } from '../vehicles/index.js';
 import { generateQuests, validateGeneratedQuest, type GeneratedQuest } from '../questgen/index.js';
 import { generateCast, generateCharacter, validateCharacter, type CharacterAppearance, type CharacterRole } from '../characters/index.js';
 import { auditPalette, simulateColorVision, InputMap, subtitleCues, defaultProfile, effectIntensity, type ColorVision, type Rgb } from '../ui/accessibility.js';
 
 export type Vec3 = [number, number, number];
 export interface WorldEntity {
-  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner' | 'quest-marker';
+  id: string; kind: 'building' | 'road' | 'inverse-brush' | 'dungeon-wall' | 'landmark' | 'tree' | 'gate' | 'voxel' | 'vehicle' | 'banner' | 'quest-marker' | 'mount';
   position: Vec3; scale: Vec3; color: Rgb; zone?: string; solid: boolean;
 }
 export interface IntegratedNpc {
@@ -52,7 +53,7 @@ export interface IntegratedState {
   entities: WorldEntity[]; npcs: IntegratedNpc[]; climate: ClimateSample;
   music: BarDecision; dialogue: { speaker: string; text: string; voiceId: string; mouth: number };
   quest: { id: string; status: string; objective: string };
-  generatedQuests: GeneratedQuest[]; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
+  generatedQuests: GeneratedQuest[]; vehicle: VehicleState; mount: VehicleState; driveMode: 'foot' | 'vehicle' | 'mount'; activeGeneratedQuest: { questId: string; title: string; objectiveIndex: number; objective: string; status: string; reputation: number };
   danger: number; zoneRadius: number; checksum: number; events: string[];
   cloth: Vec3[]; ragdoll: Vec3[];
   versions: VersionEvidence[]; exports: Record<string, unknown>;
@@ -99,7 +100,9 @@ export class IntegratedWorld {
   private readonly editor = new ProjectEditor('Integrated World', 2026);
   private readonly cloth = new Cloth(8, 5, 0.55, [-2, 8, -18]);
   private readonly ragdoll = new RagdollChain([8, 5, -14], [0.8, 0.8, 0.7]);
-  private readonly vehicle = new Vehicle();
+  private readonly vehicleBody = new HandlingBody(HANDLING_PROFILES[0], [10, 0.8, 24], -0.5);
+  private readonly mountBody = new HandlingBody(HANDLING_PROFILES[1], [-8, 0.8, 28], 0.4);
+  private driveMode: 'foot' | 'vehicle' | 'mount' = 'foot';
   private readonly voxels = new DestructibleVoxels(12);
   private readonly signals = new SignalBus();
   private readonly virtue = new VirtueLedger();
@@ -131,8 +134,6 @@ export class IntegratedWorld {
     this.cast = generateCast(this.seed);
     this.playerCharacter = generateCharacter(this.seed, 'player', 0);
     this.generatedQuests = generateQuests(this.seed, this.city, this.climateSample, this.cast, 6);
-    this.vehicle.position = [10, 0.8, 24];
-    this.vehicle.heading = -0.5;
     for (let x = 0; x < 5; x++) for (let y = 0; y < 3; y++) this.voxels.add(x, y, 0);
     this.emergence[44] = this.emergence[45] = this.emergence[54] = 1;
 
@@ -168,7 +169,8 @@ export class IntegratedWorld {
     }
     this.entities.push({ id: 'gate', kind: 'gate', position: [0, 6, -24], scale: [7, 7, 7], color: rgb(249, 115, 22), solid: false });
     for (const q of this.generatedQuests) this.entities.push({ id: `marker-${q.id}`, kind: 'quest-marker', position: q.objectives[0].position, scale: [3.2, 3.2, 3.2], color: rgb(34, 211, 238), solid: false });
-    this.entities.push({ id: 'vehicle', kind: 'vehicle', position: [...this.vehicle.position], scale: [2.2, 1.1, 4.2], color: rgb(239, 68, 68), solid: false });
+    this.entities.push({ id: 'vehicle', kind: 'vehicle', position: [...this.vehicleBody.state.position], scale: [2.2, 1.1, 4.2], color: rgb(239, 68, 68), solid: false });
+    this.entities.push({ id: 'mount', kind: 'mount', position: [...this.mountBody.state.position], scale: [1.4, 1.8, 3.2], color: rgb(180, 120, 70), solid: false });
 
     // v3.17 AAA dungeon becomes a walkable 3D arena inside the district.
     const dungeon = generateDungeon(this.seed, { roomCount: 9, level: 2 });
@@ -349,6 +351,8 @@ export class IntegratedWorld {
     this.addVersion('v3.24.0', 'Quest generation from world state', `${this.generatedQuests.length} quests generated from city zones, landmarks, climate, factions, and cast; solvable ${this.generatedQuests.filter(q => q.solvable).length}/${this.generatedQuests.length}; validation ${questProof.filter(Boolean).length}/${questProof.length}; markers placed in 3D world`);
     this.metrics.generatedQuests = this.generatedQuests.length;
     this.metrics.generatedQuestsSolvable = this.generatedQuests.filter(q => q.solvable).length;
+    this.addVersion('v3.25.0', 'Vehicle and mount physics profiles', `${HANDLING_PROFILES.length} profiles, arcade steering, climate and surface grip, drift, suspension, mount stamina; drive mode moves player with vehicle or mount in 3D district`);
+    this.metrics.handlingProfiles = HANDLING_PROFILES.length;
     this.metrics.entities = this.entities.length;
     this.metrics.cityBuildings = this.city.buildings.length;
     this.metrics.population = this.city.stats.population;
@@ -362,6 +366,8 @@ export class IntegratedWorld {
   }
 
   setDanger(value: number): void { this.danger = Math.max(0, Math.min(1, value)); }
+
+  toggleDrive(): string { this.driveMode = this.driveMode === 'foot' ? 'vehicle' : this.driveMode === 'vehicle' ? 'mount' : 'foot'; this.events.push(`Drive mode: ${this.driveMode}.`); return this.driveMode; }
 
   interact(): string {
     const generated = this.generatedQuests[this.generatedQuestIndex];
@@ -464,9 +470,14 @@ export class IntegratedWorld {
 
     this.cloth.step(dt, -9.8, 3);
     this.ragdoll.step(dt, 0);
-    const vehicleState = this.vehicle.step(dt, this.danger > 0.6 ? 0.7 : 0.25, Math.sin(this.time * 0.4) * 0.35);
-    const vehicleEntity = this.entities.find(e => e.id === 'vehicle')!;
-    vehicleEntity.position = vehicleState.position;
+    const driveThrottle = this.driveMode === 'foot' ? (this.danger > 0.6 ? 0.7 : 0.25) : move[1];
+    const driveSteer = this.driveMode === 'foot' ? Math.sin(this.time * 0.4) * 0.35 : move[0];
+    const vehicleState = this.vehicleBody.step(dt, this.driveMode === 'mount' ? 0 : driveThrottle, driveSteer, this.climateSample, surfaceAt(this.vehicleBody.state.position[0], this.vehicleBody.state.position[2]));
+    const mountState = this.mountBody.step(dt, this.driveMode === 'mount' ? move[1] : 0.18, this.driveMode === 'mount' ? move[0] : Math.sin(this.time * 0.3) * 0.25, this.climateSample, surfaceAt(this.mountBody.state.position[0], this.mountBody.state.position[2]));
+    this.entities.find(e => e.id === 'vehicle')!.position = vehicleState.position;
+    this.entities.find(e => e.id === 'mount')!.position = mountState.position;
+    if (this.driveMode === 'vehicle') { this.player.position = [vehicleState.position[0], 0, vehicleState.position[2]]; this.player.heading = vehicleState.heading; }
+    if (this.driveMode === 'mount') { this.player.position = [mountState.position[0], 0, mountState.position[2]]; this.player.heading = mountState.heading; }
     this.emergence = emergenceStep(this.emergence, 10, 10);
     this.aaa.streamer.update(this.player.position[0], this.player.position[2]);
     this.telemetry.record({ tMs: this.time * 1000, cpuMs: 4 + this.danger * 3, gpuMs: 5, views: 1 });
@@ -493,14 +504,14 @@ export class IntegratedWorld {
       entities: this.entities, npcs: this.npcs.map(n => ({ ...n, position: [...n.position] as Vec3 })),
       climate: this.climateSample, music: this.music, dialogue: { ...this.dialogue },
       quest: { id: 'reach-gate', status: this.questClaimed ? 'complete' : String(this.questLog.state('reach-gate')), objective: this.questClaimed ? 'claimed' : 'meet guide, then reach north gate' },
-      generatedQuests: this.generatedQuests,
+      generatedQuests: this.generatedQuests, vehicle: { ...this.vehicleBody.state, position: [...this.vehicleBody.state.position] as Vec3 }, mount: { ...this.mountBody.state, position: [...this.mountBody.state.position] as Vec3 }, driveMode: this.driveMode,
       activeGeneratedQuest: (() => { const q = this.generatedQuests[this.generatedQuestIndex]; const o = q.objectives[Math.min(this.generatedObjectiveIndex, q.objectives.length - 1)]; return { questId: q.id, title: q.title, objectiveIndex: this.generatedObjectiveIndex, objective: o.label, status: 'active', reputation: this.factionReputation }; })(),
       danger: this.danger, zoneRadius: zone, events: [...this.events].slice(-8),
       cloth: this.cloth.pos.map(p => [...p] as Vec3), ragdoll: this.ragdoll.joints.map(p => [...p] as Vec3),
       versions: this.versions, exports: this.exportsMap,
       metrics: {
         ...this.metrics, clothError: this.cloth.maxConstraintError(), ragdollY: this.ragdoll.joints[3][1],
-        vehicleSpeed: this.vehicle.speed, voxels: this.voxels.count, sentinelHp: this.combatant.hp,
+        vehicleSpeed: this.vehicleBody.state.speed, vehicleGrip: this.vehicleBody.state.grip, vehicleSurface: this.vehicleBody.state.surface, mountSpeed: this.mountBody.state.speed, mountStamina: this.mountBody.state.stamina, driveMode: this.driveMode, voxels: this.voxels.count, sentinelHp: this.combatant.hp,
         inventoryKey: this.inventory.count('district-key'), emergenceAlive: this.emergence.reduce((a, b) => a + b, 0),
         frameVerdict: this.telemetry.summary().verdict, editorEntities: this.editor.entities.size,
         guideTimelineY: this.editor.sampleTimeline('npc-guide', Math.min(8, this.time))?.[2] ?? 0,

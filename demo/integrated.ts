@@ -152,6 +152,7 @@ const keys = new Set<string>();
 addEventListener('keydown', e => {
   keys.add(e.key.toLowerCase());
   if (e.key.toLowerCase() === 'e') interact();
+  if (e.key.toLowerCase() === 'v') { world.toggleDrive(); state = world.state(); subtitle.textContent = `Drive mode: ${state.driveMode}. WASD drives.`; }
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
 let padMove: [number, number] | null = null;
@@ -196,11 +197,12 @@ visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVi
 function writeStats(): void {
   const c = state.climate;
   stats.textContent = [
-    `Integrated world v3.24 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Integrated world v3.25 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
     `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
     `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
     `Cast ${state.cast.map(c => `${c.name} (${c.role}, ${c.hairStyle}, ${c.outfit[2].kind})`).join(' | ')}`,
     `NPCs ${state.npcs.map(n => `${n.name}=${n.choice}/${n.activity}`).join(' ')}`,
+    `Drive ${state.driveMode} car ${state.vehicle.speed.toFixed(1)}m/s grip ${state.vehicle.grip.toFixed(2)} ${state.vehicle.surface} mount ${state.mount.speed.toFixed(1)}m/s stamina ${state.mount.stamina.toFixed(2)}`,
     `Generated quest ${state.activeGeneratedQuest.title}: ${state.activeGeneratedQuest.objective} reputation ${state.activeGeneratedQuest.reputation}`,
     `Music ${state.music.state} bar ${state.music.bar} ${state.music.bpm}bpm checksum ${state.checksum}`,
   ].join('\n');
@@ -223,7 +225,15 @@ function step(dt: number): void {
   state.cloth.forEach((p, i) => clothNodes[i].setPosition(p[0], p[1], p[2]));
   state.ragdoll.forEach((p, i) => ragdollNodes[i].setPosition(p[0], p[1], p[2]));
   const vehicle = state.entities.find(e => e.id === 'vehicle')!;
-  entityNodes.get('vehicle')!.setPosition(vehicle.position[0], vehicle.position[1], vehicle.position[2]);
+  const vehicleNode = entityNodes.get('vehicle')!;
+  vehicleNode.setPosition(vehicle.position[0], vehicle.position[1], vehicle.position[2]);
+  vehicleNode.rotation = fromAxisAngle([0, 1, 0], state.vehicle.heading);
+  vehicleNode.markDirty();
+  const mount = state.entities.find(e => e.id === 'mount')!;
+  const mountNode = entityNodes.get('mount')!;
+  mountNode.setPosition(mount.position[0], mount.position[1], mount.position[2]);
+  mountNode.rotation = fromAxisAngle([0, 1, 0], state.mount.heading);
+  mountNode.markDirty();
   const gate = entityNodes.get('gate')!;
   gate.rotation = quatMultiply(fromAxisAngle([0, 1, 0], state.time * 0.35), fromAxisAngle([0, 0, 1], Math.sin(state.time) * 0.08));
   gate.markDirty();
@@ -258,11 +268,11 @@ function step(dt: number): void {
   get state() {
     return {
       player: state.player, playerCharacter: state.playerCharacter, cast: state.cast, npcs: state.npcs, climate: state.climate, music: state.music,
-      quest: state.quest, generatedQuests: state.generatedQuests, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
+      quest: state.quest, generatedQuests: state.generatedQuests, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
       entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
     };
   },
-  interact, setDanger: (v: number) => world.setDanger(v),
+  interact, toggleDrive: () => world.toggleDrive(), setDanger: (v: number) => world.setDanger(v),
 };
 
 const renderer = new Renderer(canvas);
