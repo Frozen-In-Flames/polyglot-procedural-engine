@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.29.0] - 2026-12-13
+
+### Added
+- Particle and weather rendering data (`src/weatherfx/index.ts`):
+  rain, snow, storm rain, and fog mist buffers with positions,
+  velocities, sizes, wind, fog density field, and checksum.
+- Deterministic generation from seed, climate, tick, and player
+  center. Same inputs regenerate the same buffer.
+- Integrated renderer consumes buffer positions directly. Random
+  demo weather spawning removed. HUD reports kind, particle count,
+  fog mean, and checksum.
+
+Why: weather particles were demo-local randomness. Rendering data
+must come from engine climate state and be measurable, replayable,
+and identical across peers.
+
+Proof: targeted weather and integrated tests pass; full suite in CI.
+Clear-weather capture buffer: 36 particles, fog mean 0.018,
+checksum 1042086719, 354 entities, 23 systems.
+
+Honest limits: fog density is rendering data, not yet a volumetric
+shader pass. Clear capture does not visually prove storm density;
+kind selection and buffer structure are test-proven.
+
 ## [3.28.0] - 2026-12-13
 
 ### Added

@@ -9,7 +9,7 @@ test('integrated world activates every v3.6-v3.21 system in one state', () => {
   assert.deepEqual(state.versions.map(v => v.version), [
     'v3.6.0', 'v3.7.0', 'v3.8.0', 'v3.9.0', 'v3.10.0', 'v3.11.0',
     'v3.12.0', 'v3.13.0', 'v3.14.0', 'v3.15.0', 'v3.16.0', 'v3.17.0',
-    'v3.18.0', 'v3.19.0', 'v3.20.0', 'v3.21.0', 'v3.23.0', 'v3.24.0', 'v3.25.0', 'v3.26.0', 'v3.27.0', 'v3.28.0',
+    'v3.18.0', 'v3.19.0', 'v3.20.0', 'v3.21.0', 'v3.23.0', 'v3.24.0', 'v3.25.0', 'v3.26.0', 'v3.27.0', 'v3.28.0', 'v3.29.0',
   ]);
   assert.ok(state.versions.every(v => v.activeInWorld && v.evidence.length > 20));
   assert.ok(state.entities.some(e => e.kind === 'inverse-brush'));

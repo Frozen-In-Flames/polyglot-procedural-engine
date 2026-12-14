@@ -197,11 +197,12 @@ visionSel.addEventListener('change', () => { vision = visionSel.value as ColorVi
 function writeStats(): void {
   const c = state.climate;
   stats.textContent = [
-    `Integrated world v3.28 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
+    `Integrated world v3.29 seed ${state.seed}: ${state.entities.length} 3D entities, ${state.versions.length} version systems active`,
     `Player ${state.player.position.map(v => v.toFixed(0)).join(',')} HP ${state.player.hp} gold ${state.player.gold} level ${state.player.level} quest ${state.quest.status}`,
     `${c.season} ${c.weather} ${c.temperatureC.toFixed(1)}C sun ${(c.sunIntensity * 100).toFixed(0)}% traction ${c.modifiers.traction.toFixed(2)} danger ${state.danger.toFixed(2)} zone ${state.zoneRadius.toFixed(0)}`,
     `Cast ${state.cast.map(c => `${c.name} (${c.role}, ${c.hairStyle}, ${c.outfit[2].kind})`).join(' | ')}`,
     `NPCs ${state.npcs.map(n => `${n.name}=${n.choice}/${n.activity}`).join(' ')}`,
+    `WeatherFX ${state.weatherFx.kind} particles ${state.weatherFx.count} fog ${state.weatherFx.fogMean} checksum ${state.weatherFx.checksum}`,
     `Economy index ${state.economy.priceIndex} stock ${state.economy.totalStock} routes ${state.economy.routes.length} shortages ${state.economy.shortages.map(x => `${x.good}@${x.zone}`).join(',') || 'none'}`,
     `Dialogue ${state.activeDialogue.conversationId}/${state.activeDialogue.nodeId} choices ${state.activeDialogue.choices.join(' | ') || 'none'}`,
     `World graph ${state.worldGraph.nodes.length} nodes connected ${state.worldGraph.validation.connected} dungeon route ${state.dungeonRoute?.travelSeconds.toFixed(1)}s portals ${state.dungeonRoute?.portals}`,
@@ -255,12 +256,17 @@ function step(dt: number): void {
   sunLight.intensity = 0.45 + 1.25 * state.climate.sunIntensity;
   sunLight.color = [1, 0.82 + state.climate.sunIntensity * 0.12, 0.68 + state.climate.sunIntensity * 0.2];
 
-  if (state.climate.precipitation > 0.02 && !reduced.checked) {
-    for (let i = 0; i < Math.round(16 * state.climate.precipitation); i++) {
-      weatherSys.spawn(state.player.position[0] + (prand() - 0.5) * 100, 36 + prand() * 10, state.player.position[2] + (prand() - 0.5) * 100, state.climate.windSpeed * 0.6, -16, 0, 2.6);
+  if (!reduced.checked) {
+    const count = Math.min(600, state.weatherSizes.length);
+    weatherSys.count = count;
+    for (let i = 0; i < count; i++) {
+      weatherSys.pos[i * 3] = state.weatherPositions[i * 3];
+      weatherSys.pos[i * 3 + 1] = state.weatherPositions[i * 3 + 1];
+      weatherSys.pos[i * 3 + 2] = state.weatherPositions[i * 3 + 2];
+      weatherSys.life[i] = 1;
+      weatherSys.maxLife[i] = 1;
     }
-  }
-  weatherSys.step(Math.min(dt, 1 / 30));
+  } else weatherSys.count = 0;
   writeParticles(weatherGeo, weatherSys, 0.34);
   weatherGeo.version = (weatherGeo.version ?? 0) + 1;
   playBar();
@@ -272,7 +278,7 @@ function step(dt: number): void {
   get state() {
     return {
       player: state.player, playerCharacter: state.playerCharacter, cast: state.cast, npcs: state.npcs, climate: state.climate, music: state.music,
-      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, economy: state.economy, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
+      quest: state.quest, generatedQuests: state.generatedQuests, worldGraph: state.worldGraph, conversations: state.conversations, economy: state.economy, weatherFx: state.weatherFx, activeDialogue: state.activeDialogue, dungeonRoute: state.dungeonRoute, vehicle: state.vehicle, mount: state.mount, driveMode: state.driveMode, activeGeneratedQuest: state.activeGeneratedQuest, danger: state.danger, checksum: state.checksum,
       entities: state.entities.length, versions: state.versions, metrics: state.metrics, events: state.events,
     };
   },

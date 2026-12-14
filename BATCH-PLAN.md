@@ -25,9 +25,9 @@ demo where relevant, release notes Completed / Why / Proof / Limits.
 7. v3.27.0 Dialogue generation: seeded conversation graphs with
    faction, reputation, and climate-aware lines, lip-sync timing. (shipped)
 8. v3.28.0 Economy simulation: supply/demand pricing across city
-   districts, trade routes, shortage events. (this release)
+   districts, trade routes, shortage events. (shipped)
 9. v3.29.0 Particle and weather rendering data: precipitation,
-   fog density fields, wind-blown particles as deterministic buffers.
+   fog density fields, wind-blown particles as deterministic buffers. (this release)
 10. v3.30.0 Save-game cloud sync format: delta encoding, conflict
    resolution, checksum chain.
 11. v3.31.0 Mod package format: manifest, dependency resolution,
