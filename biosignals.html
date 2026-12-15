@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polyglot Procedural EEG and EMG v3.34</title><style>body{margin:0;background:#07111f;color:#e5e7eb;font-family:system-ui}main{max-width:900px;margin:auto;padding:16px}canvas{width:100%;height:46vh;background:#0b1b2c;border:1px solid #164e63;border-radius:10px}button,input,select{font-size:16px;margin:6px 6px 6px 0;padding:9px 12px;border-radius:8px}pre{white-space:pre-wrap;color:#8be9c9;background:#0b1b2c;padding:12px;border-radius:10px}</style>  <script type="module" crossorigin src="./assets/biosignals-BG_1tYcF.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+</head><body><main>
+<h1>EEG and EMG ingestion</h1><p>Electroencephalography and electromyography in microvolts at a stated sampling rate. Import CSV channels from BrainFlow, OpenBCI, Muse, or another board export. Polyglot computes EEG band power (delta, theta, alpha, beta, gamma), EMG RMS and mean absolute value, artifact flags, and game control signals. Synthetic signals load first and are labeled synthetic. Feature extraction only, no medical diagnosis.</p>
+<select id="kind"><option value="eeg">EEG CSV</option><option value="emg">EMG CSV</option></select><input id="file" type="file" accept=".csv"><button id="export" type="button">Export dataset record</button>
+<canvas id="view" width="900" height="440" aria-label="Biosignal waveforms"></canvas><pre id="stats" role="status"></pre>
+</main></body></html>
