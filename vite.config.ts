@@ -31,6 +31,7 @@ export default defineConfig({
         integrated: 'demo/integrated.html',
         sensors: 'demo/sensors.html',
         biosignals: 'demo/biosignals.html',
+        synesthesia: 'demo/synesthesia.html',
       },
     },
   },

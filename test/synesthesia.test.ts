@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {pitchToHue,receivedLevelDb,MonsterHearing,ColorField,proceduralMaze} from '../src/synesthesia/index.js';
+test('pitch maps to hue and level falls with distance',()=>{assert.ok(pitchToHue(440)>=0);assert.ok(receivedLevelDb({position:{x:0,y:0},levelDb:90,frequencyHz:440,kind:'clap'},{x:1,y:0})>receivedLevelDb({position:{x:0,y:0},levelDb:90,frequencyHz:440,kind:'clap'},{x:10,y:0}))});
+test('monster hears loud sound through open space, not quiet far sound',()=>{const grid=['.....','.....','.....'];const m=new MonsterHearing();m.hear({position:{x:0,y:1},levelDb:95,frequencyHz:220,kind:'glass'},{x:4,y:1},grid);assert.deepEqual(m.target,{x:0,y:1});const q=new MonsterHearing();q.hear({position:{x:0,y:1},levelDb:40,frequencyHz:220,kind:'step'},{x:4,y:1},grid);assert.equal(q.target,null)});
+test('color field paints and decays; maze is procedural with exit',()=>{const f=new ColorField();f.paint({x:2,y:2},200,1);assert.ok((f.sample(2,2)?.energy||0)>0);f.decay(10);assert.equal(f.sample(2,2),undefined);assert.ok(proceduralMaze(7).join('').includes('E'))});

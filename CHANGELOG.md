@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.35.0] - 2026-12-15
+
+### Added
+- Polyglot Synesthesia Horror (`src/synesthesia/index.ts`,
+  `demo/synesthesia.html`): the sound-reveals-color, blind-monster
+  concept rebuilt zero-asset inside Polyglot. Procedural maze,
+  pitch-to-hue mapping, inverse-square acoustic falloff, wall
+  occlusion attenuation, decaying synesthetic color field, monster
+  hearing with alertness, sneak/clap/glass-decoy noise choices, quiet
+  exit win, caught lose, restart, touch controls.
+
+Why: the Unity prototype proved the concept inside a traditional
+engine; this version proves the same tension is mathematics at
+runtime, with no art or audio asset packs, playable in a browser.
+
+Proof: synesthesia tests cover pitch/hue, distance falloff, monster
+hearing thresholds, color-field decay, and procedural maze exit.
+Demo build and screenshot.
+
+Honest limits: browser raycast presentation, not XR; no microphone
+input yet; monster pathfinding is steering with wall collision, not
+full navigation mesh. Beating the Unity version is the goal and the
+playtest verdict, not a claim made by this release alone.
+
 ## [3.34.0] - 2026-12-15
 
 ### Added
