@@ -30,6 +30,7 @@ export default defineConfig({
         batch: 'demo/batch.html',
         integrated: 'demo/integrated.html',
         sensors: 'demo/sensors.html',
+        biosignals: 'demo/biosignals.html',
       },
     },
   },

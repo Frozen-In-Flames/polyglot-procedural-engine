@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.34.0] - 2026-12-15
+
+### Added
+- EEG and EMG ingestion (`src/biosignals/index.ts`): canonical
+  microvolt channels at a stated sampling rate, CSV import, FFT band
+  power (delta, theta, alpha, beta, gamma), EMG RMS, mean absolute
+  value, peak-to-peak, zero-crossing rate, artifact flags, dataset
+  record, and game control signals (relaxation, focus, contraction
+  trigger).
+- Biosignal demo with labeled synthetic EEG/EMG, CSV import, waveform
+  view, and dataset-record export. BIOSIGNALS.md documents BrainFlow
+  board routes and limits.
+
+Why: people asked for EEG and EMG support; real biosignals should
+drive generation, learning, accessibility, and game input with exact
+terminology and units.
+
+Proof: biosignal tests cover alpha band concentration, EMG features
+and trigger, CSV ingest, and dataset record. Demo build and screenshot.
+
+Honest limits: no headset was connected for this release; synthetic
+signals are labeled synthetic. Feature extraction only, not medical
+diagnosis or mind reading. Raw biosignals stay local unless exported.
+
 ## [3.33.0] - 2026-12-14
 
 ### Added
