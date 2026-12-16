@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.36.0] - 2026-12-16
+
+### Added
+- Genre Blocks (`src/blocks/index.ts`, `demo/blocks.html`): predefined
+  game-function blocks across world, player, platformer, stealth,
+  horror, action, shooter, RPG, racing, puzzle, rhythm, core, and
+  accessibility genres. Each block is a preset with typed ports,
+  plain-language parameters, and a code generator. Users drag blocks,
+  wire any genre to any genre, load whole-game presets (Synesthesia
+  Horror, Platform Quest, Stealth Racer, Rhythm Dungeon), validate
+  wires in plain language, export graph JSON, and read the generated
+  code. No third-party brand names in the product copy.
+
+Why: building worlds was easy for the engine authors and hard for end
+users. Blocks plus wires plus presets bridge that gap: major genre
+functions become drag-and-drop pieces that combine cross-genre, while
+the generated code stays visible and editable.
+
+Proof: block tests cover catalog span, preset validation, code
+generation, and cross-genre mixing. Demo build and screenshot.
+
+Honest limits: Play validates and generates code; full in-editor live
+runtime execution of arbitrary graphs, user-published block sharing,
+and XR placement are next steps.
+
 ## [3.35.0] - 2026-12-15
 
 ### Added
