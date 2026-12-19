@@ -1,4 +1,4 @@
-import {BLOCKS,PRESETS,graphFromPreset,validateGraph,generateCode,type BlockGraph} from '../src/blocks/index.js';
+import {BLOCKS,PRESETS,graphFromPreset,validateGraph,generateCode,executeGraph,type BlockGraph} from '../src/blocks/index.js';
 let graph:BlockGraph=graphFromPreset('synesthesia-horror');let counter=100;
 const canvas=document.getElementById('canvas')!;const palette=document.getElementById('palette')!;const presets=document.getElementById('presets')!;
 const status=document.getElementById('status')!;const code=document.getElementById('code')!;
@@ -12,6 +12,6 @@ function render(){canvas.querySelectorAll('.block').forEach(e=>e.remove());const
   canvas.append(el)}
  const errors=validateGraph(graph);status.textContent=errors.length?`Fix: ${errors.join('; ')}`:`${graph.nodes.length} blocks wired. Ready to play.`;
  code.textContent=errors.length?'':generateCode(graph)}
-document.getElementById('play')!.addEventListener('click',()=>{const errors=validateGraph(graph);status.textContent=errors.length?`Cannot play yet: ${errors.join('; ')}`:'Playing your graph: wires valid, code generated below. This graph is a playable game recipe.';render()});
+document.getElementById('play')!.addEventListener('click',()=>{const errors=validateGraph(graph);if(errors.length){status.textContent=`Cannot play yet: ${errors.join('; ')}`}else{const r=executeGraph(graph);status.textContent=`Runtime executed ${r.systems.length} systems in wire order: ${r.systems.map(x=>x.name).join(' -> ')}`}render()});
 document.getElementById('export')!.addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(graph,null,2)],{type:'application/json'}));a.download='polyglot-genre-blocks.json';a.click()});
 render();

@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.37.0] - 2026-12-19
+
+### Added
+- Tactics engine system (`src/tactics/index.ts`, `TACTICS.md`):
+  data-driven turn-based board play (leaper, slider, and stepper move
+  patterns), capture contests resolved by a 1v1 projectile arena duel,
+  weapon stats, stacking perk modifiers, defender-holds duel timer,
+  and a seeded heuristic board opponent.
+- Genre Blocks runtime execution: `executeGraph` orders nodes by
+  wires, rejects cycles, and instantiates live system descriptors.
+  Play in the blocks demo executes the graph. New strategy blocks:
+  Turn-based board, Capture duel, Piece weapons, Perk pick on win,
+  Chapter campaign, Board opponent AI.
+
+Why: blocks could generate code but not run, and the engine had no
+board or duel system, so capture-contest games lived outside it. This
+update makes that shape an engine capability; games built on it are
+data plus presentation.
+
+Proof: tactics and blocks-runtime tests exercise movement, contest
+outcomes, duel elimination and timer, perks, AI, runtime wire order,
+and cycle rejection. Full suite and build green before release.
+
+Honest limits: duel model is 2D simulation; rendering, input, and
+networking are game-layer concerns. No castling, en passant, or
+promotion rules built in.
+
 ## [3.36.0] - 2026-12-16
 
 ### Added
