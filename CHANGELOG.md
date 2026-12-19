@@ -1,5 +1,42 @@
 # Changelog
 
+## [3.38.0] - 2026-12-19
+
+### Added
+- Gambit Vanguard rebuilt inside Polyglot (`src/gambit/index.ts`,
+  `demo/gambit.html`, `GAMBIT.md`). Developed by Aries Drake Hilton.
+  Tactical chess on the v3.37.0 tactics system: captures drop both
+  pieces into a 1v1 first-person arena duel, winner takes the square
+  and picks a perk that stays with the piece, 45 second duel clock
+  with defender holding on expiry, piece weapons (Pawn Pulse
+  Carbine, Bishop Chrono Beam Railgun, Knight Volt Scattergun, Rook
+  Heavy Fortress Mortar, Queen Twin Plasma Repeater, King Imperial
+  Gilded Hand-Cannon), six perks, three-chapter campaign against the
+  Grandmaster AI plus skirmish, pawn promotion to Queen, king fall
+  ends the match.
+- The game is also a Genre Blocks preset (`gambit-vanguard`) executed
+  by the engine runtime: board, opponent AI, piece weapons, capture
+  duel, perk pick, campaign, score HUD.
+- Playable 3D demo: tilted 3D board with click-to-move picking,
+  raycast first-person duel arena with pillars, enemy billboard,
+  projectiles, HUD, touch fire button. VariTheory theme (D natural
+  minor, 100 BPM) performed live with WebAudio from the verified
+  note data; zero audio files.
+
+Why: the game existed as a separate React and three.js codebase. This
+rebuild proves the engine tools carry it: tactics data, blocks graph,
+fixed-timestep loop, procedural audio.
+
+Proof: gambit tests exercise setup, chapter scaling, weapon table,
+capture to duel flow, perk persistence, timer defender-holds, king
+fall, and graph runtime execution. Full suite and build green, demo
+verified live with screenshot proof.
+
+Honest limits: single player against the Grandmaster AI in this
+build; LAN WebRTC multiplayer from the standalone game is not
+included here. No castling or en passant. Duel arena is a raycast
+arena, not the standalone game's full 3D scene.
+
 ## [3.37.0] - 2026-12-19
 
 ### Added

@@ -33,6 +33,7 @@ export default defineConfig({
         biosignals: 'demo/biosignals.html',
         synesthesia: 'demo/synesthesia.html',
         blocks: 'demo/blocks.html',
+        gambit: 'demo/gambit.html',
       },
     },
   },

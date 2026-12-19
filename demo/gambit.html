@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gambit Vanguard in Polyglot Procedural Engine</title>
+<style>body{margin:0;background:#070b18;color:#e5e7eb;font-family:system-ui}header{padding:12px 16px 4px}h1{margin:0;font-size:26px}p{margin:4px 0;color:#a5b4fc}main{padding:8px 16px 16px}canvas{width:100%;max-width:980px;aspect-ratio:16/10;background:#0b1020;border:1px solid #334155;border-radius:14px;touch-action:none;display:block}button{font-size:15px;padding:9px 12px;margin:3px;border-radius:8px;border:1px solid #334155;background:#16213d;color:#e5e7eb;cursor:pointer}button:hover{background:#1d2b52}#status{font-size:17px;margin:8px 0;min-height:24px}#log{color:#93c5fd;white-space:pre-wrap;max-width:980px}.perk{border-color:#f59e0b}</style></head><body>
+<header><h1>Gambit Vanguard</h1>
+<p>Developed by Aries Drake Hilton. Tactical chess inside Polyglot Procedural Engine: a capture drops both pieces into a first-person arena duel. Winner takes the square and picks a perk. 45 second duel clock; defender holds on expiry.</p>
+<div id="chapters"></div>
+<button id="music" type="button">Music: VariTheory theme, D natural minor, 100 BPM</button>
+<button id="restart" type="button">Restart match</button>
+<div id="status" role="status"></div><div id="perks"></div></header>
+<main><canvas id="game" width="980" height="612"></canvas>
+<p>Board: click your piece, then a highlighted square. Duel: WASD or arrows move, drag mouse or A/D turn with Q/E, click or Space fire, R reload. Touch: drag to turn, tap FIRE.</p>
+<button id="fire" type="button">FIRE</button><button id="reload" type="button">Reload</button>
+<div id="log"></div></main>
+<script type="module" src="./gambit.ts"></script></body></html>

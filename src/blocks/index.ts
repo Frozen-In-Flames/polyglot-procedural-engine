@@ -45,6 +45,7 @@ export const PRESETS:Record<string,{name:string;blocks:string[]}> ={
  'platform-quest':{name:'Platform Quest',blocks:['world-terrain','player-walk','player-jump','collect','quest','score-hud']},
  'stealth-racer':{name:'Stealth Racer (cross-genre)',blocks:['world-city','vehicle','race-laps','enemy-patrol','player-sneak','score-hud']},
  'rhythm-dungeon':{name:'Rhythm Dungeon (cross-genre)',blocks:['world-maze','player-walk','combat-melee','music-beat','inventory','quest']},
+ 'gambit-vanguard':{name:'Gambit Vanguard',blocks:['board-grid','opponent-ai','weapon-loadout','capture-duel','perk-pick','campaign','score-hud']},
 };
 export function graphFromPreset(id:string):BlockGraph{const preset=PRESETS[id];if(!preset)throw new Error(`unknown preset ${id}`);
  const nodes=preset.blocks.map((blockId,i)=>({uid:`n${i+1}`,blockId,params:{...BLOCKS.find(b=>b.id===blockId)!.params},x:40+i*170,y:80+(i%2)*150}));
