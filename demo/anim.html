@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direct Mesh Control in Polyglot Procedural Engine</title>
+<style>body{margin:0;background:#070b18;color:#e5e7eb;font-family:system-ui}header{padding:12px 16px 4px}h1{margin:0;font-size:26px}p{margin:4px 0;color:#a5b4fc;max-width:980px}main{padding:8px 16px 16px}canvas{width:100%;max-width:980px;aspect-ratio:16/10;background:#0b1020;border:1px solid #334155;border-radius:14px;touch-action:none;display:block;cursor:grab}button{font-size:15px;padding:9px 12px;margin:3px;border-radius:8px;border:1px solid #334155;background:#16213d;color:#e5e7eb;cursor:pointer}button:hover{background:#1d2b52}#status{font-size:17px;margin:8px 0;min-height:24px;color:#facc15}kbd{background:#1e293b;border:1px solid #475569;border-radius:4px;padding:0 5px;font-family:inherit}
+@media (max-width:760px){main{padding:4px 10px 34px}header{padding:8px 10px 2px}h1{font-size:21px}button{font-size:13px;padding:7px 9px}#status{font-size:15px}}</style></head><body>
+<header><h1>Direct Mesh Control</h1>
+<p>Developed by Aries Drake Hilton. Rig To Mesh by anatomy inside Polyglot Procedural Engine: the skeleton is anatomical proportions, the mesh is generated around the bones with skin weights from bone distance, zero asset files. Click and drag any joint to pose it under bone-length and range-of-motion limits. Drag empty space to orbit.</p>
+<button id="walk" type="button">Play walk cycle (Space)</button>
+<button id="keyframe" type="button">Record keyframe (K)</button>
+<button id="playkeys" type="button">Play keyframes</button>
+<button id="reset" type="button">Reset pose (0)</button>
+<button id="proof" type="button">Play proof sequence</button>
+<div id="status" role="status"></div></header>
+<main><canvas id="stage" width="980" height="612"></canvas>
+<p>Hotkeys: <kbd>G</kbd> grab/move, <kbd>R</kbd> rotate, <kbd>S</kbd> scale, then move the mouse; <kbd>X</kbd>/<kbd>Y</kbd>/<kbd>Z</kbd> lock axis, <kbd>Shift</kbd> precision, click or <kbd>Enter</kbd> confirm, <kbd>Esc</kbd> cancel. <kbd>Tab</kbd> switch joint/vertex select (vertex mode grabs the mesh surface with a falloff brush). <kbd>Ctrl+Z</kbd> undo, <kbd>Ctrl+Shift+Z</kbd> redo, <kbd>K</kbd> keyframe, <kbd>Space</kbd> walk, <kbd>0</kbd> reset, <kbd>F</kbd> frame camera. Left side ice, right side fire.</p></main>
+<script type="module" src="./anim.ts"></script></body></html>

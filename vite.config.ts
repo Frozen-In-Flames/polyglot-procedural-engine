@@ -34,6 +34,7 @@ export default defineConfig({
         synesthesia: 'demo/synesthesia.html',
         blocks: 'demo/blocks.html',
         gambit: 'demo/gambit.html',
+        anim: 'demo/anim.html',
       },
     },
   },

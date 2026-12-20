@@ -1,5 +1,61 @@
 # Changelog
 
+## [3.39.0] - 2026-12-20
+
+### Added
+- Direct Mesh Control, click-and-drag hotkeys, and Rig To Mesh by
+  anatomy (`src/anim/mesh-control.ts`, demo `anim.html`). The engine
+  could sample clips, blend poses, and solve two-bone IK, but an
+  animator could not grab the mesh itself: there was no anatomical
+  rig, no skin binding mesh to bones, and no direct manipulation.
+  Now a 19-joint humanoid skeleton defined in anatomical height
+  fractions (hips 0.53, shoulder line 0.82, wrists at hip height)
+  generates its own mesh: tapered tubes per bone, 594 vertices,
+  skin weights from inverse-square distance to bone segments, top 4
+  normalized. Linear blend skinning is the identity at rest pose,
+  exactly.
+- Direct manipulation: click and drag any joint. End effectors
+  solve their limb chain with FABRIK (base fixed at shoulder/hip,
+  segment lengths exact, unreachable targets stretch and report the
+  shortfall); mid joints move under both segment lengths; the root
+  translates the body. Anatomical range-of-motion limits clamp bend
+  at each joint (elbow 145 degrees hinge, knee 140 hinge, shoulder
+  170, spine 45, neck 50), enforced after every solve and rotation.
+  Vertex mode grabs the mesh surface itself with a smoothstep
+  falloff brush; skinning carries the sculpt. Undo/redo snapshots,
+  pose reset, and keyframe record/interpolate included.
+- Click-and-drag hotkey grammar, Blender-style: G grab, R rotate,
+  S scale, X/Y/Z axis lock toggle, Shift precision (10x finer),
+  click/Enter confirm, Esc cancel restoring the exact pre-edit
+  pose, Ctrl+Z undo, Ctrl+Shift+Z/Ctrl+Y redo, K keyframe, Space
+  walk cycle, Tab joint/vertex select, 0 reset pose, F frame
+  camera. The grammar is a pure state machine, unit-tested headless.
+- Demo integrated in the 3D engine surface: skinned mesh rendered
+  with skeleton overlay (left side ice, right side fire), orbit
+  camera, procedural walk cycle posed through the rig, keyframe
+  playback, and a deterministic proof sequence (wrist drag, ankle
+  step, grab brush, walk, wave).
+
+Why: requested 2026-12-20: "Direct Mesh Control and Click and Drag
+Hotkeys, Rig To Mesh by anatomy, can be used to update procedural
+polyglot for animation purposes."
+
+Proof: full suite 974 pass, 1 skipped, 0 fail (975 tests), including 17 new tests in `test/anim-mesh.test.ts` (proportions,
+weight normalization, rest-pose skinning identity, FABRIK reach and
+length preservation, drag poses arm and its mesh, elbow limit,
+grab falloff, undo/redo exactness, keyframe interpolation, hotkey
+grammar and drag math). Headless Chromium drove the built demo:
+180-frame proof sequence encoded to
+`proof/v339-anim/anim-v339-gameplay.mp4` (9.0s, 20fps, sha256
+003b613c...), stills in `proof/v339-anim/`; real keyboard/mouse
+interaction verified G grab moved the wrist, Esc restored the exact
+rest pose, Enter confirmed, K recorded, Tab switched to vertex
+select. Limits: single humanoid anatomy table (custom anatomies
+accepted by the API, not yet a UI), tube mesh not a sculpted body,
+CPU skinning and canvas painter rendering in the demo, hinge
+limits clamp bend magnitude not bend plane, no facial/hand joints
+yet.
+
 ## [3.38.2] - 2026-12-20
 
 ### Added
