@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.38.2] - 2026-12-20
+
+### Added
+- Gambit Vanguard mobile AIM joystick, placed where play feedback
+  circled it: right of the WALK stick, left of FIRE/Reload. Second
+  analog stick labeled AIM: left/right turns at an analog rate,
+  up/down pitches the view (horizon shifts, pitch recenters between
+  duels). Both sticks share one generic joystick implementation with
+  dead zone and spring return, each tracking its own touch, so walk,
+  aim, and FIRE operate simultaneously. Sticks resized so WALK, AIM,
+  and FIRE/Reload fit a phone width. Desktop controls unchanged,
+  touch controls hidden on desktop.
+
+Why: requested from play on a phone on 2026-12-20, screenshot with
+the AIM position circled beside the WALK stick.
+
+Proof: headless Chromium, 390x844 touch viewport, three simultaneous
+touches. WALK vector (0.189, 0.717) and AIM vector (0.717, 0.453)
+with FIRE held moved the player from (-8, 0) to (-6.194, 3.801),
+turned angle 0 to 1.709 rad, pitched view to 0.453; release returned
+both sticks to (0, 0). Desktop 1280x900: touch controls hidden.
+Screenshots in `proof/v3382-gambit-aim/`.
+
 ## [3.38.1] - 2026-12-20
 
 ### Fixed

@@ -1,4 +1,4 @@
-# Gambit Vanguard in Polyglot Procedural Engine (v3.38.1)
+# Gambit Vanguard in Polyglot Procedural Engine (v3.38.2)
 
 Developed by Aries Drake Hilton.
 
@@ -68,7 +68,10 @@ duel.
 Duel, desktop: WASD or arrows move, drag mouse or Q/E turn, click or
 Space fire, R reload.
 
-Duel, touch: left virtual joystick walks and strafes (analog, push
-farther to move faster), drag the arena to turn and aim, hold FIRE,
-tap Reload. Both thumbs work at once. The arena scrolls into view
+Duel, touch: two virtual joysticks side by side. Left WALK stick
+walks and strafes (analog, push farther to move faster). Right AIM
+stick, beside WALK and left of FIRE, turns at an analog rate
+(left/right) and pitches the view (up/down). Hold FIRE, tap Reload.
+Walk, aim, and fire work at the same time, each tracked by its own
+touch. Dragging the arena also turns. The arena scrolls into view
 when a duel starts.

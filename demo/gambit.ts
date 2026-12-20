@@ -17,7 +17,9 @@ function pieceStyle(side:number){return side===0
  :{fill:'#05070d',stroke:'#e2e8f0'}}
 let match=new GambitMatch(CAMPAIGN[0]);let selected:Unit|null=null;let legal:BoardMove[]=[];
 let keys=new Set<string>();let firing=false;let aiTimer=0;let strafeDir=1;let aimErr=0;
-let touchMove={x:0,y:0}; // joystick: x strafe right, y walk forward
+let touchMove={x:0,y:0}; // WALK joystick: x strafe right, y walk forward
+let touchAim={x:0,y:0}; // AIM joystick: x turn right, y pitch view up
+let aimPitch=0; // smoothed view pitch, -1 down to 1 up
 const runtime=gambitGraphRuntime();
 function setStatus(t:string){status.textContent=t;logEl.textContent=match.log.slice(-6).join('\n')}
 function focusDuel(){if(matchMedia('(pointer:coarse)').matches||innerWidth<=760)
@@ -62,28 +64,29 @@ function rayDist(x:number,y:number,ang:number){const dx=Math.cos(ang),dy=Math.si
  for(const[px,py]of pillars){const ox=x-px,oy=y-py;const b=ox*dx+oy*dy;const c=ox*ox+oy*oy-1.44;const disc=b*b-c;
   if(disc>0){const t=-b-Math.sqrt(disc);if(t>0.1)best=Math.min(best,t)}}return best}
 function drawDuel(){const{me,foe}=playerDuelist();const d=match.duel!;
- canvas.dataset.playerX=me.x.toFixed(3);canvas.dataset.playerY=me.y.toFixed(3);canvas.dataset.playerAngle=me.angle.toFixed(3);
- const sky=ctx.createLinearGradient(0,0,0,306);sky.addColorStop(0,'#1e1b4b');sky.addColorStop(1,'#312e81');
- ctx.fillStyle=sky;ctx.fillRect(0,0,980,306);ctx.fillStyle='#111827';ctx.fillRect(0,306,980,306);
+ canvas.dataset.playerX=me.x.toFixed(3);canvas.dataset.playerY=me.y.toFixed(3);canvas.dataset.playerAngle=me.angle.toFixed(3);canvas.dataset.playerPitch=aimPitch.toFixed(3);
+ const horizon=306+aimPitch*70; // AIM stick up pitches view up: world shifts down
+ const sky=ctx.createLinearGradient(0,0,0,Math.max(horizon,1));sky.addColorStop(0,'#1e1b4b');sky.addColorStop(1,'#312e81');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,980,horizon);ctx.fillStyle='#111827';ctx.fillRect(0,horizon,980,612-horizon);
  const cols=196;for(let i=0;i<cols;i++){const ang=me.angle+(i/cols-0.5)*1.15;const dist=rayDist(me.x,me.y,ang);
   const h=Math.min(560,2600/Math.max(dist,0.4)*Math.cos((i/cols-0.5)*1.15));const shade=Math.max(0.15,1-dist/30);
   ctx.fillStyle=`rgb(${Math.round(76*shade+30)},${Math.round(60*shade+20)},${Math.round(160*shade+40)})`;
-  ctx.fillRect(i*5,306-h/2,5,h)}
+  ctx.fillRect(i*5,horizon-h/2,5,h)}
  // Enemy billboard
  const dx=foe.x-me.x,dy=foe.y-me.y;const dist=Math.hypot(dx,dy);
  let rel=Math.atan2(dy,dx)-me.angle;while(rel>Math.PI)rel-=2*Math.PI;while(rel<-Math.PI)rel+=2*Math.PI;
  if(Math.abs(rel)<0.62&&dist<rayDist(me.x,me.y,me.angle+rel)+0.6){const sx=490+rel/1.15*980;
   const h=Math.min(520,2300/Math.max(dist,0.6));const foeUnit=match.board.byId(foe.id)!;
-  ctx.fillStyle='rgba(168,85,247,.9)';ctx.beginPath();ctx.ellipse(sx,306+h*0.28,h*0.16,h*0.07,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(168,85,247,.9)';ctx.beginPath();ctx.ellipse(sx,horizon+h*0.28,h*0.16,h*0.07,0,0,Math.PI*2);ctx.fill();
   ctx.font=`${Math.round(h*0.62)}px serif`;ctx.textAlign='center';
   const fps=pieceStyle(foeUnit.side);ctx.fillStyle=fps.fill;
-  ctx.strokeStyle=fps.stroke;ctx.lineWidth=2;ctx.strokeText(GLYPH[foeUnit.side][foeUnit.kind],sx,306);ctx.fillText(GLYPH[foeUnit.side][foeUnit.kind],sx,306);
-  ctx.fillStyle='#450a0a';ctx.fillRect(sx-h*0.22,306-h*0.48,h*0.44,10);
-  ctx.fillStyle='#ef4444';ctx.fillRect(sx-h*0.22,306-h*0.48,h*0.44*Math.max(0,foe.hp/foe.maxHp),10)}
+  ctx.strokeStyle=fps.stroke;ctx.lineWidth=2;ctx.strokeText(GLYPH[foeUnit.side][foeUnit.kind],sx,horizon);ctx.fillText(GLYPH[foeUnit.side][foeUnit.kind],sx,horizon);
+  ctx.fillStyle='#450a0a';ctx.fillRect(sx-h*0.22,horizon-h*0.48,h*0.44,10);
+  ctx.fillStyle='#ef4444';ctx.fillRect(sx-h*0.22,horizon-h*0.48,h*0.44*Math.max(0,foe.hp/foe.maxHp),10)}
  for(const p of d.projectiles){const pdx=p.x-me.x,pdy=p.y-me.y;const pd=Math.hypot(pdx,pdy);
   let pr=Math.atan2(pdy,pdx)-me.angle;while(pr>Math.PI)pr-=2*Math.PI;while(pr<-Math.PI)pr+=2*Math.PI;
   if(Math.abs(pr)<0.6&&pd>0.4){ctx.fillStyle=p.color;ctx.beginPath();
-   ctx.arc(490+pr/1.15*980,306,Math.max(2,26/pd),0,Math.PI*2);ctx.fill()}}
+   ctx.arc(490+pr/1.15*980,horizon,Math.max(2,26/pd),0,Math.PI*2);ctx.fill()}}
  // Weapon view model + crosshair + HUD
  const meUnit=match.board.byId(me.id)!;const weapon=PIECE_WEAPONS[meUnit.kind as PieceKind];
  ctx.fillStyle='#1f2937';ctx.beginPath();ctx.moveTo(430,612);ctx.lineTo(478,470);ctx.lineTo(522,470);ctx.lineTo(580,612);ctx.closePath();ctx.fill();
@@ -106,6 +109,8 @@ function afterTurn(){if(match.phase==='over'){setStatus(match.winner===0?'Victor
  else setStatus('Your move, White. Click a piece.')}
 function duelStep(dt:number){const{me,foe}=playerDuelist();const d=match.duel!;
  if(keys.has('q'))me.angle-=2.4*dt;if(keys.has('e'))me.angle+=2.4*dt;
+ me.angle+=touchAim.x*2.6*dt; // AIM stick: analog turn rate
+ aimPitch+=(touchAim.y-aimPitch)*Math.min(1,dt*10);
  let fwd=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0)+touchMove.y;
  let str=(keys.has('d')?1:0)-(keys.has('a')?1:0)+touchMove.x;
  const mag=Math.hypot(fwd,str);if(mag>1){fwd/=mag;str/=mag}
@@ -134,7 +139,7 @@ canvas.addEventListener('pointerdown',e=>{const rect=canvas.getBoundingClientRec
  const sq=polys.find(p=>inPoly(x,y,p.pts));if(!sq)return;
  const move=legal.find(m=>m.row===sq.row&&m.col===sq.col);
  if(selected&&move){const duel=match.declareMove(move);selected=null;legal=[];
-  if(duel){setStatus(match.log[match.log.length-1]+' Fight: WASD or left stick move, drag turn, click or FIRE.');focusDuel()}
+  if(duel){setStatus(match.log[match.log.length-1]+' Fight: WASD move, Q/E or drag turn, click fire. Touch: WALK stick moves, AIM stick turns, hold FIRE.');focusDuel()}
   else afterTurn();return}
  const unit=match.board.at(sq.row,sq.col);
  if(unit&&unit.side===0){selected=unit;legal=match.legalFor(unit);
@@ -154,25 +159,30 @@ for(const ev of ['pointerup','pointercancel','pointerleave'])fireBtn.addEventLis
 const reloadBtn=document.getElementById('reload')!;
 reloadBtn.addEventListener('pointerdown',e=>{e.preventDefault();keys.add('r')});
 for(const ev of ['pointerup','pointercancel','pointerleave'])reloadBtn.addEventListener(ev,()=>keys.delete('r'));
-// Virtual joystick: push up to walk forward, down to back up, sideways to
-// strafe. Analog magnitude, dead zone, knob follows the thumb, springs
-// back to center on release. Independent pointerId, so the other thumb
-// can drag-aim and hold FIRE at the same time.
-const stick=document.getElementById('stick')!,knob=document.getElementById('stick-knob')!;
-let stickPointer=-1;
-function setStick(dx:number,dy:number){const r=stick.getBoundingClientRect().width/2-8;
- const len=Math.hypot(dx,dy),clamped=Math.min(len,r),ang=Math.atan2(dy,dx);
- const cx=len?Math.cos(ang)*clamped:0,cy=len?Math.sin(ang)*clamped:0;
- knob.style.transform=`translate(calc(-50% + ${cx}px),calc(-50% + ${cy}px))`;
- let vx=cx/r,vy=-cy/r;if(Math.hypot(vx,vy)<0.12){vx=0;vy=0}
- touchMove={x:vx,y:vy};stick.dataset.x=vx.toFixed(3);stick.dataset.y=vy.toFixed(3)}
-function stickTo(e:PointerEvent){const rect=stick.getBoundingClientRect();
- setStick(e.clientX-(rect.left+rect.width/2),e.clientY-(rect.top+rect.height/2))}
-stick.addEventListener('pointerdown',e=>{e.preventDefault();stickPointer=e.pointerId;
- stick.setPointerCapture(e.pointerId);stickTo(e)});
-stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)stickTo(e)});
-function endStick(e:PointerEvent){if(e.pointerId===stickPointer){stickPointer=-1;setStick(0,0)}}
-stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);
+// Virtual joysticks, WALK and AIM side by side as circled in play
+// feedback 2026-12-20: WALK push up walks forward, down backs up,
+// sideways strafes. AIM push left/right turns at an analog rate,
+// up/down pitches the view. Analog magnitude, dead zone, knob follows
+// the thumb, springs back to center on release. Each stick tracks its
+// own pointerId, so walk, aim, and FIRE work at the same time.
+function makeStick(elId:string,knobId:string,onChange:(x:number,y:number)=>void){
+ const el=document.getElementById(elId)!,knob=document.getElementById(knobId)!;
+ let pointer=-1;
+ function set(dx:number,dy:number){const r=el.getBoundingClientRect().width/2-8;
+  const len=Math.hypot(dx,dy),clamped=Math.min(len,r),ang=Math.atan2(dy,dx);
+  const cx=len?Math.cos(ang)*clamped:0,cy=len?Math.sin(ang)*clamped:0;
+  knob.style.transform=`translate(calc(-50% + ${cx}px),calc(-50% + ${cy}px))`;
+  let vx=cx/r,vy=-cy/r;if(Math.hypot(vx,vy)<0.12){vx=0;vy=0}
+  onChange(vx,vy);el.dataset.x=vx.toFixed(3);el.dataset.y=vy.toFixed(3)}
+ function to(e:PointerEvent){const rect=el.getBoundingClientRect();
+  set(e.clientX-(rect.left+rect.width/2),e.clientY-(rect.top+rect.height/2))}
+ el.addEventListener('pointerdown',e=>{e.preventDefault();pointer=e.pointerId;
+  el.setPointerCapture(e.pointerId);to(e)});
+ el.addEventListener('pointermove',e=>{if(e.pointerId===pointer)to(e)});
+ function end(e:PointerEvent){if(e.pointerId===pointer){pointer=-1;set(0,0)}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+makeStick('stick','stick-knob',(x,y)=>{touchMove={x,y}});
+makeStick('aim-stick','aim-knob',(x,y)=>{touchAim={x,y}});
 // VariTheory theme performed live with WebAudio: D natural minor, 100 BPM.
 let audio:AudioContext|null=null,musicTimer=0;
 document.getElementById('music')!.addEventListener('click',()=>{
@@ -204,14 +214,15 @@ if(new URLSearchParams(location.search).get('demo')==='duel'){
  match.declareMove({unitId:'w_pawn_4',row:4,col:4,captureId:null});
  match.declareMove({unitId:'b_pawn_3',row:3,col:3,captureId:null});
  match.declareMove({unitId:'w_pawn_4',row:3,col:3,captureId:'b_pawn_3'});
- setStatus(match.log[match.log.length-1]+' Fight: WASD or left stick move, drag turn, click or FIRE.');focusDuel()}
+ setStatus(match.log[match.log.length-1]+' Fight: WASD move, Q/E or drag turn, click fire. Touch: WALK stick moves, AIM stick turns, hold FIRE.');focusDuel()}
 const loop=makeLoop();let last=performance.now();
 function frame(now:number){const dt=Math.min(0.1,(now-last)/1000);last=now;
  stepLoop(loop,dt,tickDt=>{if(match.phase==='duel')duelStep(tickDt);
-  else if(match.phase==='board'&&match.board.turn===1){aiTimer-=tickDt;
+  else{aimPitch+=(0-aimPitch)*Math.min(1,tickDt*10); // pitch recenters between duels
+  if(match.phase==='board'&&match.board.turn===1){aiTimer-=tickDt;
    if(aiTimer<=0){const duel=match.aiDeclare();
     if(match.phase==='duel'){setStatus(match.log[match.log.length-1]+' Defend your square.');focusDuel()}
-    else afterTurn();void duel}}});
+    else afterTurn();void duel}}}});
  if(match.phase==='duel')drawDuel();else drawBoard();
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
