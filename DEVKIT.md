@@ -680,7 +680,19 @@ safeguards, following the FTC COPPA age-verification policy conditions.
   path is a parent account with the child as supervised sub-profile, or
   offline local use of the kit with no account, no data collection, and no
   publishing until a parent activates publishing. The kit is not marketed
-  as directed to children under 13.
+  as directed to children under 13. Royalty verification follows the
+  contracting party, and under 13 that party is never the child: there is
+  no royalty-bearing product in a child's name to verify, because there is
+  no account, no publishing, and no sale. If a parent activates publishing,
+  the parent account is the developer of record, the EULA, reporting,
+  audit access, tax identity, and payouts all run against the parent, and
+  royalty is verified against the parent's records exactly as for any
+  adult developer, with the child as supervised sub-profile only. If no
+  parent consents, the kit stays offline and local, nothing is published,
+  no revenue event exists, and no royalty is owed or collectible. A product
+  built offline under 13 and later published is published by the parent
+  account or, after the developer turns 13 and then 18, under the tier
+  rules above with re-acceptance, and royalty attaches from publication.
 
 **No lost sale, no liability trap.** A kit bought by or for a minor
 activates under the parent or guardian account; a gift purchase activates
