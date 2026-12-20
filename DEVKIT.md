@@ -933,3 +933,88 @@ screen second, because checkout, submission, and royalty all bind to it.
 Checkout and ledger third. Submission and reporting portals fourth, before
 the first third-party developer is invited. Ed Tech surfaces last, with
 that launch.
+
+## Everything required to ship kits to buyers
+
+A kit is shippable when a stranger can pay, receive a box, activate it,
+build, submit, sell, and get paid, with every legal and operational step
+behind that chain already working. The full list, in dependency order:
+
+**Decisions and legal, before money moves**
+- Lock the open decisions: kit name, royalty option and threshold, store
+  split, entry board, disclaimer approval.
+- Texas attorney review of the EULA, store agreement, privacy policy,
+  terms, refund policy, and the Inventor and SunSiteVR LLC master service
+  agreement; related-party approval by the other member or members.
+- Trademark filings for the kit name, Polyglot Procedural, and the
+  certification mark; domain and store page secured.
+- Business readiness: sales tax registration and collection where kits
+  ship, payment processor account approved for hardware plus digital
+  goods, payout rails for developers, bookkeeping separating kit, store,
+  royalty, and government lines for the MSA profit calculation.
+- Product liability and business insurance quoted for hardware sold to the
+  public.
+
+**Hardware**
+- Final board selection with supply secured at volume pricing, not retail
+  singles; second-source plan for the board, storage, controller, and
+  power supply so one shortage cannot stop shipments.
+- Enclosure design finalized: console form factor, cooling, ports,
+  branding, serial number label, regulatory labels.
+- Regulatory compliance: FCC Part 15 for the assembled device where
+  applicable, using pre-certified radio modules to stay inside their
+  grants; safety listing path for the power supply, using certified
+  supplies; battery rules if any battery ships; Prop 65 and state labeling
+  review; accessibility of hardware controls.
+- Bill of materials locked with invoiced costs, assembly and test
+  procedure written, burn-in and QA checklist per unit, failure and
+  dead-on-arrival rate measured on the bench batch.
+- Packaging: retail box, inserts with plain-language terms summary and
+  activation instructions, recovery card, cables, controller, warranty
+  card, return label process.
+
+**Software on the kit**
+- OS image that boots straight into Polyglot Procedural: Genre Blocks,
+  code editor, Gambit Vanguard as the openable reference game, offline
+  first, updates delivered through the account.
+- Activation flow: account sign-in, neutral age screen result honored,
+  EULA explicit acceptance, kit serial bound to account, Ed25519 signing
+  key generated on device and registered.
+- Signing and packaging toolchain proven end to end: build, sign .ppgame
+  bundle, automated checks, submit, review, list, sell, split, report.
+- Security: secure update signing, account recovery that does not depend
+  on a phone number, vulnerability disclosure route, data deletion and
+  factory reset that wipes keys and personal data for resale or return.
+- Support tooling: diagnostics bundle the owner can send by email,
+  remote log collection with consent, replacement and repair workflow.
+
+**Store and money**
+- Account system with age screening, dev kit checkout with EULA acceptance
+  before payment, gift purchase, tax calculation, receipts.
+- Per-sale ledger splitting developer and SunSiteVR shares, documented
+  refunds and chargebacks, quarterly royalty reporting and audit portal,
+  payout identity and tax forms, payout schedule.
+- Review operation staffed: published criteria, turnaround target,
+  rejection and appeal handling, content ratings enforcement.
+
+**Fulfillment and operations**
+- Inventory: initial batch sized to preorder demand, storage, pick and
+  pack, shipping carrier accounts, tracking emails, international shipping
+  decision with duties and export compliance, or US-only at launch stated
+  plainly.
+- Returns and warranty: unactivated return window, warranty term, repair
+  or replace policy, spare parts and spare units, refund timing.
+- Support: email-only support route with response target, help pages,
+  activation troubleshooting, accessibility accommodation in support.
+- Launch sequence: Phase 0 bench prototype proven on video, closed beta
+  batch to friendly developers, fix cycle, preorder page with honest ship
+  window, first production batch, then public sale. No preorder money
+  taken before the bench prototype boots the real OS image.
+
+**Proof gates before first sale**
+- Bench prototype boots the OS image into Polyglot and Gambit, on video.
+- One complete dry run with a test developer account: buy, activate,
+  build, sign, submit, approve, list, buy the game, split the sale,
+  generate the royalty statement, pay out.
+- Legal review complete, insurance bound, tax collection tested,
+  support and returns staffed.
