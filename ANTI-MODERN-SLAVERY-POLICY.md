@@ -1,7 +1,10 @@
 # Polyglot Procedural Engine: Anti Modern Slavery Policy
 
 Status: policy of record for the Polyglot Procedural Engine program,
-drafted December 20, 2026 for legal review. This document states the
+drafted December 20, 2026 for legal review. This policy is subject
+to change, because we are still educating ourselves. Revisions will
+be recorded in this file's version history as that education, legal
+review, and measured program experience continue. This document states the
 program rules that keep the engine, its developers, and its inventor
 out of unpaid labor, forced AI labor, data theft, unjust enrichment,
 and quantum meruit extraction. It does not amend the Apache License
