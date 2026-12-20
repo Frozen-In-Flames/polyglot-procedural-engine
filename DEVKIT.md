@@ -614,6 +614,75 @@ The plain-language summary shown at each step:
 > engineering the dev kit edition is prohibited. You keep ownership of
 > your game.
 
+### Age, minors, and civil rights compliance
+
+The kit hardware is sold to anyone; no sale is refused on age. The legal
+act is activation: accepting the EULA and opening a developer account.
+Minors generally lack capacity to bind themselves by contract and may
+disaffirm, so the EULA is never accepted by a minor alone. The flow
+protects the minor, the parent, and SunSiteVR, and it does not lose the
+sale, because every path below ends in an activated kit or a return.
+
+**Neutral age screen at activation, before EULA acceptance.** First boot
+and developer account creation begin with a neutral age screen: date of
+birth entry with no default, no pre-filled adult date, no encouragement to
+misstate age. The screen runs before personal information is collected
+beyond what age determination itself requires. Age verification data is
+used only to determine age, retained no longer than necessary, deleted
+promptly after, disclosed only to verification providers bound in writing
+to confidentiality and security, with clear notice and reasonable
+safeguards, following the FTC COPPA age-verification policy conditions.
+
+**Three tiers.**
+
+- **18 or older.** Accepts the EULA directly. Verification is
+  proportionate: attestation plus the payment instrument and account
+  records from purchase. Government ID is requested only when a dispute,
+  payout, tax, or fraud review requires it, and deleted after verification
+  where law permits.
+- **13 to 17.** A parent or legal guardian creates or links the account,
+  reviews the EULA with the minor, and co-accepts as the contracting
+  party, jointly responsible for royalty reporting and payment obligations.
+  The minor develops under a sub-profile; payouts go to the guardian
+  account. On turning 18, the developer re-accepts the EULA in their own
+  name, ratifying the account, products, and registry entries. This is the
+  Activision pattern: minors review terms with a parent or guardian who is
+  jointly and severally responsible.
+- **Under 13.** COPPA applies. No developer account, no personal
+  information collection, and no store submission in the child's name
+  without verifiable parental consent obtained through an FTC-recognized
+  method, with parental notice, review, and deletion rights. The practical
+  path is a parent account with the child as supervised sub-profile, or
+  offline local use of the kit with no account, no data collection, and no
+  publishing until a parent activates publishing. The kit is not marketed
+  as directed to children under 13.
+
+**No lost sale, no liability trap.** A kit bought by or for a minor
+activates under the parent or guardian account; a gift purchase activates
+under the recipient's adult or guardian account; a kit that cannot be
+activated because no adult or guardian will accept the EULA is returnable
+unactivated for a refund. Declining the EULA never bricks hardware already
+paid for beyond the unactivated state, and the return path is stated at
+checkout and first boot.
+
+**Civil rights and accessibility.** The program does not discriminate on
+the basis of race, color, religion, sex, national origin, disability, or
+any other protected characteristic, in kit sales, developer accounts,
+store review, certification, or royalty terms. Store review criteria are
+published, content and conduct based, and applied uniformly, with written
+rejection reasons and a resubmission and appeal path. The store, portal,
+kit launcher, and EULA are provided in accessible formats: screen-reader
+compatible text, plain-language summary, large-print and high-contrast
+options, keyboard and controller navigation, captions for video, and
+email-only communication as a disability accommodation with no telephone
+requirement. Age screening is applied to every account uniformly as a
+legal-capacity requirement, not as a proxy for any protected
+characteristic, and age data is never used for advertising, profiling, or
+sale. State age-verification and children's privacy laws vary and change;
+the flow is reviewed against current federal and state requirements by
+counsel before launch and at each material change. Nothing here is legal
+advice.
+
 ## Roadmap with proof gates
 
 Each phase ends at a gate that must pass on evidence, not on schedule.
