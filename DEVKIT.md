@@ -212,10 +212,18 @@ One image family, two board targets, versioned together.
    portal. Automated checks run first: signature, manifest validity, engine
    version compatibility, package size, malware scan of bundled code,
    headless boot test of the game in the engine runtime.
-5. **Review.** Human review against published store rules: it runs, it is
-   what the listing says, rating declaration is honest, no stolen content, no
+5. **Review and approval gate.** The kit is sold openly with no concept
+   approval, and developers are not locked into building only for this
+   store: they may sell through any channel under the EULA royalty terms.
+   Because there is no exclusivity lock-in, SunSiteVR keeps a full approval
+   gate on its own store, the same position Xbox and Sony hold on theirs.
+   Human review against published store rules: it runs, it is what the
+   listing says, rating declaration is honest, no stolen content, no
    undisclosed data collection. Target turnaround stated in the developer
-   agreement. Rejection gives written reasons and a resubmission path.
+   agreement. Rejection gives written reasons and a resubmission path, and
+   a rejected or unsubmitted game may still ship through other channels
+   under the EULA; the gate controls the SunSiteVR.com listing and
+   certification mark, not the developer's right to sell elsewhere.
 6. **List and sell.** Approved game lists on SunSiteVR.com with price set by
    the developer. Checkout through the existing store. Buyer receives the
    signed package and a license key; kit and browser both verify and run it.
