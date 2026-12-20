@@ -399,6 +399,9 @@ developer page banner:
 > them for sale through this store under a written developer license.
 > SunSiteVR earns a royalty share on each sale through this store and an
 > engine royalty on sales through other channels, as set out in that license.
+> The royalty follows the product: selling a dev-kit-developed game on Steam
+> or any other store instead of here does not remove the obligation to pay
+> the engine royalty to SunSiteVR.
 > Developers keep ownership of their work. Program details, pricing, and
 > license terms will be published here before developer sales begin. Nothing
 > on this page is an offer to sell a dev kit or a license until those terms
@@ -418,13 +421,51 @@ Long form for a developer program page:
 > games, tools, and apps for sale on SunSiteVR.com. SunSiteVR takes a royalty
 > share of each sale through this store, and an engine royalty on sales of
 > Polyglot-built products through other distribution channels, under the
-> Polyglot Developer License. Developers retain ownership of their games and
+> Polyglot Developer License. The dev kit edition is licensed under that
+> EULA, not the Apache license that covers the normal edition. The royalty
+> obligation follows the product, not the store: porting or selling a
+> dev-kit-developed game on Steam or any other channel does not remove the
+> obligation to report those sales and pay the engine royalty to SunSiteVR.
+> Reverse engineering the dev kit edition to avoid certification or royalty
+> accounting is prohibited by the EULA. Developers retain ownership of their games and
 > content. The license, store rules, royalty rates, and payout schedule will
 > be published in full before the first developer sale.
 >
 > Until those terms are posted, this page states intent only. It is not a
 > license offer, not a pre-order, and not a guarantee of program launch
 > date, kit price, or store acceptance of any product.
+
+### Where the user sees and accepts it
+
+Clarity is a design requirement, not fine print. The royalty and
+no-reverse-engineering terms are stated to the developer at every step,
+before money changes hands:
+
+1. **Store page, before purchase.** The short-form disclaimer above sits on
+   the dev kit product page and the developer program page, stating the
+   royalty follows the product across channels.
+2. **Checkout.** Buying the kit requires explicit acceptance of the dev kit
+   EULA, with the royalty rate, threshold, other-channel obligation, and
+   no-reverse-engineering clause summarized above the accept control and
+   the full EULA linked. No pre-checked box.
+3. **Kit first boot.** The kit presents the EULA and the plain-language
+   summary before the launcher opens. Declining leaves the kit unactivated
+   and returnable.
+4. **Store submission.** Listing a product requires re-acceptance of the
+   store agreement, including quarterly other-channel reporting.
+5. **Packaging tool.** The sign-and-package step displays the royalty terms
+   that attach to the product being signed.
+
+The plain-language summary shown at each step:
+
+> The normal Polyglot Procedural Engine is Apache licensed. The dev kit
+> edition is not. It is licensed under the SunSiteVR dev kit EULA. Games
+> you develop under that EULA owe SunSiteVR a royalty share on sales
+> through SunSiteVR.com and an engine royalty on sales through any other
+> channel, including Steam, above the threshold in the EULA. Moving your
+> game to another store does not remove that obligation. Reverse
+> engineering the dev kit edition is prohibited. You keep ownership of
+> your game.
 
 ## Roadmap with proof gates
 
