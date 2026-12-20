@@ -704,6 +704,56 @@ graph format, so a student who grows up in Ed Tech arrives at the dev kit
 at 18 already fluent, and a dev kit game can be packaged into Ed Tech
 without a rewrite. Shared core, separate products, separate terms.
 
+**Ed Tech licensing: its own instrument, built for education sign-off.**
+The Ed Tech version carries a separate education license and data privacy
+agreement, not the dev kit EULA with the royalty clauses removed. There is
+no Department of Education product certification to apply for; federal
+sign-off in practice means the license satisfies the laws the Department
+and the FTC enforce, so that a district, state agency, or federal program
+office can sign it without rewriting it. The instrument is structured for
+that signature:
+
+- **FERPA school official terms.** SunSiteVR acts as a school official
+  performing an institutional service the school would otherwise use
+  employees for, under the school's direct control over education records,
+  using personally identifiable information only for the authorized
+  educational purpose, with no redisclosure except as FERPA permits.
+  Student data remains the school's and student's; the license grants
+  SunSiteVR no ownership and no use beyond delivering the service.
+- **COPPA school consent terms.** For under-13 students, collection runs
+  on school authorization for a school-authorized educational purpose and
+  no other commercial purpose, with the COPPA notice provided to the
+  school and available to parents, parental review and deletion honored,
+  and separate consent before any third-party disclosure not integral to
+  the service.
+- **No commercial exploitation of student data.** No advertising, no sale,
+  no behavioral profiling, no marketing to students, no training of
+  commercial models on student work or data, no retention beyond the
+  educational purpose. Student creations belong to the student; the
+  license takes only the rights needed to display work inside the
+  classroom and moderated gallery the school enables.
+- **PPRA, state student privacy, and procurement.** Protection of Pupil
+  Rights Amendment limits on surveys and marketing, state student-privacy
+  statutes where the school sits, and a data privacy agreement aligned to
+  the SDPC national template districts already sign: purpose limits,
+  subprocessor list, security program, breach notification, data return
+  and certified deletion at exit, audit rights for the school.
+- **Accessibility as a license term.** Section 508 and WCAG conformance,
+  screen-reader and keyboard operation, captions, plain-language and
+  translated family notices, and email-only communication, warranted in
+  the agreement rather than promised in marketing, because districts must
+  answer for accessibility to their own students.
+- **Pricing and term fit for public money.** Per-student or site licensing
+  with published pricing, multi-year and grant-funded terms, no automatic
+  renewal traps, no clickwrap binding the district, signature by an
+  authorized official, and termination with data export in open formats so
+  a school can leave without losing student work.
+
+Built that way, the Ed Tech license is the kind a department of education,
+district, or federal program can sign off on: student data protected by
+contract, student IP owned by the student, and no commercial royalty
+machinery anywhere near a child.
+
 **Civil rights and accessibility.** The program does not discriminate on
 the basis of race, color, religion, sex, national origin, disability, or
 any other protected characteristic, in kit sales to adults, developer
