@@ -303,7 +303,13 @@ The EULA, drafted for legal review, covers at minimum:
   product developed under the EULA, not to the channel it is sold through.
   Porting, exporting, rebuilding, or re-releasing a kit-developed product
   on another store or platform, including Steam or any other distribution
-  channel, does not extinguish the obligation. Other-channel sales are
+  channel, does not extinguish the obligation. "Other channels" means every
+  third-party store and platform and every other route to revenue, without
+  limitation: Steam, Epic Games Store, itch.io, GOG, console stores,
+  mobile app stores, VR stores, direct sales from the developer's own site,
+  subscriptions, bundles, crowdfunding rewards, and licensing the product
+  to a publisher or another party. Steam is named in user-facing copy as
+  the example developers recognize; the obligation is not limited to it. Other-channel sales are
   royalty-bearing at the EULA rate above the threshold, reported quarterly,
   whether or not the product is also listed on SunSiteVR.com. Using the
   Apache normal edition to re-create a kit-developed product for the purpose
