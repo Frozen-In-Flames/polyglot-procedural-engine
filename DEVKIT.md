@@ -448,7 +448,37 @@ connection with an EULA product, on every channel, without limitation:
   revenue from the product, its content, or its player base.
 
 The only exclusions are sales tax and value-added tax collected for
-remittance, and amounts actually refunded or charged back. The
+remittance, and amounts actually refunded or charged back. Neither
+exclusion is self-certified. A refund, chargeback, or tax amount reduces
+product revenue only when documented, and SunSiteVR may review the
+documentation for fraud:
+
+- **Refunds and chargebacks** are deductible only with the payment
+  processor or store record showing the original transaction, the refund
+  or chargeback, the amount, and that the money actually left the
+  developer. Developer-issued credit, replacement keys, goodwill gestures,
+  and unclaimed amounts are not refunds. Refunds to related parties,
+  circular purchases, and refund-and-repurchase patterns are reviewable
+  and disallowable.
+- **Tax collected for remittance** is deductible only in the amount shown
+  as tax on the transaction record and actually remitted, evidenced by
+  store or processor tax reports or the developer's tax filings for the
+  period. Tax the developer was not required to collect, tax included in
+  a tax-inclusive price beyond the documented rate, and amounts retained
+  rather than remitted are product revenue.
+- **Access for review.** Under the EULA audit right, the developer grants
+  SunSiteVR read-only access, or complete exports, of the records that
+  prove revenue and deductions: store dashboards and settlement reports
+  for every channel, payment processor reports, bank deposit records for
+  product revenue accounts, and tax filings covering the product. Access
+  is for royalty verification only, held confidential, and exercised by
+  SunSiteVR or its accountant on notice.
+- **Fraud consequences.** Fabricated refunds, inflated tax deductions,
+  hidden channels, or falsified statements are material breach: back
+  royalties with interest, audit cost shift, termination of certification
+  and store listing, and referral where the conduct is unlawful. Honest
+  errors corrected on discovery are settled by adjustment, not treated as
+  fraud. The
 $100,000 other-channel threshold is measured on total product revenue as
 defined here, across all channels and all revenue types combined, so a
 free base game monetized through battle passes and in-game purchases
