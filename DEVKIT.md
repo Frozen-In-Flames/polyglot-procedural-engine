@@ -333,6 +333,51 @@ The EULA, drafted for legal review, covers at minimum:
   Remedies include audit rights, back royalties with interest, and
   termination of certification and store listing for material breach.
 
+### Royalty enforcement on other channels
+
+Yes: posting to other stores under the EULA is consent to audit. The
+developer accepts the reporting and audit terms at checkout, first boot,
+and store submission, before any sale exists. Enforcement is layered, the
+same structure Unreal uses, plus technical evidence the kit itself creates:
+
+1. **Contractual consent.** The EULA grants SunSiteVR audit rights over
+   sales records for every EULA product on every channel: quarterly
+   statements in the store ledger format, records retained four years,
+   audit by SunSiteVR or its accountant on notice, underpayment above 5%
+   shifts audit cost to the developer with interest on back royalties.
+   Refusing an audit is material breach.
+2. **Product registry.** Every packaged game is signed on the kit with the
+   developer Ed25519 key and registered with its bundle id, title, and
+   SHA-256 hash manifest. SunSiteVR therefore holds a dated record of what
+   was built under the EULA before it appears anywhere. A product matching
+   a registered bundle on another store is identifiable as EULA product,
+   not independent Apache work.
+3. **Reporting portal.** Quarterly other-channel statements filed through
+   the developer portal, per product, per channel, gross receipts and
+   refunds, in the same ledger format as store sales. Filing is a condition
+   of continued certification and store listing.
+4. **Market monitoring.** Periodic checks of major storefronts against the
+   product registry: title, bundle id where exposed, developer identity,
+   certification mark use. Unreported listings trigger a reporting demand,
+   not an accusation.
+5. **Certification leverage.** Non-payment or non-reporting suspends the
+   certification mark, store listing, kit support, and updates. Copies
+   already sold are never taken down; the developer's own work is never
+   seized. The leverage is the program, not the product.
+6. **Remedies.** Back royalties with interest, audit cost shift above the
+   5% threshold, termination of certification and store agreement for
+   material breach, and ordinary contract enforcement in Texas courts
+   under the EULA governing law. Small balances are collected by offset
+   against store payouts where the developer also sells on SunSiteVR.com,
+   as the store agreement states.
+
+The honest limit, stated plainly: no system catches a developer determined
+to hide small sales on an obscure channel. The structure makes honesty the
+cheap path (5% only above $100,000, ledger tooling provided, store split
+already includes royalty) and dishonesty expensive when found (interest,
+audit costs, loss of certification and store). That is the same equilibrium
+Unreal's royalty runs on.
+
 ### Options
 
 **Option A, Unreal-style royalty only.** 5% of lifetime gross revenue per
