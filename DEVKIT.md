@@ -949,6 +949,17 @@ practices. Selling kits and games into other states still subjects those
 sales to each buyer's state consumer protection and tax law, and federal
 law applies throughout. Texas enters only through the Inventor's personal
 residence and his personal complaints, not as the company's regulator.
+Rollout follows that order: launch in New Mexico first, where the company
+is based and its EULA, tax collection, and consumer terms are reviewed
+against New Mexico law, then branch out state by state, checking each new
+state's consumer protection, automatic renewal, privacy, age verification,
+and tax requirements before selling there, with state-specific EULA
+addenda where a state's law requires different terms. One national
+standard built to satisfy the strictest state, plus addenda, instead of
+fifty separate agreements. No attorney general approves or pre-clears a
+EULA; attorneys general enforce their state consumer protection laws
+against companies whose terms or conduct violate them, which is why the
+terms are written to be enforceable and fair in every state entered.
 
 **Decisions and legal, before money moves**
 - Lock the open decisions: kit name, royalty option and threshold, store
