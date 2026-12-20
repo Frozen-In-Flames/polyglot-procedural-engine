@@ -668,16 +668,41 @@ An account found to belong to a minor is suspended from publishing and
 payouts, products are held unlisted, and the kit is returnable; no royalty
 obligation is enforced against a minor.
 
-**Separate Ed Tech version for 18 and under, later.** A distinct education
-technology version will be launched separately for users 18 and under,
-designed for that audience from the start: school and guardian structures,
-COPPA and state children's privacy compliance, no commercial royalty
-publishing in a child's name, and IP protection that keeps a young
+**Separate Ed Tech version for all ages, later, rebuilt per school phase.**
+A distinct education technology version will be launched separately,
+designed for learning from the start and rebuilt to match each group:
+elementary, middle school, and high school, each phase with its own
+interface, reading level, block vocabulary, project templates, and safety
+structure, scaling with the student from phase to phase so skills compound
+instead of restarting. It is MIT inspired in the Scratch and App Inventor
+lineage: visual blocks first, immediate visible results, remixing as a
+learning act, classrooms and clubs as the unit of adoption, and a path
+from blocks to real code that the student can see and take. It carries
+more controlled templates for the drag-and-drop system than the dev kit,
+curated project starters with guardrails on scope, assets, and sharing,
+plus education tools the dev kit does not need: lesson plans mapped to
+standards, teacher dashboards, classroom rosters, assignment and rubric
+tools, progress tracking, moderated galleries, school and guardian
+structures, COPPA and state children's privacy compliance, no commercial
+royalty publishing in a child's name, and IP protection that keeps a young
 creator's work theirs until they can register it themselves at 18. The Ed
 Tech version will carry games built from the dev kits, so adult developers
-build the catalog and young users learn and play inside a version made for
+build the catalog and students learn and play inside a version made for
 them. It is a separate product with separate terms, not a tier of this
 program, and nothing in this document markets the dev kit to minors.
+
+**The dev kit version is the opposite pole, on purpose.** It is for adults
+and it is not made to be a toy. It is made to build tools and games that
+generate actual revenue and launch to the world: government contracting,
+enterprise, and small and indie business development. Its drag-and-drop
+templates are production templates, genre systems wired to real engine
+runtime, signing, certification, store submission, and royalty reporting,
+with full code access underneath and no educational guardrails. Where Ed
+Tech controls scope to teach, the dev kit removes ceilings to ship. The two
+versions share the Polyglot Procedural engine core and the Genre Blocks
+graph format, so a student who grows up in Ed Tech arrives at the dev kit
+at 18 already fluent, and a dev kit game can be packaged into Ed Tech
+without a rewrite. Shared core, separate products, separate terms.
 
 **Civil rights and accessibility.** The program does not discriminate on
 the basis of race, color, religion, sex, national origin, disability, or
