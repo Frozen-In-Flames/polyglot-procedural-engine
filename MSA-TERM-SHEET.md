@@ -283,10 +283,10 @@ the tail in section 8 applies. Open decision 11.
    disability accommodation, and no phone step may be made a condition of
    payment, audit, or dispute resolution.
 2. **Dispute route:** written negotiation for 30 days, then mediation in
-   Texas (virtual attendance permitted), then binding resolution in the
-   state or federal courts located in Texas. Open decision 12 (mediation
+   New Mexico (virtual attendance permitted), then binding resolution in the
+   state or federal courts located in New Mexico. Open decision 12 (mediation
    then court, or mediation then arbitration).
-3. **Governing law:** Texas.
+3. **Governing law:** New Mexico, the state of SunSiteVR LLC registration.
 4. **Entire agreement:** the signed MSA supersedes prior oral or written
    understandings on its subject. Amendments require a signed writing.
    No oral modification.
@@ -317,7 +317,7 @@ section 1 must be documented.
 10. Initial term length and renewal mechanics.
 11. Change-of-control protection: assumption as drafted, or a buyout of the
     tail at a formula price.
-12. Dispute route after mediation: Texas courts or arbitration.
+12. Dispute route after mediation: New Mexico courts or arbitration.
 
 ## Credit
 

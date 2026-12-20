@@ -396,7 +396,7 @@ same structure Unreal uses, plus technical evidence the kit itself creates:
    seized. The leverage is the program, not the product.
 6. **Remedies.** Back royalties with interest, audit cost shift above the
    5% threshold, termination of certification and store agreement for
-   material breach, and ordinary contract enforcement in Texas courts
+   material breach, and ordinary contract enforcement in New Mexico courts
    under the EULA governing law. Small balances are collected by offset
    against store payouts where the developer also sells on SunSiteVR.com,
    as the store agreement states.
@@ -852,7 +852,7 @@ receipts minus an exhaustive list of direct costs, with no undefined
 overhead loading. Quarterly statements, payment 45 days after quarter
 close, Inventor audit rights, a royalty tail on products and contracts
 created during the term, no assignment or change of control without
-consent and written assumption, email-only communication, Texas governing
+consent and written assumption, email-only communication, New Mexico governing
 law. Worked examples for a kit sale, a store sale, an other-channel
 royalty, and a hypothetical government contract are in the term sheet.
 
@@ -940,10 +940,20 @@ A kit is shippable when a stranger can pay, receive a box, activate it,
 build, submit, sell, and get paid, with every legal and operational step
 behind that chain already working. The full list, in dependency order:
 
+**Jurisdiction.** SunSiteVR LLC is registered in New Mexico, so the
+company's home-state authority is New Mexico: New Mexico governing law in
+the EULA, store agreement, and master service agreement, New Mexico courts,
+New Mexico attorney review, and the New Mexico Attorney General's consumer
+protection division as the home-state regulator for the company's consumer
+practices. Selling kits and games into other states still subjects those
+sales to each buyer's state consumer protection and tax law, and federal
+law applies throughout. Texas enters only through the Inventor's personal
+residence and his personal complaints, not as the company's regulator.
+
 **Decisions and legal, before money moves**
 - Lock the open decisions: kit name, royalty option and threshold, store
   split, entry board, disclaimer approval.
-- Texas attorney review of the EULA, store agreement, privacy policy,
+- New Mexico attorney review of the EULA, store agreement, privacy policy,
   terms, refund policy, and the Inventor and SunSiteVR LLC master service
   agreement; related-party approval by the other member or members.
 - Trademark filings for the kit name, Polyglot Procedural, and the
