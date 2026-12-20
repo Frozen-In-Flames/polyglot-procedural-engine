@@ -1,5 +1,35 @@
 # Changelog
 
+## [3.38.1] - 2026-12-20
+
+### Fixed
+- Gambit Vanguard mobile duel controls: touch players could turn to
+  aim and tap FIRE but had no way to walk. Added an analog virtual
+  joystick (push up to walk forward, down to back up, sideways to
+  strafe, dead zone, spring return) shown on coarse-pointer and
+  narrow viewports, with large FIRE and Reload buttons. Multi-touch:
+  one thumb walks, the other drags the arena to aim; touch drag aims
+  without firing, FIRE shoots. The arena scrolls into view when a
+  duel starts on mobile. Desktop WASD/arrows, mouse drag, click fire,
+  Space, and R are unchanged, and the touch controls stay hidden on
+  desktop.
+- Piece colors by side, board and duel: White uses the true white
+  chess glyph set (U+2654 to U+2659) with white fill and dark
+  outline; Black uses the black set (U+265A to U+265F) with near-black
+  fill and light outline. U+FE0E text presentation prevents mobile
+  browsers from substituting color-emoji chess glyphs that ignore
+  fill color and mix black and white on one side.
+
+Why: both defects were reported from play on a phone on 2026-12-20:
+aiming existed, walking did not, and one side showed both colors.
+
+Proof: headless Chromium, 390x844 touch viewport, real touch events.
+Joystick vector (0.515, 0.662) walked the player from (-8, 0) to
+(-1.108, 5.850) while a second touch dragged aim to 0.350 rad;
+release returned the stick to (0, 0); zero page errors. Desktop
+1280x900: W walked (-8, 0) to (-5.140, 0), touch controls hidden.
+Screenshots in `proof/v3381-gambit-mobile/`.
+
 ## [3.38.0] - 2026-12-19
 
 ### Added

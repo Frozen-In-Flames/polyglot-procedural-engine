@@ -1,4 +1,4 @@
-# Gambit Vanguard in Polyglot Procedural Engine (v3.38.0)
+# Gambit Vanguard in Polyglot Procedural Engine (v3.38.1)
 
 Developed by Aries Drake Hilton.
 
@@ -58,3 +58,17 @@ Single player against the Grandmaster AI in this build. LAN WebRTC
 multiplayer from the standalone game is not included here. No
 castling or en passant. The duel arena is a raycast arena, not the
 standalone game's full 3D scene.
+
+## Controls
+
+Board: click or tap your piece, then a highlighted square. White
+pieces are white, Black pieces are black, on the board and in the
+duel.
+
+Duel, desktop: WASD or arrows move, drag mouse or Q/E turn, click or
+Space fire, R reload.
+
+Duel, touch: left virtual joystick walks and strafes (analog, push
+farther to move faster), drag the arena to turn and aim, hold FIRE,
+tap Reload. Both thumbs work at once. The arena scrolls into view
+when a duel starts.
