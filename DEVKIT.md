@@ -305,10 +305,16 @@ products built under that edition. A product genuinely built independently
 under Apache alone owes no royalty. That honest boundary is what keeps the
 EULA a chosen commercial agreement instead of a claim on the open source,
 and it is stated plainly so no developer is surprised about which license
-governs which edition. Future engine versions may be dual licensed at the
-Inventor's direction; code already released under Apache stays Apache. The
-EULA and the education license need legal review before first sale.
-Nothing in this document is legal advice.
+governs which edition. Future versions are placed under their proper licensing from release:
+dev kit edition builds ship under the EULA, Ed Tech edition builds ship
+under the education license, and Apache edition releases ship under Apache
+2.0, each release tagged with its license in the repository, the package
+manifest, and the download page so the governing terms are never ambiguous.
+Code already released under Apache stays Apache; new kit-only and
+education-only components, templates, tools, and content are licensed only
+under their edition terms and are not contributed to the Apache edition
+unless the Inventor directs it. The EULA and the education license need
+legal review before first sale. Nothing in this document is legal advice.
 
 ### Dev kit EULA outline
 
