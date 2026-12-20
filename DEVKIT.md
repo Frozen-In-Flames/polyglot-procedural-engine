@@ -224,6 +224,12 @@ One image family, two board targets, versioned together.
    a rejected or unsubmitted game may still ship through other channels
    under the EULA; the gate controls the SunSiteVR.com listing and
    certification mark, not the developer's right to sell elsewhere.
+   Rejection from the store, for any reason, does not waive, reduce, or
+   extinguish the engine royalty: if the developer sells the game elsewhere,
+   including because SunSiteVR rejected it, SunSiteVR reserves the right to
+   collect the full EULA royalty on those sales, with the same quarterly
+   reporting and audit rights. Store approval and royalty obligation are
+   independent terms of the EULA.
 6. **List and sell.** Approved game lists on SunSiteVR.com with price set by
    the developer. Checkout through the existing store. Buyer receives the
    signed package and a license key; kit and browser both verify and run it.
