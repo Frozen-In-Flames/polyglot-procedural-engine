@@ -115,3 +115,9 @@ Just-in-time inverse rendering, solving for scene parameters per frame under a f
 ## License
 
 Apache-2.0. See LICENSE.
+
+Program policy: [ANTI-MODERN-SLAVERY-POLICY.md](ANTI-MODERN-SLAVERY-POLICY.md)
+covers the dev kit EULA, royalty, audit, attribution, and the rules
+against unpaid labor, forced AI labor, and data theft. It does not
+amend the Apache terms for code released under them. See DEVKIT.md
+for the edition structure.
