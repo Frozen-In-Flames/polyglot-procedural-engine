@@ -623,10 +623,35 @@ disaffirm, so the EULA is never accepted by a minor alone. The flow
 protects the minor, the parent, and SunSiteVR, and it does not lose the
 sale, because every path below ends in an activated kit or a return.
 
-**Neutral age screen at activation, before EULA acceptance.** First boot
-and developer account creation begin with a neutral age screen: date of
-birth entry with no default, no pre-filled adult date, no encouragement to
-misstate age. The screen runs before personal information is collected
+**SunSiteVR.com account required to purchase the dev kit, age screening
+tied to the account.** The dev kit is a developer product sold under a
+license, not ordinary merchandise, so checkout for the kit requires a
+SunSiteVR.com account; the rest of the store may keep guest checkout.
+Requiring the account before purchase is what makes the rest enforceable
+and auditable: the EULA acceptance, age tier, guardian link, kit serial
+number, signing key registry, royalty ledger, and payout identity all bind
+to one account of record from the first transaction, instead of being
+reconstructed after a guest sale. It also prevents the worst failure mode,
+an anonymous kit in a minor's hands with no adult ever presented the terms.
+Account creation is free, takes the same information checkout would take
+anyway, and the account requirement and its reason are stated on the
+product page before the buy button, so it reads as developer onboarding,
+the Xbox and Sony pattern, not as a surprise wall. Gift purchase is
+supported: the buyer account purchases, the recipient account activates,
+and the kit serial transfers to the activating account at first boot with
+the EULA accepted there. Resale or transfer of a kit re-registers the
+serial to the new account with fresh EULA acceptance; the prior account's
+products and royalty obligations remain with the prior account.
+
+**Neutral age screen at account creation and activation, before EULA
+acceptance.** Developer account creation and kit first boot begin with a
+neutral age screen: date of birth entry with no default, no pre-filled
+adult date, no encouragement to misstate age. The resulting age tier is
+stored on the account as a tier and verification date, not as retained
+identity documents, and is rechecked at activation, at first store
+submission, and at first payout, so an account created at 17 converts to
+adult re-acceptance at 18 and a misstated age surfaces at payout tax
+identity matching before money moves. The screen runs before personal information is collected
 beyond what age determination itself requires. Age verification data is
 used only to determine age, retained no longer than necessary, deleted
 promptly after, disclosed only to verification providers bound in writing
