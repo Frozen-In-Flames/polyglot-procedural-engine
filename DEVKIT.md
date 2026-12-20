@@ -873,3 +873,63 @@ royalty, and a hypothetical government contract are in the term sheet.
 Program direction: Aries Drake Hilton, co-owner and CTO of SunSiteVR LLC,
 inventor of the SSVR Aqua Drone, developer of Polyglot Procedural Engine and
 Gambit Vanguard. Research and drafting prepared December 19, 2026.
+
+## Website changes to prepare launch
+
+Audited December 19, 2026: sunsitevr.com presents XR services by industry
+with NAICS codes and a booking flow; store.sunsitevr.com is a live app
+catalog with publisher, price, and age labels including 18+ and 21+ items
+and a kids wing, but no visible terms, privacy, developer, account, or
+checkout surface in the catalog text. The catalog is the asset; the launch
+adds the commercial and legal layer around it without rebuilding it.
+
+**sunsitevr.com (company site)**
+- Add a Dev Kit section: what the kit is, who it is for (adults 18 and
+  older, indie, enterprise, government), the three editions and their
+  licenses in plain language, and a link to the store product page.
+- Add an Ed Tech section, marked coming later: elementary, middle, and
+  high school phases, education license summary, district contact route.
+- Add a Developers page: EULA summary, royalty terms, approval gate,
+  audit and reporting, certification, support, email-only contact.
+- Publish legal pages: Terms of Service, Privacy Policy, Dev Kit EULA,
+  Store Distribution Agreement, Ed Tech Education License and Data Privacy
+  Agreement, Accessibility Statement, Refund and Return Policy, each
+  versioned and dated.
+- Keep government contracting presentation consistent: NAICS, capabilities
+  statement link, email-only accommodation stated.
+
+**store.sunsitevr.com (store)**
+- Developer account system: registration with neutral age screen tied to
+  the account, 18-or-older verification for dev kit purchase and
+  publishing, account dashboard, kit serial registration, signing key
+  registry, product registry.
+- Dev kit product page and checkout: account required, EULA summary and
+  explicit acceptance before payment, plain-language royalty disclosure,
+  price, shipping, tax, return path for unactivated kits, gift purchase.
+- Paid checkout generally: payment processing, tax collection, receipts,
+  refunds and chargebacks documented for royalty accounting, per-sale
+  ledger splitting developer and SunSiteVR shares.
+- Developer submission portal: upload signed bundles, automated checks,
+  human review queue with published criteria, written rejection and
+  resubmission, listing management, DLC and in-game purchase catalog.
+- Royalty reporting portal: quarterly statements, other-channel reporting,
+  audit document upload, payout identity and tax forms, payout history.
+- Age and content ratings on every listing, enforced at account level:
+  18+ and 21+ items gated, kids wing separated, Ed Tech catalog separated
+  when it launches. Current 18+ and 21+ labels become enforced gates, not
+  labels.
+- Publisher pages with verified identity, support contact, and product
+  history; ratings and reviews with moderation.
+- Trust surfaces: terms, privacy, accessibility, security, and status
+  links in the footer of every page; the current footer carries company
+  name, email, phone, and main site only.
+- Accessibility pass: screen reader, keyboard, contrast, captions,
+  plain-language summaries, email-only support route with no phone
+  requirement.
+
+**Sequencing.** Legal pages and the Developers page first, since they cost
+nothing and make every later claim checkable. Account system and age
+screen second, because checkout, submission, and royalty all bind to it.
+Checkout and ledger third. Submission and reporting portals fourth, before
+the first third-party developer is invited. Ed Tech surfaces last, with
+that launch.
