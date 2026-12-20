@@ -614,111 +614,89 @@ The plain-language summary shown at each step:
 > engineering the dev kit edition is prohibited. You keep ownership of
 > your game.
 
-### Age, minors, and civil rights compliance
+### Age requirement: dev kit is 18 and older
 
-The kit hardware is sold to anyone; no sale is refused on age. The legal
-act is activation: accepting the EULA and opening a developer account.
-Minors generally lack capacity to bind themselves by contract and may
-disaffirm, so the EULA is never accepted by a minor alone. The flow
-protects the minor, the parent, and SunSiteVR, and it does not lose the
-sale, because every path below ends in an activated kit or a return.
+The dev kit is made for adults. Developer accounts, kit purchase,
+activation, EULA acceptance, store submission, and payouts are 18 or older
+only. There is no minor tier, no guardian co-acceptance, and no supervised
+sub-profile in this program, by design and for the minor's own protection:
+a child who builds a game at 13 under an adult's account watches that adult
+hold the account, the registry entry, the payout identity, and the paper
+trail, and spends the years until 18 unable to legitimately register and
+defend their own IP in their own name while another human sits on the
+record. SunSiteVR will not build that trap. A developer's first product
+registers in their own name, under their own EULA acceptance, from day one.
 
 **SunSiteVR.com account required to purchase the dev kit, age screening
 tied to the account.** The dev kit is a developer product sold under a
 license, not ordinary merchandise, so checkout for the kit requires a
-SunSiteVR.com account; the rest of the store may keep guest checkout.
-Requiring the account before purchase is what makes the rest enforceable
-and auditable: the EULA acceptance, age tier, guardian link, kit serial
-number, signing key registry, royalty ledger, and payout identity all bind
-to one account of record from the first transaction, instead of being
-reconstructed after a guest sale. It also prevents the worst failure mode,
-an anonymous kit in a minor's hands with no adult ever presented the terms.
-Account creation is free, takes the same information checkout would take
-anyway, and the account requirement and its reason are stated on the
-product page before the buy button, so it reads as developer onboarding,
-the Xbox and Sony pattern, not as a surprise wall. Gift purchase is
-supported: the buyer account purchases, the recipient account activates,
-and the kit serial transfers to the activating account at first boot with
-the EULA accepted there. Resale or transfer of a kit re-registers the
-serial to the new account with fresh EULA acceptance; the prior account's
-products and royalty obligations remain with the prior account.
+SunSiteVR.com account verified 18 or older; the rest of the store may keep
+guest checkout. The account requirement, the 18-or-older requirement, and
+the reason are stated on the product page before the buy button, so it
+reads as developer onboarding, the Xbox and Sony pattern, not as a surprise
+wall. The EULA acceptance, age verification, kit serial number, signing
+key registry, royalty ledger, and payout identity all bind to one adult
+account of record from the first transaction. Gift purchase is supported
+for an adult recipient: the buyer account purchases, the recipient adult
+account activates, and the kit serial transfers to the activating account
+at first boot with the EULA accepted there. Resale or transfer re-registers
+the serial to the new adult account with fresh EULA acceptance; the prior
+account's products and royalty obligations remain with the prior account.
+A kit that cannot be activated because the holder is under 18 or declines
+the EULA is returnable unactivated for a refund, stated at checkout and
+first boot. Declining never bricks hardware beyond the unactivated state.
 
 **Neutral age screen at account creation and activation, before EULA
 acceptance.** Developer account creation and kit first boot begin with a
 neutral age screen: date of birth entry with no default, no pre-filled
-adult date, no encouragement to misstate age. The resulting age tier is
-stored on the account as a tier and verification date, not as retained
-identity documents, and is rechecked at activation, at first store
-submission, and at first payout, so an account created at 17 converts to
-adult re-acceptance at 18 and a misstated age surfaces at payout tax
-identity matching before money moves. The screen runs before personal information is collected
-beyond what age determination itself requires. Age verification data is
-used only to determine age, retained no longer than necessary, deleted
-promptly after, disclosed only to verification providers bound in writing
-to confidentiality and security, with clear notice and reasonable
-safeguards, following the FTC COPPA age-verification policy conditions.
+adult date, no encouragement to misstate age. Under-18 responses end the
+flow with a plain statement of the 18-or-older requirement and information
+about the future Ed Tech version. The screen runs before personal
+information is collected beyond what age determination itself requires.
+Age verification data is used only to determine age, retained no longer
+than necessary, deleted promptly after, disclosed only to verification
+providers bound in writing to confidentiality and security, with clear
+notice and reasonable safeguards, following the FTC COPPA age-verification
+policy conditions. The account stores the verification result and date,
+not retained identity documents. Verification is proportionate:
+attestation plus payment instrument and account records at purchase, with
+government ID requested only when payout, tax, dispute, or fraud review
+requires it, deleted after verification where law permits. Age is
+rechecked at activation, first store submission, and first payout, so a
+misstated age surfaces at payout tax identity matching before money moves.
+An account found to belong to a minor is suspended from publishing and
+payouts, products are held unlisted, and the kit is returnable; no royalty
+obligation is enforced against a minor.
 
-**Three tiers.**
-
-- **18 or older.** Accepts the EULA directly. Verification is
-  proportionate: attestation plus the payment instrument and account
-  records from purchase. Government ID is requested only when a dispute,
-  payout, tax, or fraud review requires it, and deleted after verification
-  where law permits.
-- **13 to 17.** A parent or legal guardian creates or links the account,
-  reviews the EULA with the minor, and co-accepts as the contracting
-  party, jointly responsible for royalty reporting and payment obligations.
-  The minor develops under a sub-profile; payouts go to the guardian
-  account. On turning 18, the developer re-accepts the EULA in their own
-  name, ratifying the account, products, and registry entries. This is the
-  Activision pattern: minors review terms with a parent or guardian who is
-  jointly and severally responsible.
-- **Under 13.** COPPA applies. No developer account, no personal
-  information collection, and no store submission in the child's name
-  without verifiable parental consent obtained through an FTC-recognized
-  method, with parental notice, review, and deletion rights. The practical
-  path is a parent account with the child as supervised sub-profile, or
-  offline local use of the kit with no account, no data collection, and no
-  publishing until a parent activates publishing. The kit is not marketed
-  as directed to children under 13. Royalty verification follows the
-  contracting party, and under 13 that party is never the child: there is
-  no royalty-bearing product in a child's name to verify, because there is
-  no account, no publishing, and no sale. If a parent activates publishing,
-  the parent account is the developer of record, the EULA, reporting,
-  audit access, tax identity, and payouts all run against the parent, and
-  royalty is verified against the parent's records exactly as for any
-  adult developer, with the child as supervised sub-profile only. If no
-  parent consents, the kit stays offline and local, nothing is published,
-  no revenue event exists, and no royalty is owed or collectible. A product
-  built offline under 13 and later published is published by the parent
-  account or, after the developer turns 13 and then 18, under the tier
-  rules above with re-acceptance, and royalty attaches from publication.
-
-**No lost sale, no liability trap.** A kit bought by or for a minor
-activates under the parent or guardian account; a gift purchase activates
-under the recipient's adult or guardian account; a kit that cannot be
-activated because no adult or guardian will accept the EULA is returnable
-unactivated for a refund. Declining the EULA never bricks hardware already
-paid for beyond the unactivated state, and the return path is stated at
-checkout and first boot.
+**Separate Ed Tech version for 18 and under, later.** A distinct education
+technology version will be launched separately for users 18 and under,
+designed for that audience from the start: school and guardian structures,
+COPPA and state children's privacy compliance, no commercial royalty
+publishing in a child's name, and IP protection that keeps a young
+creator's work theirs until they can register it themselves at 18. The Ed
+Tech version will carry games built from the dev kits, so adult developers
+build the catalog and young users learn and play inside a version made for
+them. It is a separate product with separate terms, not a tier of this
+program, and nothing in this document markets the dev kit to minors.
 
 **Civil rights and accessibility.** The program does not discriminate on
 the basis of race, color, religion, sex, national origin, disability, or
-any other protected characteristic, in kit sales, developer accounts,
-store review, certification, or royalty terms. Store review criteria are
-published, content and conduct based, and applied uniformly, with written
-rejection reasons and a resubmission and appeal path. The store, portal,
-kit launcher, and EULA are provided in accessible formats: screen-reader
-compatible text, plain-language summary, large-print and high-contrast
-options, keyboard and controller navigation, captions for video, and
-email-only communication as a disability accommodation with no telephone
-requirement. Age screening is applied to every account uniformly as a
-legal-capacity requirement, not as a proxy for any protected
+any other protected characteristic, in kit sales to adults, developer
+accounts, store review, certification, or royalty terms. The 18-or-older
+requirement is a legal-capacity requirement applied uniformly to every
+account, the same basis on which Sony requires a legal entity and Xbox
+requires an adult partner; it is not a proxy for any protected
 characteristic, and age data is never used for advertising, profiling, or
-sale. State age-verification and children's privacy laws vary and change;
-the flow is reviewed against current federal and state requirements by
-counsel before launch and at each material change. Nothing here is legal
-advice.
+sale. Store review criteria are published, content and conduct based, and
+applied uniformly, with written rejection reasons and a resubmission and
+appeal path. The store, portal, kit launcher, and EULA are provided in
+accessible formats: screen-reader compatible text, plain-language summary,
+large-print and high-contrast options, keyboard and controller navigation,
+captions for video, and email-only communication as a disability
+accommodation with no telephone requirement. State age-verification and
+children's privacy laws vary and change; the flow is reviewed against
+current federal and state requirements by counsel before launch and at
+each material change. Nothing here is legal advice.
 
 ## Roadmap with proof gates
 
