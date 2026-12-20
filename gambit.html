@@ -1,18 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gambit Vanguard in Polyglot Procedural Engine</title>
 <style>body{margin:0;background:#070b18;color:#e5e7eb;font-family:system-ui}header{padding:12px 16px 4px}h1{margin:0;font-size:26px}p{margin:4px 0;color:#a5b4fc}main{padding:8px 16px 16px}canvas{width:100%;max-width:980px;aspect-ratio:16/10;background:#0b1020;border:1px solid #334155;border-radius:14px;touch-action:none;display:block}button{font-size:15px;padding:9px 12px;margin:3px;border-radius:8px;border:1px solid #334155;background:#16213d;color:#e5e7eb;cursor:pointer}button:hover{background:#1d2b52}#status{font-size:17px;margin:8px 0;min-height:24px}#log{color:#93c5fd;white-space:pre-wrap;max-width:980px}.perk{border-color:#f59e0b}
-#touch-controls{display:none;max-width:980px;align-items:center;justify-content:space-between;gap:16px;margin:10px 0 36px;touch-action:none;user-select:none;-webkit-user-select:none}
-#stick{position:relative;width:148px;height:148px;flex:0 0 148px;border-radius:50%;border:2px solid #475569;background:radial-gradient(circle,#1e293b 0 34%,#0f172a 35% 100%);touch-action:none}
-#stick::before,#stick::after{content:"";position:absolute;background:#334155;left:50%;top:8px;bottom:8px;width:2px;transform:translateX(-50%)}
-#stick::after{left:8px;right:8px;top:50%;bottom:auto;width:auto;height:2px;transform:translateY(-50%)}
-#stick-knob{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;border:2px solid #93c5fd;background:#1d4ed8;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
-#stick-label{position:absolute;left:0;right:0;bottom:-24px;text-align:center;color:#a5b4fc;font-size:13px}
+#touch-controls{display:none;max-width:980px;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 36px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stick{position:relative;width:118px;height:118px;flex:0 1 118px;min-width:96px;border-radius:50%;border:2px solid #475569;background:radial-gradient(circle,#1e293b 0 34%,#0f172a 35% 100%);touch-action:none}
+.stick::before,.stick::after{content:"";position:absolute;background:#334155;left:50%;top:8px;bottom:8px;width:2px;transform:translateX(-50%)}
+.stick::after{left:8px;right:8px;top:50%;bottom:auto;width:auto;height:2px;transform:translateY(-50%)}
+.stick-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;border:2px solid #93c5fd;background:#1d4ed8;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.stick-label{position:absolute;left:0;right:0;bottom:-24px;text-align:center;color:#a5b4fc;font-size:13px}
+#aim-stick .stick-knob{background:#b45309;border-color:#fcd34d}
 #touch-buttons{display:flex;flex-direction:column;align-items:stretch;gap:10px}
-#touch-buttons button{min-width:118px;min-height:58px;font-size:18px;font-weight:700;touch-action:none}
+#touch-buttons button{min-width:92px;min-height:58px;font-size:18px;font-weight:700;touch-action:none}
 #fire{background:#7f1d1d;border-color:#ef4444}
 @media (pointer:coarse),(max-width:760px){#touch-controls{display:flex}main{padding:4px 10px 34px}
 header{padding:8px 10px 2px}h1{font-size:21px}header p{font-size:13px}button{font-size:13px;padding:7px 9px}
-#status{font-size:15px}main p{font-size:13px}}</style>  <script type="module" crossorigin src="./assets/gambit-6-QhQcFD.js"></script>
+#status{font-size:15px}main p{font-size:13px}}</style>  <script type="module" crossorigin src="./assets/gambit-aUYazGXs.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/index-BZ8JJbHm.js">
   <link rel="modulepreload" crossorigin href="./assets/loop-BNQCdI59.js">
@@ -24,9 +25,10 @@ header{padding:8px 10px 2px}h1{font-size:21px}header p{font-size:13px}button{fon
 <button id="restart" type="button">Restart match</button>
 <div id="status" role="status"></div><div id="perks"></div></header>
 <main><canvas id="game" width="980" height="612"></canvas>
-<p>Board: click your piece, then a highlighted square. Duel: WASD or arrows move, drag mouse or Q/E turn, click or Space fire, R reload. Touch: left stick walks and strafes, drag the arena to turn and aim, hold FIRE.</p>
+<p>Board: click your piece, then a highlighted square. Duel: WASD or arrows move, drag mouse or Q/E turn, click or Space fire, R reload. Touch: left WALK stick walks and strafes, right AIM stick turns and pitches the view, hold FIRE.</p>
 <div id="touch-controls" aria-label="Touch duel controls">
-<div id="stick" role="application" aria-label="Movement joystick: push up to walk forward, down to back up, left or right to strafe" data-x="0" data-y="0"><div id="stick-knob"></div><div id="stick-label">WALK</div></div>
+<div id="stick" class="stick" role="application" aria-label="Movement joystick: push up to walk forward, down to back up, left or right to strafe" data-x="0" data-y="0"><div id="stick-knob" class="stick-knob"></div><div class="stick-label">WALK</div></div>
+<div id="aim-stick" class="stick" role="application" aria-label="Aim joystick: push left or right to turn, up or down to pitch the view" data-x="0" data-y="0"><div id="aim-knob" class="stick-knob"></div><div class="stick-label">AIM</div></div>
 <div id="touch-buttons"><button id="fire" type="button">FIRE</button><button id="reload" type="button">Reload</button></div>
 </div>
 <div id="log"></div></main></body></html>
