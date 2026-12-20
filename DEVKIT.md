@@ -256,23 +256,45 @@ product per year. itch.io lets the developer choose the share, 10% by
 default, plus payment processing fees. Summarized from store terms at
 https://manalens.dev/blog/how-much-does-steam-take
 
-### A licensing fact that shapes the model
+### Two editions, two licenses
 
-Polyglot Procedural Engine is currently published under Apache License 2.0.
-That grant is irrevocable for versions already released: anyone may use those
-versions commercially with no royalty owed. The royalty program therefore
-cannot rest on the existing open-source grant. It rests on the things Apache
-does not grant:
+Polyglot Procedural ships in two editions under two licenses, by design:
 
-- the SunSiteVR and Polyglot trademarks and console certification mark,
-- the kit-bundled commercial license, support, and OS image updates,
-- future engine versions or modules released under the commercial license,
-- and store distribution through SunSiteVR.com under the store agreement.
+- **Normal edition.** The public engine, published under Apache License
+  2.0. Anyone may use it, including commercially, under Apache terms.
+- **Dev kit edition.** The edition bundled inside the SunSiteVR dev kit,
+  governed by a separate EULA (end user license agreement), not Apache.
+  The EULA is the commercial instrument: it covers the kit OS image,
+  console certification, the SunSiteVR and Polyglot trademarks, support and
+  updates, the royalty terms in this document, and distribution through
+  SunSiteVR.com under the store agreement.
 
-This is the standard dual-license structure. It must be stated plainly in the
-developer agreement so no developer is surprised, and the agreement needs
-legal review before the first kit is sold with it. Nothing in this document
-is legal advice.
+A developer who builds and ships through the kit and the store does so
+under the EULA. The Apache edition remains available outside the kit
+program, and the EULA must state the boundary plainly so no developer is
+surprised about which license governs which edition. The EULA needs legal
+review before the first kit is sold with it. Nothing in this document is
+legal advice.
+
+### Dev kit EULA outline
+
+The EULA, drafted for legal review, covers at minimum:
+
+- license grant for the dev kit edition software on the kit hardware,
+- royalty terms: store split on SunSiteVR.com sales with engine royalty
+  included, engine royalty rate and threshold on other channels,
+- reporting and audit: quarterly statements for other-channel sales,
+  per-sale ledger for store sales,
+- certification and trademark use: console certification mark, listing
+  requirements, no implied endorsement beyond certification,
+- developer ownership of their game, tools, and content; SunSiteVR claims
+  no ownership of developer work,
+- distribution rights: non-exclusive license to distribute listed products
+  through SunSiteVR.com,
+- updates, support scope, and end of support for a kit generation,
+- termination: effect on listed products, accrued royalties, and sell-off
+  period,
+- warranty disclaimer, liability limits, governing law, and dispute route.
 
 ### Options
 
