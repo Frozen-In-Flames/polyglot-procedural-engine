@@ -294,7 +294,24 @@ The EULA, drafted for legal review, covers at minimum:
 - updates, support scope, and end of support for a kit generation,
 - termination: effect on listed products, accrued royalties, and sell-off
   period,
-- warranty disclaimer, liability limits, governing law, and dispute route.
+- warranty disclaimer, liability limits, governing law, and dispute route,
+- no reverse engineering of the dev kit edition: no decompiling,
+  disassembling, or circumventing the kit software, signing, certification,
+  or royalty accounting mechanisms, except where applicable law expressly
+  permits it despite a contractual restriction,
+- anti-circumvention of royalty: the royalty obligation attaches to the
+  product developed under the EULA, not to the channel it is sold through.
+  Porting, exporting, rebuilding, or re-releasing a kit-developed product
+  on another store or platform, including Steam or any other distribution
+  channel, does not extinguish the obligation. Other-channel sales are
+  royalty-bearing at the EULA rate above the threshold, reported quarterly,
+  whether or not the product is also listed on SunSiteVR.com. Using the
+  Apache normal edition to re-create a kit-developed product for the purpose
+  of avoiding the EULA royalty is a breach of the EULA; genuinely
+  independent development outside the kit program, with no use of the dev
+  kit edition, certification, or store, remains under Apache terms alone.
+  Remedies include audit rights, back royalties with interest, and
+  termination of certification and store listing for material breach.
 
 ### Options
 
