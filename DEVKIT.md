@@ -508,6 +508,28 @@ announced.
 process, certification mark program for games shipped elsewhere.
 Gate: first quarterly report cycle completed with a real developer.
 
+## Inventor agreement: Master Service Agreement term sheet
+
+The program runs under a Master Service Agreement between Aries Drake
+Hilton as Inventor and SunSiteVR LLC as seller of record. Term sheet:
+MSA-TERM-SHEET.md in this repository, drafted December 19, 2026 for legal
+review. Nothing is signed yet.
+
+Core terms: the Inventor retains ownership of Polyglot Procedural Engine
+and licenses commercialization of the dev kit program to the Company. The
+Inventor receives at least 20% of program Profit, a floor not a ceiling,
+across every revenue line: kit hardware, the Company store royalty share,
+other-channel engine royalty, non-game seats and services, and government
+contracts using the engine, kit, or derivatives, regular users and
+government alike. Profit is defined precisely in the term sheet as gross
+receipts minus an exhaustive list of direct costs, with no undefined
+overhead loading. Quarterly statements, payment 45 days after quarter
+close, Inventor audit rights, a royalty tail on products and contracts
+created during the term, no assignment or change of control without
+consent and written assumption, email-only communication, Texas governing
+law. Worked examples for a kit sale, a store sale, an other-channel
+royalty, and a hypothetical government contract are in the term sheet.
+
 ## Open decisions for Aries
 
 1. Working names: SunSiteVR Polyglot Dev Kit and Dev Kit Pro, or another
