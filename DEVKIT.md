@@ -270,25 +270,45 @@ product per year. itch.io lets the developer choose the share, 10% by
 default, plus payment processing fees. Summarized from store terms at
 https://manalens.dev/blog/how-much-does-steam-take
 
-### Two editions, two licenses
+### Three editions, three licenses
 
-Polyglot Procedural ships in two editions under two licenses, by design:
+Polyglot Procedural ships in three editions under three licenses, by
+design, separated by age and purpose:
 
-- **Normal edition.** The public engine, published under Apache License
-  2.0. Anyone may use it, including commercially, under Apache terms.
+| Edition | Who | License | Commercial use |
+|---|---|---|---|
+| Apache edition | Anyone | Apache License 2.0, public repo | Positioned for non-commercial and research use; Apache itself permits commercial use royalty free, with no kit, store, certification, or support |
+| Dev kit edition | Adults 18 and older | Separate EULA with the kit hardware | Commercial by design: royalty, audit, certification, store distribution, support |
+| Ed Tech edition | Under 18, elementary through high school | Education license and data privacy agreement | No commercial publishing; student IP owned by the student |
+
+- **Apache edition.** The public engine, published under Apache License
+  2.0 and positioned for non-commercial and research usage. Apache as a
+  license permits commercial use and grants already made under it are
+  irrevocable, and the program does not claim otherwise. What Apache use
+  does not include is the commercial instrument: no dev kit hardware or OS
+  image, no SunSiteVR.com store distribution, no certification mark, no
+  signing registry, no support or updates channel, no trademark rights.
 - **Dev kit edition.** The edition bundled inside the SunSiteVR dev kit,
-  governed by a separate EULA (end user license agreement), not Apache.
-  The EULA is the commercial instrument: it covers the kit OS image,
-  console certification, the SunSiteVR and Polyglot trademarks, support and
-  updates, the royalty terms in this document, and distribution through
+  governed by a separate EULA, not Apache. The EULA is the commercial
+  instrument: kit OS image, console certification, SunSiteVR and Polyglot
+  trademarks, support and updates, royalty terms, and distribution through
   SunSiteVR.com under the store agreement.
+- **Ed Tech edition.** The education version under its own education
+  license and data privacy agreement, built for district and department
+  sign-off under FERPA, COPPA, PPRA, Section 508, and state student
+  privacy law, with no royalty machinery and student IP owned by the
+  student.
 
-A developer who builds and ships through the kit and the store does so
-under the EULA. The Apache edition remains available outside the kit
-program, and the EULA must state the boundary plainly so no developer is
-surprised about which license governs which edition. The EULA needs legal
-review before the first kit is sold with it. Nothing in this document is
-legal advice.
+So yes: a developer who wants to go commercial through SunSiteVR switches
+to the dev kit edition and accepts its EULA, and royalty attaches to
+products built under that edition. A product genuinely built independently
+under Apache alone owes no royalty. That honest boundary is what keeps the
+EULA a chosen commercial agreement instead of a claim on the open source,
+and it is stated plainly so no developer is surprised about which license
+governs which edition. Future engine versions may be dual licensed at the
+Inventor's direction; code already released under Apache stays Apache. The
+EULA and the education license need legal review before first sale.
+Nothing in this document is legal advice.
 
 ### Dev kit EULA outline
 
