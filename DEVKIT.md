@@ -296,7 +296,11 @@ The EULA, drafted for legal review, covers at minimum:
 
 - license grant for the dev kit edition software on the kit hardware,
 - royalty terms: store split on SunSiteVR.com sales with engine royalty
-  included, engine royalty rate and threshold on other channels,
+  included, engine royalty rate and threshold on other channels, applied
+  to all product revenue as comprehensively defined in this document,
+  including downloadable content, season and battle passes, in-game
+  purchases, virtual currency, subscriptions, advertising, crowdfunding,
+  bundles, and licensing revenue,
 - reporting and audit: quarterly statements for other-channel sales,
   per-sale ledger for store sales,
 - certification and trademark use: console certification mark, listing
@@ -407,6 +411,51 @@ a hit game built on the kit. Rejected as the primary model.
    non-game commercial use above $200K annual revenue: seat license, price
    to be set under the Unity and Unreal seat references ($210 per month and
    $1,850 per year respectively). Games never pay seats.
+
+### Royalty base: all product revenue, comprehensively defined
+
+Following Xbox and Sony practice, the store split and the engine royalty
+apply to all revenue a product generates, not only the base game sale.
+"Product revenue" in the EULA means every amount received or receivable in
+connection with an EULA product, on every channel, without limitation:
+
+- base game, tool, or app sales, at any price point, including early
+  access, founder editions, deluxe and ultimate editions, and re-releases,
+- downloadable content of every kind: expansions, story and map packs,
+  character, vehicle, weapon, and level packs, season passes, battle
+  passes, and any paid update or add-on,
+- in-game and in-app purchases of every kind: cosmetics, skins, emotes,
+  characters, items, consumables, boosts, unlocks, loot boxes and other
+  randomized purchases where lawful, and virtual currency in every form,
+  including currency bought with real money and later spent in game,
+  counted at purchase,
+- subscriptions and memberships tied to the product, including premium
+  tiers, VIP programs, and recurring content subscriptions,
+- advertising revenue generated in or by the product, including rewarded
+  ads and sponsorship placements inside the product,
+- crowdfunding and preorder revenue for the product, including backer
+  tiers, stretch-goal content, and founder packs,
+- bundles and compilation sales, allocated to the product by its share of
+  bundle value,
+- licensing revenue: publisher advances and royalties, platform exclusivity
+  payments, subscription-service inclusion fees (catalog and game-pass
+  style deals), and porting or distribution deals for the product,
+- merchandise and media revenue directly exploiting the product where sold
+  through or bundled with the product or the store, as the EULA schedules,
+- tips, donations, and pay-what-you-want amounts received through the
+  product or its store listing,
+- any successor monetization model, in whatever form, that generates
+  revenue from the product, its content, or its player base.
+
+The only exclusions are sales tax and value-added tax collected for
+remittance, and amounts actually refunded or charged back. The
+$100,000 other-channel threshold is measured on total product revenue as
+defined here, across all channels and all revenue types combined, so a
+free base game monetized through battle passes and in-game purchases
+crosses the threshold on that revenue exactly as a paid game does. Store
+sales of downloadable content, passes, currency, and subscriptions through
+SunSiteVR.com carry the same 85/15 split as the base game. Quarterly
+reporting breaks revenue out by type and channel in the ledger format.
 
 Developer keeps ownership of their game, code, and content in all options.
 The license is a distribution and royalty agreement, not an assignment.
@@ -527,7 +576,10 @@ The plain-language summary shown at each step:
 > edition is not. It is licensed under the SunSiteVR dev kit EULA. Games
 > you develop under that EULA owe SunSiteVR a royalty share on sales
 > through SunSiteVR.com and an engine royalty on sales through any other
-> channel, including Steam, above the threshold in the EULA. Moving your
+> channel, including Steam, above the threshold in the EULA. That covers
+> all product revenue: the game, downloadable content, season and battle
+> passes, in-game purchases, virtual currency, subscriptions, and every
+> other way the product earns money. Moving your
 > game to another store does not remove that obligation. Reverse
 > engineering the dev kit edition is prohibited. You keep ownership of
 > your game.
