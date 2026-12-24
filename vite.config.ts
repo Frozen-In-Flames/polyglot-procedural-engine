@@ -35,6 +35,7 @@ export default defineConfig({
         blocks: 'demo/blocks.html',
         gambit: 'demo/gambit.html',
         anim: 'demo/anim.html',
+        surfaces: 'demo/surfaces.html',
       },
     },
   },

@@ -1,28 +1,72 @@
-# Polyglot Procedural Engine
+# Polyglot Procedural Runtime
 
-**PPE** - a personal procedural VR/AR/MR/XR engine. Zero asset files: every visual
-and sound is generated in code at runtime. The math builds the world; there is
-zero asset dependence.
+A deterministic, zero-asset world engine for games, tools, and media. Every
+visual and sound is generated in code at runtime. The math builds the world;
+there is zero asset dependence. XR is one session type, not the identity:
+desktop, WebXR, mobile, and headless sessions run the same world semantics.
 
-> **Why the name:** this project was formerly called "XR Engine." It was renamed
-> to Polyglot Procedural Engine to match its unique value proposition: a
-> polyglot core (TypeScript, C++, Python, C#, Swift, Kotlin) where every visual
-> and sound is procedural, with zero asset files.
+> **Why the name:** this project was formerly called "XR Engine," then
+> Polyglot Procedural Engine. The release trail outgrew the XR label: Genre
+> Blocks and code generation, Gambit Vanguard, Synesthesia horror, anatomical
+> rig-to-mesh posing, Director mode takes, Spatial Web Desktop, sensor and
+> biosignal ingestion, and city, dungeon, NPC, and climate systems form a
+> procedural runtime with WebXR hooks. The repository name is unchanged.
+
+## Canonical world contract
+
+A world travels as one portable unit, `polyglot-world/1`: seed + parameter
+sheet + op log + session type. It is the asset replacement. Same seed, sheet,
+and op log reproduce the same world state, proven by deterministic state hash
+in `test/contract.test.ts`: Director takes and Gambit Vanguard matches save,
+reload, and replay to the identical hash, and session type never changes
+world semantics. See [CONTRACT.md](CONTRACT.md).
+
+## Stability surface
+
+The golden path must stay green every release; a red golden path blocks
+release regardless of new demo work. Run it with `npm run test:golden`.
+
+- Math core: SDF, solvers, seeded determinism.
+- Fixed timestep simulation and deterministic input replay.
+- Procedural audio bus.
+- One playable template: Gambit Vanguard, on the canonical contract.
+
+Everything outside the golden path is experimental and labeled as such below.
 
 ## Live demonstrations
 
 All demonstrations run in the browser; no installation is required.
+Surface index: [Stable / Templates / Experimental](https://frozen-in-flames.github.io/polyglot-procedural-engine/surfaces.html).
+
+### Stable surface
+
+The golden path surfaces, exercised by `npm run test:golden` on every release:
+math core, fixed timestep, procedural audio, and the Gambit Vanguard template
+on the canonical contract. Director mode takes are the second contract
+surface. Live entry points: [Gambit Vanguard](https://frozen-in-flames.github.io/polyglot-procedural-engine/gambit.html),
+[Director mode](https://frozen-in-flames.github.io/polyglot-procedural-engine/director.html),
+[Engine overview](https://frozen-in-flames.github.io/polyglot-procedural-engine/).
+
+### Templates
+
+Playable templates on, or moving onto, the canonical world contract.
 
 - [Integrated world](https://frozen-in-flames.github.io/polyglot-procedural-engine/integrated.html): v3.6-v3.21 systems operating in one playable 3D district. Inverse-rendered BSP geometry, city, dungeon, NPC behavior and navigation, climate, quest and economy, physics, generated character cast, voice and dialogue, adaptive music, accessibility, optimization, exports, and publishing share one world state (v3.36.0).
+- [Genre Blocks](https://frozen-in-flames.github.io/polyglot-procedural-engine/blocks.html): drag-and-drop game-function blocks across genres, whole-game presets, wire validation, generated code (v3.37.0).
+- [Gambit Vanguard](https://frozen-in-flames.github.io/polyglot-procedural-engine/gambit.html): tactical chess where captures drop into first-person arena duels, piece weapons, perk picks, three-chapter Grandmaster campaign, VariTheory theme in D natural minor at 100 BPM performed live. Built from the tactics system and a Genre Blocks graph executed at runtime (v3.38.0).
+- [Director mode](https://frozen-in-flames.github.io/polyglot-procedural-engine/director.html): real-time virtual production (v3.4.0). Record a performance of the living world as a take (the seed plus a track sheet of camera, light, emission, action, and cue events), replay it exactly, and punch in live during playback to re-perform one channel over the script.
+
+### Experimental
+
+Everything below is experimental: live, playable, and outside the golden
+path until extracted as a documented template with contract integration.
+
 - [Engine overview](https://frozen-in-flames.github.io/polyglot-procedural-engine/): the demonstration index and entry point.
 - [Sensor ingestion](https://frozen-in-flames.github.io/polyglot-procedural-engine/sensors.html): ARKit LiDAR mesh, PLY, OBJ, and WebXR depth normalized to metric semantic points, dataset records, and gamification hooks (v3.36.0).
 - [EEG and EMG ingestion](https://frozen-in-flames.github.io/polyglot-procedural-engine/biosignals.html): microvolt EEG band power and EMG features, CSV import, dataset records, and game control signals (v3.36.0).
 - [Polyglot Synesthesia Horror](https://frozen-in-flames.github.io/polyglot-procedural-engine/synesthesia.html): sound reveals color, a blind monster hunts by the same sound, zero assets, playable in the browser (v3.36.0).
-- [Genre Blocks](https://frozen-in-flames.github.io/polyglot-procedural-engine/blocks.html): drag-and-drop game-function blocks across genres, whole-game presets, wire validation, generated code (v3.37.0).
-- [Gambit Vanguard](https://frozen-in-flames.github.io/polyglot-procedural-engine/gambit.html): tactical chess where captures drop into first-person arena duels, piece weapons, perk picks, three-chapter Grandmaster campaign, VariTheory theme in D natural minor at 100 BPM performed live. Built from the tactics system and a Genre Blocks graph executed at runtime (v3.38.0).
 - [Direct Mesh Control](https://frozen-in-flames.github.io/polyglot-procedural-engine/anim.html): Rig To Mesh by anatomy. A 19-joint anatomical skeleton generates its own skinned mesh (594 vertices, skin weights from bone distance, zero asset files); click and drag any joint to pose it under FABRIK IK, bone-length, and joint range-of-motion limits, grab the mesh surface with a falloff brush, and pose with the G/R/S hotkey grammar (X/Y/Z axis lock, Shift precision, Esc cancel, Ctrl+Z undo, K keyframes, Space walk cycle) (v3.39.0).
 - [Living world](https://frozen-in-flames.github.io/polyglot-procedural-engine/living.html): a playable procedural environment generated at runtime.
-- [Director mode](https://frozen-in-flames.github.io/polyglot-procedural-engine/director.html): real-time virtual production (v3.4.0). Record a performance of the living world as a take (the seed plus a track sheet of camera, light, emission, action, and cue events), replay it exactly, and punch in live during playback to re-perform one channel over the script.
 - [Spatial Web Desktop](https://frozen-in-flames.github.io/polyglot-procedural-engine/desktop.html): a desktop arrangement of five panels as rounded-box SDF geometry in the raymarcher (v3.5.1), each showing live procedural content (a console of real engine state, a folder tree drawn as geometry, a paint surface holding emission strokes, generated text, a motion field), with 3D picking, focus, drag, collapse, seed-plus-sheet replay, and framing that fits the whole arrangement to the viewport (an arc on wide windows, a stack on portrait ones). A demo scene, not an operating system.
 - [Import](https://frozen-in-flames.github.io/polyglot-procedural-engine/import.html): GeoJSON city data and OBJ/glTF models converted into the engine's procedural representation.
 - [DeadRamp Building](https://frozen-in-flames.github.io/polyglot-procedural-engine/deadramp.html): one build record from the DeadRamp Base catalog, converted by the same city converter and regenerated as a procedural district.
