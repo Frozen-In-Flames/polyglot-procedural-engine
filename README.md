@@ -17,9 +17,11 @@ desktop, WebXR, mobile, and headless sessions run the same world semantics.
 A world travels as one portable unit, `polyglot-world/1`: seed + parameter
 sheet + op log + session type. It is the asset replacement. Same seed, sheet,
 and op log reproduce the same world state, proven by deterministic state hash
-in `test/contract.test.ts`: Director takes and Gambit Vanguard matches save,
-reload, and replay to the identical hash, and session type never changes
-world semantics. See [CONTRACT.md](CONTRACT.md).
+in `test/contract.test.ts` and `test/contract-integrated.test.ts`: Director
+takes, Gambit Vanguard matches, and the full Integrated World save, reload,
+and replay to the identical hash, contract files replay from a path with
+exact hash verification, session recordings seal and verify headless, and
+session type never changes world semantics. See [CONTRACT.md](CONTRACT.md).
 
 ## Stability surface
 
@@ -29,7 +31,8 @@ release regardless of new demo work. Run it with `npm run test:golden`.
 - Math core: SDF, solvers, seeded determinism.
 - Fixed timestep simulation and deterministic input replay.
 - Procedural audio bus.
-- One playable template: Gambit Vanguard, on the canonical contract.
+- Playable templates on the canonical contract: Gambit Vanguard and the
+  Integrated World, plus contract file replay and session recording.
 
 Everything outside the golden path is experimental and labeled as such below.
 
@@ -42,8 +45,8 @@ Surface index: [Stable / Templates / Experimental](https://frozen-in-flames.gith
 
 The golden path surfaces, exercised by `npm run test:golden` on every release:
 math core, fixed timestep, procedural audio, and the Gambit Vanguard template
-on the canonical contract. Director mode takes are the second contract
-surface. Live entry points: [Gambit Vanguard](https://frozen-in-flames.github.io/polyglot-procedural-engine/gambit.html),
+on the canonical contract. Director mode takes and the Integrated World
+are contract surfaces with round-trip and replay hash tests. Live entry points: [Gambit Vanguard](https://frozen-in-flames.github.io/polyglot-procedural-engine/gambit.html),
 [Director mode](https://frozen-in-flames.github.io/polyglot-procedural-engine/director.html),
 [Engine overview](https://frozen-in-flames.github.io/polyglot-procedural-engine/).
 

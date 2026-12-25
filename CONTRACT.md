@@ -44,17 +44,42 @@ the only portable unit and the asset replacement.
   capture duel settled by recorded fixed-step inputs, replays from seed
   and op log to the identical state hash.
 
+- **Integrated World** (`src/contract/integrated.ts`, v3.41.0): the full
+  scene constructs and runs from the contract document. City, dungeon,
+  NPCs, climate, quest/economy, physics, voice, adaptive music, and
+  character cast derive deterministically from the seed; every runtime
+  mutation enters through ops (`integrated.step`, `integrated.interact`,
+  `integrated.set-danger`, `integrated.toggle-drive`, `integrated.camera`,
+  `integrated.pose`). Derived NPC decisions and music-bar changes are
+  written back as verification ops (`integrated.npc-decisions`,
+  `integrated.music-bar`) and asserted during replay, so the op log is
+  the single source of truth. Round trip and fixed-step replay reproduce
+  the identical state hash (`test/contract-integrated.test.ts`).
+- **Contract files** (`src/contract/file.ts`, v3.41.0): save, load, and
+  replay from a file path, the removable-media path the dev-kit hardware
+  qualification checklist uses. Atomic save, canonical bytes, exact
+  state-hash verification, and named errors: missing file, malformed
+  JSON, invalid contract, hash mismatch.
+- **Session recordings** (`src/contract/session.ts`, v3.41.0):
+  `polyglot-session/1` seals the contract document, the fixed-step input
+  stream (pose and buttons for WebXR frames), and the final state hash.
+  Headless replay verifies the sealed hash exactly. On device, the same
+  recorder is fed from the XR frame loop.
+
 ## Stability surface
 
 Golden path, green every release or the release blocks:
 `npm run test:golden` (math core, fixed timestep, procedural audio,
-Gambit template, Director takes, contract).
+Gambit template, Director takes, contract, Integrated World contract).
+The runner emits checklist metrics as one `GOLDEN_METRICS` JSON line:
+pass count, fail count, wall time, and Gambit duel frame time
+(mean and p95 per fixed step, headless).
 
 ## Not yet proven
 
-- Integrated world on the contract (next template migration).
 - Real headset session: WebXR is a session backend against the same seed
-  and sheet; frame time, input latency, comfort, and replay parity on a
-  physical Quest remain unproven until a hardware session is recorded.
+  and sheet; recording and replay are proven headless, but frame time,
+  input latency, comfort, and replay parity on a physical Quest remain
+  unproven until a hardware session is recorded.
 - Native Swift and Kotlin providers stay stubs until the browser path is
   measured.

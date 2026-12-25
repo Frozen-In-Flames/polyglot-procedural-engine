@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.41.0] - 2026-12-24
+
+### Added
+- Integrated World full migration onto the canonical world contract
+  `polyglot-world/1` (`src/contract/integrated.ts`). The scene constructs
+  and runs entirely from seed + parameter sheet + op log + session type.
+  City, dungeon, NPCs, climate, quest/economy, physics, voice, adaptive
+  music, and character cast derive deterministically from the seed; every
+  runtime mutation enters through ops (step, interact, set-danger,
+  toggle-drive, camera, pose). Derived NPC decisions and music-bar
+  changes are written back as verification ops and asserted on replay.
+  Round-trip and fixed-step replay tests reproduce the identical state
+  hash; session type never changes world semantics.
+- Contract file load/save/replay from a file path
+  (`src/contract/file.ts`), the removable-media path the dev-kit
+  hardware qualification checklist uses: atomic save, canonical bytes,
+  exact state-hash verification, named errors (missing, malformed JSON,
+  invalid contract, hash mismatch).
+- Deterministic session recording and replay (`src/contract/session.ts`,
+  format `polyglot-session/1`): contract document plus fixed-step input
+  stream with WebXR pose and buttons, sealed with the final state hash,
+  verified headless. Real Quest hardware session remains unproven.
+- Golden-path runner emits qualification-checklist metrics
+  (`GOLDEN_METRICS` JSON: pass count, fail count, wall time, Gambit duel
+  frame time mean/p95) and now covers the Integrated World contract
+  surface. Golden path 108/108; full suite 986 pass, 1 skipped, 0 fail.
+
 ## [3.39.0] - 2026-12-20
 
 ### Added
