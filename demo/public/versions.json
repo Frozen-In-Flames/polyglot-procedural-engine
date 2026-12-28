@@ -1,0 +1,769 @@
+{
+ "generated": "2026-12-28T09:32:04.806Z",
+ "head": "58fc883",
+ "count": 76,
+ "versions": [
+  {
+   "version": "v3.41.0+main",
+   "tag": "latest",
+   "date": "2026-12-28",
+   "subject": "Quality baselines: RK3588 ARM64 floor, Ryzen mini-PC headroom, auto tiers, governor, bench proof",
+   "commit": "58fc883",
+   "buildable": true,
+   "demo": "./index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/main"
+  },
+  {
+   "version": "v3.38.1",
+   "tag": "v3.38.1",
+   "date": "2026-12-20",
+   "subject": "v3.38.1 Gambit mobile joystick walking, piece colors by side",
+   "commit": "b8ab1b6",
+   "buildable": true,
+   "demo": "./versions/v3.38.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.38.1"
+  },
+  {
+   "version": "v3.38.0",
+   "tag": "v3.38.0",
+   "date": "2026-12-19",
+   "subject": "v3.38.0 Gambit Vanguard inside Polyglot",
+   "commit": "ae3c856",
+   "buildable": true,
+   "demo": "./versions/v3.38.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.38.0"
+  },
+  {
+   "version": "v3.37.0",
+   "tag": "v3.37.0",
+   "date": "2026-12-19",
+   "subject": "v3.37.0 tactics board, capture duel, Genre Blocks runtime",
+   "commit": "1239388",
+   "buildable": true,
+   "demo": "./versions/v3.37.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.37.0"
+  },
+  {
+   "version": "v3.36.0",
+   "tag": "v3.36.0",
+   "date": "2026-12-16",
+   "subject": "v3.36.0 Genre Blocks",
+   "commit": "06ea36d",
+   "buildable": true,
+   "demo": "./versions/v3.36.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.36.0"
+  },
+  {
+   "version": "v3.35.0",
+   "tag": "v3.35.0",
+   "date": "2026-12-15",
+   "subject": "v3.35.0 Polyglot Synesthesia Horror",
+   "commit": "3894a39",
+   "buildable": true,
+   "demo": "./versions/v3.35.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.35.0"
+  },
+  {
+   "version": "v3.34.0",
+   "tag": "v3.34.0",
+   "date": "2026-12-15",
+   "subject": "v3.35.0 Polyglot Synesthesia Horror",
+   "commit": "3894a39",
+   "buildable": true,
+   "demo": "./versions/v3.34.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.34.0"
+  },
+  {
+   "version": "v3.33.0",
+   "tag": "v3.33.0",
+   "date": "2026-12-14",
+   "subject": "v3.33.0 device sensor ingestion",
+   "commit": "8ef6dbd",
+   "buildable": true,
+   "demo": "./versions/v3.33.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.33.0"
+  },
+  {
+   "version": "v3.32.1",
+   "tag": "v3.32.1",
+   "date": "2026-12-14",
+   "subject": "v3.32.1 integrated world menu toggle",
+   "commit": "2eb288f",
+   "buildable": true,
+   "demo": "./versions/v3.32.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.32.1"
+  },
+  {
+   "version": "v3.32.0",
+   "tag": "v3.32.0",
+   "date": "2026-12-14",
+   "subject": "v3.32.0 replay and spectator system",
+   "commit": "ead4656",
+   "buildable": true,
+   "demo": "./versions/v3.32.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.32.0"
+  },
+  {
+   "version": "v3.31.0",
+   "tag": "v3.31.0",
+   "date": "2026-12-14",
+   "subject": "v3.31.0 mod package format with permission sandbox",
+   "commit": "f1c871d",
+   "buildable": true,
+   "demo": "./versions/v3.31.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.31.0"
+  },
+  {
+   "version": "v3.30.0",
+   "tag": "v3.30.0",
+   "date": "2026-12-14",
+   "subject": "v3.30.0 save-game cloud sync format",
+   "commit": "d4c98d5",
+   "buildable": true,
+   "demo": "./versions/v3.30.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.30.0"
+  },
+  {
+   "version": "v3.29.0",
+   "tag": "v3.29.0",
+   "date": "2026-12-14",
+   "subject": "v3.29.0 deterministic particle and weather buffers",
+   "commit": "5da001d",
+   "buildable": true,
+   "demo": "./versions/v3.29.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.29.0"
+  },
+  {
+   "version": "v3.28.0",
+   "tag": "v3.28.0",
+   "date": "2026-12-14",
+   "subject": "v3.28.0 district economy simulation with trade routes",
+   "commit": "4480ea6",
+   "buildable": true,
+   "demo": "./versions/v3.28.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.28.0"
+  },
+  {
+   "version": "v3.27.0",
+   "tag": "v3.27.0",
+   "date": "2026-12-14",
+   "subject": "v3.27.0 dialogue generation from cast faction climate state",
+   "commit": "76a8383",
+   "buildable": true,
+   "demo": "./versions/v3.27.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.27.0"
+  },
+  {
+   "version": "v3.26.0",
+   "tag": "v3.26.0",
+   "date": "2026-12-14",
+   "subject": "v3.26.0 dungeon to city world graph with portals",
+   "commit": "940ae3f",
+   "buildable": true,
+   "demo": "./versions/v3.26.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.26.0"
+  },
+  {
+   "version": "v3.25.0",
+   "tag": "v3.25.0",
+   "date": "2026-12-14",
+   "subject": "v3.25.0 vehicle and mount handling profiles",
+   "commit": "45271a8",
+   "buildable": true,
+   "demo": "./versions/v3.25.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.25.0"
+  },
+  {
+   "version": "v3.24.0",
+   "tag": "v3.24.0",
+   "date": "2026-12-14",
+   "subject": "v3.24.0 quest generation from integrated world state",
+   "commit": "d219c1d",
+   "buildable": true,
+   "demo": "./versions/v3.24.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.24.0"
+  },
+  {
+   "version": "v3.23.0",
+   "tag": "v3.23.0",
+   "date": "2026-12-14",
+   "subject": "v3.23.0 procedural character generator integrated into playable cast",
+   "commit": "815507d",
+   "buildable": true,
+   "demo": "./versions/v3.23.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.23.0"
+  },
+  {
+   "version": "v3.22.0",
+   "tag": "v3.22.0",
+   "date": "2026-12-13",
+   "subject": "Proof: integrated world 3D gameplay video and measured state",
+   "commit": "b9f5e66",
+   "buildable": true,
+   "demo": "./versions/v3.22.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.22.0"
+  },
+  {
+   "version": "v3.21.0",
+   "tag": "v3.21.0",
+   "date": "2026-12-13",
+   "subject": "v3.21.0 batch: behavior trees, climate, city districts, adaptive music, accessibility",
+   "commit": "e1c030b",
+   "buildable": true,
+   "demo": "./versions/v3.21.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.21.0"
+  },
+  {
+   "version": "v3.20.0",
+   "tag": "v3.20.0",
+   "date": "2026-12-13",
+   "subject": "v3.20.0 NPC recursive self-improvement: bounded mutations, sandbox promotion gate, template variants",
+   "commit": "55f7ce0",
+   "buildable": true,
+   "demo": "./versions/v3.20.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.20.0"
+  },
+  {
+   "version": "v3.19.0",
+   "tag": "v3.19.0",
+   "date": "2026-12-13",
+   "subject": "v3.19.0 live world-quality optimization: generated-world traversal, frame work, visual balance",
+   "commit": "b50c236",
+   "buildable": true,
+   "demo": "./versions/v3.19.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.19.0"
+  },
+  {
+   "version": "v3.18.0",
+   "tag": "v3.18.0",
+   "date": "2026-12-13",
+   "subject": "v3.18.0 quantum-inspired optimization: AQL energy landscape, Bayesian search path, optimum flags for world parameters",
+   "commit": "33c5547",
+   "buildable": true,
+   "demo": "./versions/v3.18.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.18.0"
+  },
+  {
+   "version": "v3.17.1",
+   "tag": "v3.17.1",
+   "date": "2026-12-13",
+   "subject": "v3.17.1 Meta XR Simulator proof fixes measured on Azure: /MD + advapi32 link, ActiveRuntime registry, poll READY, WARP swapchain blocker documented",
+   "commit": "6952233",
+   "buildable": true,
+   "demo": "./versions/v3.17.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.17.1"
+  },
+  {
+   "version": "v3.17.0",
+   "tag": "v3.17.0",
+   "date": "2026-12-13",
+   "subject": "v3.17.0 rendering ceiling, AAA systems, matchmaking, store packaging, signed APK",
+   "commit": "c5e738c",
+   "buildable": true,
+   "demo": "./versions/v3.17.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.17.0"
+  },
+  {
+   "version": "v3.16.0",
+   "tag": "v3.16.0",
+   "date": "2026-12-13",
+   "subject": "v3.16.0 top-50 game company audit: legal routes, exporters, clean-room live-ops",
+   "commit": "d5a9c14",
+   "buildable": true,
+   "demo": "./versions/v3.16.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.16.0"
+  },
+  {
+   "version": "v3.15.0",
+   "tag": "v3.15.0",
+   "date": "2026-12-13",
+   "subject": "v3.15.0 Studio editor, material graph, WebGPU path, paste-code signaling, Quest shell, genre exports",
+   "commit": "37f0e29",
+   "buildable": true,
+   "demo": "./versions/v3.15.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.15.0"
+  },
+  {
+   "version": "v3.14.0",
+   "tag": "v3.14.0",
+   "date": "2026-12-13",
+   "subject": "v3.14.0 innovator systems: prefab variants, logic graph, cluster LOD, strand, schedules",
+   "commit": "05dad83",
+   "buildable": true,
+   "demo": "./versions/v3.14.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.14.0",
+   "shim": "empty stub for ./interop/index.js (absent at tag)"
+  },
+  {
+   "version": "v3.13.0",
+   "tag": "v3.13.0",
+   "date": "2026-12-13",
+   "subject": "v3.13.0 Quest/OS digestion, editor, gameplay, WebRTC, physics depth",
+   "commit": "4fd1307",
+   "buildable": true,
+   "demo": "./versions/v3.13.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.13.0",
+   "shim": "empty stub for ./interop/index.js (absent at tag)"
+  },
+  {
+   "version": "v3.11.0",
+   "tag": "v3.11.0",
+   "date": "2026-12-13",
+   "subject": "v3.11.0 quality gate infrastructure, measured claims",
+   "commit": "776ebb8",
+   "buildable": true,
+   "demo": "./versions/v3.11.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.11.0"
+  },
+  {
+   "version": "v3.10.0",
+   "tag": "v3.10.0",
+   "date": "2026-12-13",
+   "subject": "v3.10.0 guided order of operations with advanced toggle",
+   "commit": "cd95550",
+   "buildable": true,
+   "demo": "./versions/v3.10.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.10.0"
+  },
+  {
+   "version": "v3.9.0",
+   "tag": "v3.9.0",
+   "date": "2026-12-13",
+   "subject": "v3.9.0 voice models: Kindling default, uploadable per character/world",
+   "commit": "ae26c63",
+   "buildable": true,
+   "demo": "./versions/v3.9.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.9.0"
+  },
+  {
+   "version": "v3.8.0",
+   "tag": "v3.8.0",
+   "date": "2026-12-13",
+   "subject": "v3.8.0 unified inverse pipeline: Blender inverse rendering + BSP level in one pipeline",
+   "commit": "3439876",
+   "buildable": true,
+   "demo": "./versions/v3.8.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.8.0"
+  },
+  {
+   "version": "v3.7.0",
+   "tag": "v3.7.0",
+   "date": "2026-12-13",
+   "subject": "v3.7.0 BSP/entity inverse level, Kindling-narrated proof",
+   "commit": "c826daf",
+   "buildable": true,
+   "demo": "./versions/v3.7.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.7.0"
+  },
+  {
+   "version": "v3.6.0",
+   "tag": "v3.6.0",
+   "date": "2026-12-13",
+   "subject": "v3.6.0 Blender port + inverse rendering export",
+   "commit": "6c82ddc",
+   "buildable": true,
+   "demo": "./versions/v3.6.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.6.0"
+  },
+  {
+   "version": "v3.5.1",
+   "tag": "v3.5.1",
+   "date": "2026-11-30",
+   "subject": "v3.5.1: Spatial Web Desktop responsive framing",
+   "commit": "6b77378",
+   "buildable": true,
+   "demo": "./versions/v3.5.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.5.1"
+  },
+  {
+   "version": "v3.5.0",
+   "tag": "v3.5.0",
+   "date": "2026-11-30",
+   "subject": "v3.5.0 release notes: state the demo verification method plainly",
+   "commit": "2277879",
+   "buildable": true,
+   "demo": "./versions/v3.5.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.5.0"
+  },
+  {
+   "version": "v3.4.0",
+   "tag": "v3.4.0",
+   "date": "2026-11-23",
+   "subject": "v3.4.0: Director mode - takes of a seeded world",
+   "commit": "2e5bf4e",
+   "buildable": true,
+   "demo": "./versions/v3.4.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.4.0"
+  },
+  {
+   "version": "v3.3.0",
+   "tag": "v3.3.0",
+   "date": "2026-10-24",
+   "subject": "v3.3.0: the vecmath core - the classic eight, consolidated",
+   "commit": "2b1fe06",
+   "buildable": true,
+   "demo": "./versions/v3.3.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.3.0"
+  },
+  {
+   "version": "v3.2.0",
+   "tag": "v3.2.0",
+   "date": "2026-10-24",
+   "subject": "v3.2.0: OBJ and glTF front ends into the same city converter",
+   "commit": "70faa40",
+   "buildable": true,
+   "demo": "./versions/v3.2.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.2.0"
+  },
+  {
+   "version": "v3.1.0",
+   "tag": "v3.1.0",
+   "date": "2026-10-23",
+   "subject": "v3.1.0: inverse city import, keep only the math",
+   "commit": "6920ee2",
+   "buildable": true,
+   "demo": "./versions/v3.1.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.1.0"
+  },
+  {
+   "version": "v3.0.0",
+   "tag": "v3.0.0",
+   "date": "2026-10-22",
+   "subject": "v3.0.0: living worlds, the V3 campaign composed and proven end to end",
+   "commit": "99d484c",
+   "buildable": true,
+   "demo": "./versions/v3.0.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v3.0.0"
+  },
+  {
+   "version": "v2.0.8",
+   "tag": "v2.0.8",
+   "date": "2026-10-22",
+   "subject": "v2.0.8: emission field layer",
+   "commit": "75dfee7",
+   "buildable": true,
+   "demo": "./versions/v2.0.8/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.8"
+  },
+  {
+   "version": "v2.0.7",
+   "tag": "v2.0.7",
+   "date": "2026-10-22",
+   "subject": "v2.0.7: cross-language tick parity",
+   "commit": "66d4876",
+   "buildable": true,
+   "demo": "./versions/v2.0.7/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.7"
+  },
+  {
+   "version": "v2.0.6",
+   "tag": "v2.0.6",
+   "date": "2026-10-22",
+   "subject": "v2.0.6: interval Lipschitz guaranteed step",
+   "commit": "cf87b21",
+   "buildable": true,
+   "demo": "./versions/v2.0.6/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.6"
+  },
+  {
+   "version": "v2.0.5",
+   "tag": "v2.0.5",
+   "date": "2026-10-22",
+   "subject": "v2.0.5: XPBD contact solver",
+   "commit": "2e3a3f9",
+   "buildable": true,
+   "demo": "./versions/v2.0.5/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.5"
+  },
+  {
+   "version": "v2.0.4",
+   "tag": "v2.0.4",
+   "date": "2026-10-22",
+   "subject": "v2.0.4: Wald basin re-map on harder scenes",
+   "commit": "e604051",
+   "buildable": true,
+   "demo": "./versions/v2.0.4/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.4"
+  },
+  {
+   "version": "v2.0.3",
+   "tag": "v2.0.3",
+   "date": "2026-10-22",
+   "subject": "v2.0.3: terrain distance field",
+   "commit": "6f7f877",
+   "buildable": true,
+   "demo": "./versions/v2.0.3/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.3"
+  },
+  {
+   "version": "v2.0.2",
+   "tag": "v2.0.2",
+   "date": "2026-10-21",
+   "subject": "v2.0.2: per-cell grid heights",
+   "commit": "9dcd915",
+   "buildable": true,
+   "demo": "./versions/v2.0.2/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.2"
+  },
+  {
+   "version": "v2.0.1",
+   "tag": "v2.0.1",
+   "date": "2026-10-21",
+   "subject": "v2.0.1: shader compile fix packaged with its regression controls",
+   "commit": "8dcf35b",
+   "buildable": true,
+   "demo": "./versions/v2.0.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.1"
+  },
+  {
+   "version": "v2.0.0",
+   "tag": "v2.0.0",
+   "date": "2026-10-20",
+   "subject": "v2.0.0 docs: dev-flexibility guide and full changelog entry, all seven features explained (what, why, API)",
+   "commit": "8c4e9e8",
+   "buildable": true,
+   "demo": "./versions/v2.0.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v2.0.0"
+  },
+  {
+   "version": "v1.9.2",
+   "tag": "v1.9.2",
+   "date": "2026-10-20",
+   "subject": "merge v1.9.2-deltas",
+   "commit": "4a77947",
+   "buildable": true,
+   "demo": "./versions/v1.9.2/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.9.2"
+  },
+  {
+   "version": "v1.9.1",
+   "tag": "v1.9.1",
+   "date": "2026-10-19",
+   "subject": "v1.9.1: outlier-aware change detection (510/510 green)",
+   "commit": "8210f3c",
+   "buildable": true,
+   "demo": "./versions/v1.9.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.9.1"
+  },
+  {
+   "version": "v1.9.0",
+   "tag": "v1.9.0",
+   "date": "2026-10-19",
+   "subject": "v1.9.0: completion pass (506/506 green)",
+   "commit": "9f847f9",
+   "buildable": true,
+   "demo": "./versions/v1.9.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.9.0"
+  },
+  {
+   "version": "v1.8.1",
+   "tag": "v1.8.1",
+   "date": "2026-10-19",
+   "subject": "v1.8.1: robust-estimation follow-up (495/495 green)",
+   "commit": "86389a5",
+   "buildable": true,
+   "demo": "./versions/v1.8.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.8.1"
+  },
+  {
+   "version": "v1.8.0",
+   "tag": "v1.8.0",
+   "date": "2026-10-19",
+   "subject": "v1.8.0: dimensional layering 2D/2.5D/3D/4D in one field of view (492/492 green)",
+   "commit": "76b2344",
+   "buildable": true,
+   "demo": "./versions/v1.8.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.8.0"
+  },
+  {
+   "version": "v1.7.0",
+   "tag": "v1.7.0",
+   "date": "2026-10-19",
+   "subject": "v1.7.0: robust estimation upgrades + conditional QR (476/476 green)",
+   "commit": "4b46047",
+   "buildable": true,
+   "demo": "./versions/v1.7.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.7.0"
+  },
+  {
+   "version": "v1.6.0",
+   "tag": "v1.6.0",
+   "date": "2026-10-19",
+   "subject": "v1.6.0: TEV functional material compression (460/460 green)",
+   "commit": "ce5a3cc",
+   "buildable": true,
+   "demo": "./versions/v1.6.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.6.0"
+  },
+  {
+   "version": "v1.5.0",
+   "tag": "v1.5.0",
+   "date": "2026-10-19",
+   "subject": "v1.5.0: JIT inverse rendering track (453/453 green)",
+   "commit": "2a2e306",
+   "buildable": true,
+   "demo": "./versions/v1.5.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.5.0"
+  },
+  {
+   "version": "v1.4.1",
+   "tag": "v1.4.1",
+   "date": "2026-10-19",
+   "subject": "V10.5 (v1.4.1): owner spec deltas - world-frame error-state filter, SH E>=0 clamp, GGX audit clean",
+   "commit": "5af1536",
+   "buildable": true,
+   "demo": "./versions/v1.4.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.4.1"
+  },
+  {
+   "version": "v1.4.0",
+   "tag": "v1.4.0",
+   "date": "2026-10-19",
+   "subject": "V10.5 (v1.4.0): game feel - fixed-timestep loop, SDF capsule character controller, deterministic input replay; 16 new tests, 430/430 green; validation ledger updated",
+   "commit": "86edfd2",
+   "buildable": true,
+   "demo": "./versions/v1.4.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.4.0"
+  },
+  {
+   "version": "v1.3.0",
+   "tag": "v1.3.0",
+   "date": "2026-10-18",
+   "subject": "V10.4 (v1.3.0): integrate all - noise derivatives, conservative audit, terrain distance, cost model + safe over-relaxation, geometry gradients, VARPRO, temporal stability, SDF acoustics; 41 new tests, 414/414 green; validation ledger updated",
+   "commit": "c6414a7",
+   "buildable": true,
+   "demo": "./versions/v1.3.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.3.0"
+  },
+  {
+   "version": "v1.2.0",
+   "tag": "v1.2.0",
+   "date": "2026-10-18",
+   "subject": "V10.3 (v1.2.0): Lipschitz bookkeeping, normals, rigid bodies, SDF collision, XR cameras, procedural audio, solver upgrades, reference renderer, determinism harness, rate-distortion; GGX oracle port; validation ledger",
+   "commit": "7dfc3c3",
+   "buildable": true,
+   "demo": "./versions/v1.2.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.2.0"
+  },
+  {
+   "version": "v1.1.0",
+   "tag": "v1.1.0",
+   "date": "2026-10-18",
+   "subject": "V10.2 faithful forward model -> v1.1.0",
+   "commit": "91c6ce7",
+   "buildable": true,
+   "demo": "./versions/v1.1.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.1.0"
+  },
+  {
+   "version": "v1.0.1",
+   "tag": "v1.0.1",
+   "date": "2026-10-18",
+   "subject": "V10.1: sphere-tracing safety, slider monotonicity, LM upgrade path, framing honesty",
+   "commit": "9bfe4f9",
+   "buildable": true,
+   "demo": "./versions/v1.0.1/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.0.1"
+  },
+  {
+   "version": "v1.0.0",
+   "tag": "v1.0.0",
+   "date": "2026-10-18",
+   "subject": "V10 v1.0.0: math-first MVP - SDF rendering, inverse solvers, Tuning Deck, semantic worlds, acceptance demo",
+   "commit": "b718742",
+   "buildable": true,
+   "demo": "./versions/v1.0.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v1.0.0"
+  },
+  {
+   "version": "v0.9.0",
+   "tag": "v0.9.0",
+   "date": "2026-10-15",
+   "subject": "V9 v0.9.0: controls work on all device types - unified input system (camera rig plus desktop, touch, and XR schemes)",
+   "commit": "8d70671",
+   "buildable": true,
+   "demo": "./versions/v0.9.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.9.0"
+  },
+  {
+   "version": "v0.8.0",
+   "tag": "v0.8.0",
+   "date": "2026-10-13",
+   "subject": "V8 v0.8.0: the engine gets ears — procedural audio engine, zero audio files",
+   "commit": "280a51e",
+   "buildable": true,
+   "demo": "./versions/v0.8.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.8.0"
+  },
+  {
+   "version": "v0.7.0",
+   "tag": "v0.7.0",
+   "date": "2026-10-12",
+   "subject": "V7: bring your own chain — EVM adapter, platform-easy anchoring flow, 175/175 tests green",
+   "commit": "aff4022",
+   "buildable": true,
+   "demo": "./versions/v0.7.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.7.0"
+  },
+  {
+   "version": "v0.6.0",
+   "tag": "v0.6.0",
+   "date": "2026-10-12",
+   "subject": "Bump to 0.6.0 for V6 release",
+   "commit": "36da4fb",
+   "buildable": true,
+   "demo": "./versions/v0.6.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.6.0"
+  },
+  {
+   "version": "v0.5.0",
+   "tag": "v0.5.0",
+   "date": "2026-10-12",
+   "subject": "Bump to 0.5.0 for V5 release",
+   "commit": "2ae4bbd",
+   "buildable": true,
+   "demo": "./versions/v0.5.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.5.0"
+  },
+  {
+   "version": "v0.4.0",
+   "tag": "v0.4.0",
+   "date": "2026-10-11",
+   "subject": "Bump to 0.4.0 for V4 release",
+   "commit": "4f2943f",
+   "buildable": true,
+   "demo": "./versions/v0.4.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.4.0"
+  },
+  {
+   "version": "v0.3.0",
+   "tag": "v0.3.0",
+   "date": "2026-10-10",
+   "subject": "V3: inverse rendering foundry (frame-to-math distillation, zero runtime dependencies)",
+   "commit": "9bc4959",
+   "buildable": true,
+   "demo": "./versions/v0.3.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.3.0"
+  },
+  {
+   "version": "v0.2.0",
+   "tag": "v0.2.0",
+   "date": "2026-10-10",
+   "subject": "V2: physics core (seeded particles, terrain collision), sky dome, rocks, dynamic renderer path",
+   "commit": "207984e",
+   "buildable": true,
+   "demo": "./versions/v0.2.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.2.0"
+  },
+  {
+   "version": "v0.1.0",
+   "tag": "v0.1.0",
+   "date": "2026-10-10",
+   "subject": "Demo portability: relative asset base, WASM loader works on file:// and subpaths",
+   "commit": "7265f3d",
+   "buildable": true,
+   "demo": "./versions/v0.1.0/index.html",
+   "source": "https://github.com/Frozen-In-Flames/polyglot-procedural-engine/tree/v0.1.0"
+  }
+ ]
+}
