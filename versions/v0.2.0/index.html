@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" href="data:," />
     <title>First Light — xr-engine demo</title>
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #05070d; font-family: system-ui, sans-serif; }
@@ -49,5 +50,33 @@
       <div id="status"></div>
     </div>
     <div id="hint">drag to look &middot; scroll to zoom</div>
+  <!-- playable-first: backend panel closed by default -->
+<script>
+(function () {
+  function go() {
+    var h = document.getElementById('hud');
+    if (!h) return;
+    h.style.maxHeight = 'calc(100dvh - 24px)';
+    h.style.overflow = 'auto';
+    h.style.display = 'none';
+    var m = document.getElementById('menu-open');
+    if (m) { m.style.display = 'flex'; return; }
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '\u2630 Menu';
+    b.setAttribute('style', 'position:fixed;top:12px;left:12px;z-index:999;' +
+      'min-height:44px;padding:0 18px;background:rgba(10,14,24,.86);' +
+      'color:#e2e8f0;border:1px solid #334155;border-radius:999px;' +
+      'font:700 13px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function () {
+      h.style.display = h.style.display === 'none' ? '' : 'none';
+    };
+    document.body.appendChild(b);
+  }
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
+</script>
   </body>
 </html>
