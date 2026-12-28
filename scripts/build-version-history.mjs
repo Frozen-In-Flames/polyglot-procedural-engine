@@ -7,7 +7,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, symlinkSync, writeFileSync, cpSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { applyPlayableFirst } from './playable-first.mjs';
+import { applyPlayableFirst, PRESENTATION } from './playable-first.mjs';
 
 const repo = resolve(import.meta.dirname, '..');
 const outDir = resolve(process.argv[2] ?? join(repo, 'dist-versions'));
@@ -62,9 +62,12 @@ for (const v of versions) {
     if (build.status === 0 && existsSync(join(dest, 'index.html'))) {
       entry.buildable = true;
       // Presentation only: backend panel closed by default so the
-      // archived demo opens as a playable scene (see playable-first.mjs).
+      // archived demo opens as a playable scene, and the canvas backing
+      // pre-sized before the archived module runs so a slow start chain
+      // never leaves the default 300x150 backing stretched full-frame
+      // (see playable-first.mjs). Archived engine code is untouched.
       if (applyPlayableFirst(join(dest, 'index.html')))
-        entry.presentation = 'hud-closed-default';
+        entry.presentation = PRESENTATION;
     }
     else entry.error = (build.stderr || build.stdout || 'build failed').slice(-400);
     rmSync(work, { recursive: true, force: true });

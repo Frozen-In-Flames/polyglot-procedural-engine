@@ -42,6 +42,15 @@
       <a href="./index.html">Latest demo</a> ·
       <a href="./integrated.html">Integrated world</a> ·
       <a href="./surfaces.html">All surfaces</a></p>
+      <p>Archived engine code is untouched. Two presentation shims are
+      disclosed per version in versions.json: the backend panel starts
+      closed behind Menu, and the canvas backing store is pre-sized
+      before the archived module runs, because old builds only sized it
+      after a blocking start chain (WASM, weights, score fetches) and
+      could sit at the default 300x150 backing, stretched full-frame,
+      for the first seconds. Pre-sizing does not make an archived scene
+      itself start faster; a slow version still takes its original time
+      to first frame.</p>
       <div id="bar">
         <input id="search" type="search" placeholder="Filter versions, e.g. v3.2" />
         <span id="count"></span><span id="now"></span>
@@ -125,7 +134,14 @@
           open.href = v.demo; open.target = '_blank'; open.rel = 'noopener';
           open.textContent = 'Open';
           const src = document.createElement('a'); src.href = v.source; src.textContent = 'Source';
-          row.append(b, d, s, btn, open, src); list.append(row);
+          row.append(b, d, s, btn, open, src);
+          if (v.presentation) {
+            const pres = document.createElement('span');
+            pres.className = 'date';
+            pres.textContent = 'presentation: ' + v.presentation;
+            row.append(pres);
+          }
+          list.append(row);
         }
       }
       fetch('./versions.json', { cache: 'no-store' }).then(r => r.json()).then(data => {

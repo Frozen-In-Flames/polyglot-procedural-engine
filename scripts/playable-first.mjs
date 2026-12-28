@@ -1,17 +1,31 @@
 // Playable-demo-first presentation for archived version demos.
 // The archived builds are untouched engine code from their exact tags;
-// this only changes the default presentation of their index.html: the
-// backend panel (#hud pipeline list / quality line / controls) starts
-// closed behind a Menu button so the scene fills the frame and is
-// immediately interactive, especially on phone. Disclosed in
-// versions.json as presentation:"hud-closed-default".
+// this only changes the default presentation of their index.html:
+//  1. The backend panel (#hud pipeline list / quality line / controls)
+//     starts closed behind a Menu button so the scene fills the frame
+//     and is immediately interactive, especially on phone.
+//  2. The scene canvas backing store is pre-sized during HTML parsing,
+//     before the archived module script runs. Archived builds only size
+//     the canvas after a blocking start chain (WASM gen import, style
+//     weights, score fetches), so on a slow start the canvas sat at the
+//     HTML default 300x150 backing, stretched full-frame, until the
+//     engine's first resize. The pre-size uses the archived renderer's
+//     own formula, floor(clientSize * min(devicePixelRatio, 2)), and
+//     only while the backing is still the 300x150 default; the engine
+//     overwrites it with the same value when it starts. It does not
+//     make the archived scene itself start any faster.
+// Disclosed in versions.json as
+// presentation:"hud-closed-default+canvas-presize".
 // CLI: node scripts/playable-first.mjs <dir>   (applies to <dir>/index.html
-// and <dir>/*/index.html, idempotent)
+// and <dir>/*/index.html, idempotent; also updates presentation in
+// <dir>/versions.json when present)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const MARKER = '<!-- playable-first: backend panel closed by default -->';
+export const PRESIZE_MARKER = '<!-- canvas-presize: backing sized before archived module runs -->';
+export const PRESENTATION = 'hud-closed-default+canvas-presize';
 const SNIPPET = `${MARKER}
 <script>
 (function () {
@@ -41,16 +55,45 @@ const SNIPPET = `${MARKER}
 })();
 </script>`;
 
+// Inserted immediately after the canvas element so it runs during
+// parsing, before the deferred archived module. Re-checks on
+// DOMContentLoaded only if the backing is still the 300x150 default
+// (engine has not sized it yet), so it never clears a live frame.
+const PRESIZE_SNIPPET = `${PRESIZE_MARKER}
+<script>
+(function () {
+  function size() {
+    var c = document.getElementById('scene');
+    if (!c || c.width !== 300 || c.height !== 150) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || window.innerWidth;
+    var h = c.clientHeight || window.innerHeight;
+    if (w > 0 && h > 0) {
+      c.width = Math.floor(w * dpr);
+      c.height = Math.floor(h * dpr);
+    }
+  }
+  size();
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', size);
+})();
+</script>`;
+
 export function applyPlayableFirst(htmlPath) {
   if (!existsSync(htmlPath)) return false;
   let html = readFileSync(htmlPath, 'utf8');
-  if (html.includes(MARKER)) return false;
-  if (!html.includes('id="hud"')) return false;
-  if (!/rel="icon"/.test(html))
-    html = html.replace(/<title>/i, '<link rel="icon" href="data:," />\n    <title>');
-  html = html.includes('</body>')
-    ? html.replace('</body>', SNIPPET + '\n  </body>')
-    : html + SNIPPET;
+  const before = html;
+  if (!html.includes(PRESIZE_MARKER) && /<canvas id="scene"><\/canvas>/.test(html))
+    html = html.replace('<canvas id="scene"></canvas>',
+      '<canvas id="scene"></canvas>\n    ' + PRESIZE_SNIPPET);
+  if (!html.includes(MARKER) && html.includes('id="hud"')) {
+    if (!/rel="icon"/.test(html))
+      html = html.replace(/<title>/i, '<link rel="icon" href="data:," />\n    <title>');
+    html = html.includes('</body>')
+      ? html.replace('</body>', SNIPPET + '\n  </body>')
+      : html + SNIPPET;
+  }
+  if (html === before) return false;
   writeFileSync(htmlPath, html);
   return true;
 }
@@ -69,4 +112,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (applyPlayableFirst(t)) changed++;
   }
   console.log(`playable-first: ${changed} updated, ${total} index.html files in ${dir}`);
+  const metaPath = join(dir, 'versions.json');
+  if (existsSync(metaPath)) {
+    const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
+    let disclosed = 0;
+    for (const v of meta.versions) {
+      if (v.buildable && v.tag !== 'latest' && v.presentation !== PRESENTATION) {
+        v.presentation = PRESENTATION;
+        disclosed++;
+      }
+    }
+    if (disclosed) {
+      meta.generated = new Date().toISOString();
+      writeFileSync(metaPath, JSON.stringify(meta, null, 1));
+    }
+    console.log(`versions.json: presentation disclosed for ${disclosed} archived versions`);
+  }
 }
