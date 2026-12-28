@@ -71,7 +71,26 @@
     <script type="module" crossorigin src="./assets/main-DNNby4y1.js"></script>
   </head>
   <body>
-    <div id="app"><canvas id="scene"></canvas></div>
+    <div id="app"><canvas id="scene"></canvas>
+    <!-- canvas-presize: backing sized before archived module runs -->
+<script>
+(function () {
+  function size() {
+    var c = document.getElementById('scene');
+    if (!c || c.width !== 300 || c.height !== 150) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || window.innerWidth;
+    var h = c.clientHeight || window.innerHeight;
+    if (w > 0 && h > 0) {
+      c.width = Math.floor(w * dpr);
+      c.height = Math.floor(h * dpr);
+    }
+  }
+  size();
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', size);
+})();
+</script></div>
     <div id="hud">
       <button id="hud-close" type="button" aria-label="Close panel">✕</button>
       <h1>FIRST LIGHT<span id="ver">v0.9.0</span></h1>
