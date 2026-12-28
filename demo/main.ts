@@ -281,8 +281,10 @@ async function main(): Promise<void> {
       // A missing score just leaves that voice silent.
     }
   };
-  await loadScore('gen/python-score.json');
-  await loadScore('gen/csharp-score.json');
+  // Playable first: never block first frame / resize / render loop on
+  // score fetches. Voices join the mix when their score lands.
+  void loadScore('gen/python-score.json');
+  void loadScore('gen/csharp-score.json');
 
   // C++ DSP voice: render one 10 s loop (matches the scores' loop_dur).
   let voiceSrc: AudioBufferSourceNode | null = null;

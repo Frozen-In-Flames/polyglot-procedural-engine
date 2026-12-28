@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
     <title>Version History - Polyglot Procedural Runtime</title>
     <style>
       body { margin: 0; background: #05070d; color: #e2e8f0; font-family: system-ui, sans-serif; }
@@ -13,14 +14,20 @@
       #bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
       #search { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 14px; min-width: 220px; }
       #now { color: #fbbf24; font-weight: 700; }
-      #frame-wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-      iframe { width: 100%; height: 62vh; border: 1px solid #1e293b; border-radius: 12px; background: #000; }
+      #frame-wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; }
+      iframe { width: 100%; height: 72dvh; min-height: 420px; border: 1px solid #1e293b; border-radius: 12px; background: #000; display: block; }
+      #loading {
+        position: absolute; inset: 0 20px; display: none; align-items: center;
+        justify-content: center; text-align: center; padding: 24px;
+        background: rgba(5, 7, 13, 0.88); border-radius: 12px; color: #e2e8f0;
+        font-size: 15px; line-height: 1.6; z-index: 2;
+      }
       #list { max-width: 1100px; margin: 0 auto; padding: 16px 20px 64px; }
       .row { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 9px 0; border-top: 1px solid #1e293b; }
       .row b { min-width: 110px; }
       .row .date { color: #64748b; min-width: 86px; font-size: 13px; }
       .row .subj { color: #94a3b8; flex: 1; min-width: 240px; }
-      .row button { background: #0e7490; color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+      .row button { background: #0e7490; color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-weight: 700; cursor: pointer; min-height: 44px; }
       .row button:disabled { background: #334155; cursor: default; }
       .row.active b { color: #fbbf24; }
     </style>
@@ -29,29 +36,76 @@
     <header>
       <h1>Version History</h1>
       <p>Every release of the Polyglot Procedural Runtime, loadable in place.
-      Each archived demo is built from its exact release tag; the top entry is
-      the latest main build. <a href="./index.html">Latest demo</a> ·
+      Each archived demo is built from its exact release tag and opens as a
+      playable scene; its backend panel stays behind the Menu button inside
+      the demo. The top entry is the latest main build.
+      <a href="./index.html">Latest demo</a> ·
       <a href="./integrated.html">Integrated world</a> ·
       <a href="./surfaces.html">All surfaces</a></p>
       <div id="bar">
         <input id="search" type="search" placeholder="Filter versions, e.g. v3.2" />
         <span id="count"></span><span id="now"></span>
+        <a id="open-direct" href="./index.html" target="_blank" rel="noopener">Open loaded version full screen</a>
       </div>
     </header>
-    <div id="frame-wrap"><iframe id="frame" title="Version demo"></iframe></div>
+    <div id="frame-wrap">
+      <iframe id="frame" title="Version demo" allow="xr-spatial-tracking; fullscreen"></iframe>
+      <div id="loading" role="status"></div>
+    </div>
     <div id="list">Loading version history…</div>
     <script>
       const list = document.getElementById('list');
       const frame = document.getElementById('frame');
       const now = document.getElementById('now');
+      const loading = document.getElementById('loading');
+      const openDirect = document.getElementById('open-direct');
       let versions = [];
+      let loadTimer = null;
+      let current = null;
       function load(v, row) {
-        frame.src = v.demo;
+        current = v;
+        // Cache-bust by commit so a republished demo is never served
+        // stale from the phone's cache.
+        frame.src = v.demo + '?v=' + v.commit;
+        openDirect.href = v.demo;
         now.textContent = 'Loaded: ' + v.version + ' (' + v.date + ', ' + v.commit + ')';
         document.querySelectorAll('.row').forEach(r => r.classList.remove('active'));
         if (row) row.classList.add('active');
         history.replaceState(null, '', '#' + v.tag);
+        loading.style.display = 'flex';
+        loading.textContent = 'Loading ' + v.version + '…';
+        clearTimeout(loadTimer);
+        loadTimer = setTimeout(() => {
+          if (current !== v) return;
+          loading.innerHTML = '';
+          const span = document.createElement('span');
+          span.textContent = v.version + ' is taking a long time to load. ' +
+            'It may still appear, or open it full screen: ';
+          const a = document.createElement('a');
+          a.href = v.demo; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 'Open ' + v.version + ' directly';
+          span.append(a);
+          loading.append(span);
+        }, 20000);
       }
+      frame.addEventListener('load', () => {
+        // Playable first inside the frame too (same-origin): backend
+        // panel closed, Menu button available. Archived builds also
+        // carry this default; this covers any that predate it.
+        try {
+          const doc = frame.contentDocument;
+          const hud = doc && doc.getElementById('hud');
+          if (hud) {
+            hud.style.maxHeight = 'calc(100dvh - 24px)';
+            hud.style.overflow = 'auto';
+            hud.style.display = 'none';
+            const menu = doc.getElementById('menu-open');
+            if (menu) menu.style.display = 'flex';
+          }
+        } catch (e) { /* cross-origin or not ready: demo default applies */ }
+        clearTimeout(loadTimer);
+        loading.style.display = 'none';
+      });
       function render(filter) {
         list.innerHTML = '';
         const shown = versions.filter(v => !filter ||
@@ -67,11 +121,14 @@
           btn.textContent = v.buildable ? 'Load demo' : 'Demo unavailable';
           btn.disabled = !v.buildable;
           if (v.buildable) btn.onclick = () => { load(v, row); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+          const open = document.createElement('a');
+          open.href = v.demo; open.target = '_blank'; open.rel = 'noopener';
+          open.textContent = 'Open';
           const src = document.createElement('a'); src.href = v.source; src.textContent = 'Source';
-          row.append(b, d, s, btn, src); list.append(row);
+          row.append(b, d, s, btn, open, src); list.append(row);
         }
       }
-      fetch('./versions.json').then(r => r.json()).then(data => {
+      fetch('./versions.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
         versions = data.versions;
         render('');
         const wanted = location.hash.slice(1);

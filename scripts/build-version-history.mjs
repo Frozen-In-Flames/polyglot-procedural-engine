@@ -7,6 +7,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, symlinkSync, writeFileSync, cpSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { applyPlayableFirst } from './playable-first.mjs';
 
 const repo = resolve(import.meta.dirname, '..');
 const outDir = resolve(process.argv[2] ?? join(repo, 'dist-versions'));
@@ -58,7 +59,13 @@ for (const v of versions) {
       build = spawnSync('npx', ['vite', 'build', '--config', 'vite.versions.config.mjs'],
         { cwd: work, encoding: 'utf8', timeout: 180000 });
     }
-    if (build.status === 0 && existsSync(join(dest, 'index.html'))) entry.buildable = true;
+    if (build.status === 0 && existsSync(join(dest, 'index.html'))) {
+      entry.buildable = true;
+      // Presentation only: backend panel closed by default so the
+      // archived demo opens as a playable scene (see playable-first.mjs).
+      if (applyPlayableFirst(join(dest, 'index.html')))
+        entry.presentation = 'hud-closed-default';
+    }
     else entry.error = (build.stderr || build.stdout || 'build failed').slice(-400);
     rmSync(work, { recursive: true, force: true });
   } else entry.buildable = true;
