@@ -169,3 +169,8 @@ covers the dev kit EULA, royalty, audit, attribution, and the rules
 against unpaid labor, forced AI labor, and data theft. It does not
 amend the Apache terms for code released under them. See DEVKIT.md
 for the edition structure.
+
+Hardware quality baselines (RK3588 ARM64 floor, Ryzen mini-PC class
+headroom; budgets, auto tiers, dynamic resolution, bench proof):
+see [QUALITY-BASELINES.md](QUALITY-BASELINES.md). On-device
+performance is UNVERIFIED until a bench run on real hardware.

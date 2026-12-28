@@ -5,6 +5,7 @@ import {
   SceneNode, Mesh, Light, Camera, Script,
   terrain, sphere, torus, buildMaterial,
   Renderer, WebXRProvider, InlineProvider,
+  detectQualityTier, probeTierSignals, ScaleGovernor, evaluateBudget,
   SpatialAudio, createGenCore, mulberry32, TsMlProvider, loadStyleWeights, ScorePlayer,
   ParticleSystem, particleGeometry, writeParticles, skyDome, rock, scatterRocks,
   type Collider, type Geometry,
@@ -255,6 +256,16 @@ async function main(): Promise<void> {
   // chords+melody, C# arp+hats. Swift/Kotlin ship conformant composers for
   // their native targets (stubs in the browser demo).
   const renderer = new Renderer(canvas);
+  // Hardware quality baseline: RK3588 floor by default, Ryzen mini-PC
+  // class when proven. ?quality=rk3588|ryzen-mini overrides; ?bench=1
+  // records 240 frames and writes #bench-result JSON.
+  const demoParams = new URLSearchParams(location.search);
+  const quality = detectQualityTier(probeTierSignals(demoParams.get('quality') || undefined));
+  const governor = new ScaleGovernor(quality.tier);
+  renderer.setQualityBaseline(quality.tier, governor.scale);
+  pipelineRow('quality baseline ' + quality.tier.id + ' (' + quality.reason + ')', 'TypeScript');
+  let benchFrames = 0, benchMs = 0;
+  const benchMode = demoParams.has('bench');
   const audio = new SpatialAudio();
   const actx = audio.getContext();
   const bus = audio.getDestination();
@@ -373,8 +384,36 @@ async function main(): Promise<void> {
   let last = performance.now();
   const frame: FrameCallback = (views: RenderView[], t: number) => {
     const now = performance.now();
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const rawDt = (now - last) / 1000;
+    const dt = Math.min(0.05, rawDt);
     last = now;
+    if (rawDt > 0 && rawDt < 1) {
+      const g = governor.update(rawDt * 1000);
+      if (g.changed) {
+        renderer.setQualityBaseline(quality.tier, g.scale, canvas.clientWidth, canvas.clientHeight);
+      }
+      if (benchMode) {
+        benchFrames++; benchMs += rawDt * 1000;
+        if (benchFrames === 240) {
+          const avgMs = benchMs / benchFrames, avgFps = 1000 / avgMs;
+          const budget = evaluateBudget(quality.tier, {
+            drawCalls: renderer.lastDrawCalls, triangles: renderer.lastTriangles, fps: avgFps,
+          });
+          const result = {
+            tier: quality.tier.id, reason: quality.reason, frames: benchFrames,
+            avgFps: +avgFps.toFixed(1), avgFrameMs: +avgMs.toFixed(2),
+            internal: canvas.width + 'x' + canvas.height, scale: governor.scale,
+            drawCalls: renderer.lastDrawCalls, triangles: Math.round(renderer.lastTriangles),
+            budgetOk: budget.ok, violations: budget.violations,
+            hardware: 'UNVERIFIED on RK3588/Ryzen hardware; measured in this browser only',
+          };
+          (window as unknown as { __qualityBench: unknown }).__qualityBench = result;
+          const el = document.createElement('pre');
+          el.id = 'bench-result'; el.textContent = JSON.stringify(result);
+          document.body.appendChild(el);
+        }
+      }
+    }
     // V9: the active scheme drives the rig, the rig writes the camera.
     if (activeScheme === xrScheme && current?.getInputSources) {
       xrScheme.setControllers(current.getInputSources());

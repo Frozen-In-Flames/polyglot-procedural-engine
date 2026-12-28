@@ -21,6 +21,13 @@ export { TsGenCore, WasmGenCore, createGenCore } from './bridge/wasm.js';
 export { TsMlProvider, loadStyleWeights } from './bridge/python.js';
 export type { MlProvider, MlWeights } from './bridge/python.js';
 export { Renderer } from './render/renderer.js';
+export {
+  QUALITY_TIERS, detectQualityTier, fitResolution, ScaleGovernor,
+  evaluateBudget, probeTierSignals,
+} from './render/quality-baselines.js';
+export type {
+  QualityTier, QualityTierId, TierSignals, BudgetSample,
+} from './render/quality-baselines.js';
 export { WebXRProvider } from './xr/webxr.js';
 export { InlineProvider } from './xr/inline.js';
 export { SpatialAudio, BuiltinPadDriver } from './audio/spatial.js';

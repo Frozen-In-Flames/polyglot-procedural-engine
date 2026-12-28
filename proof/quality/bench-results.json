@@ -1,0 +1,9 @@
+{
+  "measured": "2026-12-28, headless Chromium (SwiftShader software GL) on development VM, First Light demo",
+  "hardware": "UNVERIFIED on RK3588/Ryzen hardware; no target device available",
+  "runs": [
+    {"tier":"rk3588","reason":"manual override","frames":240,"avgFps":7.9,"avgFrameMs":125.79,"internal":"576x360","scale":0.5,"drawCalls":60,"triangles":44138,"budgetOk":false,"violations":["fps 8 < 90% of target 60"],"screenshot":"polyglot-rk3588.png"},
+    {"tier":"ryzen-mini","reason":"manual override","frames":240,"avgFps":3.1,"avgFrameMs":322.22,"internal":"1152x648","scale":0.6,"drawCalls":60,"triangles":44138,"budgetOk":false,"violations":["fps 3 < 90% of target 60"],"screenshot":"polyglot-ryzen-mini.png"}
+  ],
+  "notes": "Draw calls (60) and triangles (44k) are far inside both budgets. FPS is SwiftShader software rendering, not a GPU claim; it proves the governor floors scale under overload. On-device bench still owed."
+}

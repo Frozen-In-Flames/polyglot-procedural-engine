@@ -8,6 +8,9 @@ import type { SceneNode } from '../scene/node.js';
 import { Mesh, Light, Camera, type Geometry, type Material } from '../scene/components.js';
 import { VERTEX_SHADER, FRAGMENT_TEMPLATE } from '../material/shader.js';
 import { GBUFFER_VERTEX, GBUFFER_FRAGMENT, type GBufferData } from './gbuffer.js';
+import {
+  QUALITY_TIERS, fitResolution, type QualityTier,
+} from './quality-baselines.js';
 
 interface GLProgram {
   program: WebGLProgram;
@@ -40,6 +43,12 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export class Renderer {
+  /** Hardware quality baseline governing internal resolution. */
+  qualityTier: QualityTier = QUALITY_TIERS['rk3588'];
+  qualityScale: number = QUALITY_TIERS['rk3588'].scale.start;
+  /** Last frame's submitted draw calls / triangles (post-cull). */
+  lastDrawCalls = 0;
+  lastTriangles = 0;
   private gl: WebGL2RenderingContext;
   private programs = new Map<string, GLProgram>();
   private geometries = new WeakMap<Geometry, GLGeometry>();
@@ -53,10 +62,18 @@ export class Renderer {
     gl.enable(gl.CULL_FACE);
   }
 
+  /** Set the hardware baseline tier + dynamic scale, then re-resize. */
+  setQualityBaseline(tier: QualityTier, scale: number, cssW?: number, cssH?: number): void {
+    this.qualityTier = tier;
+    this.qualityScale = scale;
+    if (cssW && cssH) this.resize(cssW, cssH);
+  }
+
   resize(w: number, h: number): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.floor(w * dpr);
-    this.canvas.height = Math.floor(h * dpr);
+    const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+    const r = fitResolution(w, h, this.qualityTier, this.qualityScale, dpr);
+    this.canvas.width = r.width;
+    this.canvas.height = r.height;
   }
 
   private getProgram(mat: Material): GLProgram {
@@ -175,6 +192,8 @@ export class Renderer {
     const [lx, ly, lz] = ldir;
     const camPos: [number, number, number] = [camNode.worldMatrix[12], camNode.worldMatrix[13], camNode.worldMatrix[14]];
 
+    this.lastDrawCalls = 0;
+    this.lastTriangles = 0;
     gl.clearColor(0.02, 0.03, 0.06, 1);
     gl.enable(gl.SCISSOR_TEST);
     for (const view of views) {
@@ -212,6 +231,8 @@ export class Renderer {
           }
         }
         gl.drawElements(gl.TRIANGLES, geo.indexCount, gl.UNSIGNED_INT, 0);
+        this.lastDrawCalls++;
+        this.lastTriangles += geo.indexCount / 3;
       }
     }
     gl.bindVertexArray(null);
