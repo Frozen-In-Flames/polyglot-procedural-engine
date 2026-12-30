@@ -70,3 +70,15 @@ set; palettes extract exactly; contract save/load/replay
 reproduces tiles, palette and grid; catalog has 37 systems with
 3 implemented; negative controls reject garbage and a mutated
 tile byte moves the seed.
+
+## Game genome checklist (gameplay-video observation)
+
+`src/rominverse/genome.ts`: 37 systems, per-system seeded game list
+(well-known titles, status `unobserved`), gameplay observation schema
+(video source/full playthrough, mechanics, levels, sprites, palette,
+physics, music, rules), validation with negative controls, and
+inverse-render profile generation (`polyglot-game-genome/1`: seed +
+parameter sheet + op log) from complete observations only. Checklist
+progress per system and overall. Demo: `***REMOVED***`. No ROM downloads;
+titles are checklist entries, observations come from watching full
+gameplay video.
