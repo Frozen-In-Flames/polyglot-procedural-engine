@@ -51,10 +51,12 @@ and grid exactly. The remaining 34 systems are catalogued as
 `planned` with their graphics family named; each new parser plugs
 into the same pipeline and flips its matrix row to `implemented`.
 
-## Demo
+## Demo (private/local only)
 
-[ROM Inverse Render](https://frozen-in-flames.github.io/polyglot-procedural-engine/***REMOVED***)
-— playable first: a tile platformer generated from the
+The ROM inverse, genome, and genome-editor pages are private and
+local only (`hidden_files/private/pages/`, gitignored); they are
+not published to GitHub Pages. The rom-inverse page is playable
+first: a tile platformer generated from the
 reconstruction contract of a synthetic homebrew ROM generated in
 code (NES / Game Boy / SNES selectable), or from a ROM file you
 load locally (parsed in-page, never uploaded). Extraction report,
@@ -82,8 +84,7 @@ titles. Gameplay observation schema
 physics, music, rules), validation with negative controls, and
 inverse-render profile generation (`polyglot-game-genome/1`: seed +
 parameter sheet + op log) from complete observations only. Checklist
-progress per system and overall. Demo: `***REMOVED***` (systems,
-counts, progress only). No ROM downloads; observations come from
+progress per system and overall. Private local demo page only (systems, counts, progress). No ROM downloads; observations come from
 watching full gameplay video.
 
 ## Learned blocks: profiles teach genre + editor blocks
@@ -100,7 +101,7 @@ observation; `editorPalette`/`instantiate` carry measured params
 into editor nodes; `applyToGraph` re-measures existing editor
 graphs and returns the diff. Learned blocks register with the block
 runtime, so validation, code generation, and execution resolve them
-like built-ins. Demo: `***REMOVED***` — playable platformer
+like built-ins. Private local demo page only — playable platformer
 first, running on learned physics; drag learned blocks into the
 editor; observing another game updates blocks, nodes, and the live
 game. Provenance behind the closed Menu.
