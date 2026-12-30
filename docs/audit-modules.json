@@ -1,0 +1,2794 @@
+{
+  "audit": "polyglot-procedural-engine src/ module relevance audit",
+  "generatedAtUtc": "2026-12-30T10:00:41Z",
+  "repoHead": "28d298f",
+  "workingTreeNote": "Audit reflects the working tree at generatedAtUtc, not HEAD alone. src/unified/, demo/play.ts, demo/play.html and test/unified.test.ts were untracked and demo/index.html, demo/surfaces.html, package.json, vite.config.ts were modified by concurrent work during the audit; unified is included as found.",
+  "scope": {
+    "modules": "every directory under src/ (55 at audit time, including untracked src/unified/)",
+    "exportedFromIndex": "src/index.ts contains an export statement referencing ./<module>/... ; exportKinds records namespace (export * as), star (export *), named, type-only. unexportedFiles follows export-from chains transitively from src/index.ts, so a file reachable only through a module index counts as exported.",
+    "usedByDemo": "demo/*.ts top-level only (26 files): direct import of ../src/<module>/..., OR import of a symbol from ../src/index.js that src/index.ts re-exports from that module (demoViaIndexFiles/Symbols). Merely being exported does not count as demo use.",
+    "tested": "test/*.ts top-level only (120 files): direct import of ../src/<module>/... . No test imports src/index.ts, so there is no via-index test path to credit.",
+    "internalImporterModules": "other src/ modules (excluding src/index.ts and the module itself) importing this module; evidence for reachability beyond the public surface.",
+    "privacy": "No private genome/catalog titles are recorded; rominverse is described by file names and counts only."
+  },
+  "verdictDefinitions": {
+    "core": "On the deterministic runtime / canonical contract path, or a runtime subsystem other modules and demos depend on.",
+    "template": "Reusable game/system template or generator a title wires up; typically namespace-exported and tested, demo optional.",
+    "experimental": "Research, external-platform, audit/integration, or niche surface; tested/demoed but not on the runtime path, or unexported despite use.",
+    "orphan": "Not exported, not used by any demo, and not imported by any other src module. Tests alone do not rescue it: both orphans are tested islands, unreachable from product code."
+  },
+  "summary": {
+    "moduleCount": 55,
+    "verdictCounts": {
+      "experimental": 12,
+      "template": 22,
+      "core": 19,
+      "orphan": 2
+    },
+    "exportedCount": 41,
+    "unexported": [
+      "aaa",
+      "biosignals",
+      "blocks",
+      "build",
+      "companies",
+      "gambit",
+      "innovators",
+      "own",
+      "quantum",
+      "sensors",
+      "state",
+      "synesthesia",
+      "tactics",
+      "unified"
+    ],
+    "partialExport": {
+      "ai": [
+        "src/ai/self-improve.ts"
+      ],
+      "audio": [
+        "src/audio/director.ts",
+        "src/audio/theory.ts"
+      ],
+      "bridge": [
+        "src/bridge/distill.ts"
+      ],
+      "contract": [
+        "src/contract/file.ts",
+        "src/contract/integrated.ts",
+        "src/contract/session.ts"
+      ],
+      "inverse": [
+        "src/inverse/changedetect.ts",
+        "src/inverse/conditioning.ts",
+        "src/inverse/forward.ts",
+        "src/inverse/jit.ts",
+        "src/inverse/losses.ts",
+        "src/inverse/qrcond.ts",
+        "src/inverse/rdalloc.ts",
+        "src/inverse/reduction.ts",
+        "src/inverse/robust.ts",
+        "src/inverse/selection.ts",
+        "src/inverse/specmodel.ts"
+      ],
+      "material": [
+        "src/material/graph.ts",
+        "src/material/tev.ts"
+      ],
+      "math": [
+        "src/math/bandlimit.ts",
+        "src/math/determinism.ts",
+        "src/math/fperror.ts",
+        "src/math/lipschitz.ts",
+        "src/math/normals.ts",
+        "src/math/rigid.ts"
+      ],
+      "net": [
+        "src/net/matchmaking.ts",
+        "src/net/signaling.ts"
+      ],
+      "physics": [
+        "src/physics/collide.ts",
+        "src/physics/depth.ts"
+      ],
+      "publish": [
+        "src/publish/store.ts"
+      ],
+      "quest": [
+        "src/quest/apk.ts"
+      ],
+      "render": [
+        "src/render/ceiling.ts",
+        "src/render/foveation.ts",
+        "src/render/gbuffer.ts",
+        "src/render/probes.ts",
+        "src/render/reference.ts",
+        "src/render/webgpu.ts"
+      ],
+      "rominverse": [
+        "src/rominverse/genome.ts",
+        "src/rominverse/learned-blocks.ts"
+      ],
+      "script": [
+        "src/script/bodies.ts",
+        "src/script/sandbox.ts"
+      ],
+      "ui": [
+        "src/ui/accessibility.ts"
+      ],
+      "world": [
+        "src/world/citygen.ts",
+        "src/world/climate.ts",
+        "src/world/field.ts",
+        "src/world/index.ts",
+        "src/world/loader.ts",
+        "src/world/portals.ts",
+        "src/world/samples.ts",
+        "src/world/types.ts",
+        "src/world/wind.ts",
+        "src/world/zones.ts"
+      ],
+      "xr": [
+        "src/xr/camera.ts"
+      ]
+    },
+    "orphans": [
+      "build",
+      "own"
+    ],
+    "noDemo": [
+      "build",
+      "characters",
+      "companies",
+      "contract",
+      "dev",
+      "dialoguegen",
+      "economy",
+      "modpackages",
+      "own",
+      "questgen",
+      "replay",
+      "rominverse",
+      "savesync",
+      "state",
+      "vehicles",
+      "weatherfx",
+      "worldgraph"
+    ],
+    "untested": [],
+    "noInternalImporter": [
+      "biosignals",
+      "build",
+      "dev",
+      "input",
+      "own",
+      "rominverse",
+      "sensors",
+      "synesthesia",
+      "unified",
+      "xr"
+    ]
+  },
+  "modules": [
+    {
+      "module": "aaa",
+      "verdict": "experimental",
+      "rationale": "AAA content systems; demoed, tested, used by integrated/worldgraph, but not on public surface.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/aaa/index.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/ceiling.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/aaa.test.ts",
+        "test/economy.test.ts",
+        "test/worldgraph.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated",
+        "worldgraph"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 1,
+      "loc": 1903,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported"
+      ],
+      "files": [
+        "src/aaa/index.ts"
+      ]
+    },
+    {
+      "module": "ai",
+      "verdict": "template",
+      "rationale": "Behavior/nav/self-improve kit a title wires up; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/ai/index.ts"
+      ],
+      "unexportedFiles": [
+        "src/ai/self-improve.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/batch.ts",
+        "demo/complete.ts",
+        "demo/self-improve.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/behavior.test.ts",
+        "test/completeness.test.ts",
+        "test/self-improve.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated",
+        "quantum"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 4,
+      "loc": 1248,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/ai/behavior.ts",
+        "src/ai/index.ts",
+        "src/ai/nav.ts",
+        "src/ai/self-improve.ts"
+      ]
+    },
+    {
+      "module": "anim",
+      "verdict": "core",
+      "rationale": "Animation runtime and mesh control; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/anim/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/anim.ts",
+        "demo/complete.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/anim-mesh.test.ts",
+        "test/completeness.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 3,
+      "loc": 676,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/anim/index.ts",
+        "src/anim/mesh-control.ts",
+        "src/anim/runtime.ts"
+      ]
+    },
+    {
+      "module": "audio",
+      "verdict": "core",
+      "rationale": "Spatial/score/synth audio runtime; broadly exported, demoed, tested. director.ts and theory.ts not export-reachable.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "star",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/audio/acoustics.ts",
+        "src/audio/driver.ts",
+        "src/audio/dsp.ts",
+        "src/audio/engine.ts",
+        "src/audio/foundry.ts",
+        "src/audio/graph.ts",
+        "src/audio/score.ts",
+        "src/audio/spatial.ts",
+        "src/audio/synth.ts"
+      ],
+      "unexportedFiles": [
+        "src/audio/director.ts",
+        "src/audio/theory.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/batch.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "ScorePlayer",
+        "SpatialAudio"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/acoustics.test.ts",
+        "test/audio-theory.test.ts",
+        "test/audio.test.ts",
+        "test/director-accessibility.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 11,
+      "loc": 2489,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/audio/acoustics.ts",
+        "src/audio/director.ts",
+        "src/audio/driver.ts",
+        "src/audio/dsp.ts",
+        "src/audio/engine.ts",
+        "src/audio/foundry.ts",
+        "src/audio/graph.ts",
+        "src/audio/score.ts",
+        "src/audio/spatial.ts",
+        "src/audio/synth.ts",
+        "src/audio/theory.ts"
+      ]
+    },
+    {
+      "module": "biosignals",
+      "verdict": "experimental",
+      "rationale": "EEG/EMG ingestion stub (38 LOC); demoed and tested, unexported, no internal importer.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/biosignals/index.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/biosignals.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/biosignals.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 1,
+      "loc": 38,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported",
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/biosignals/index.ts"
+      ]
+    },
+    {
+      "module": "blender",
+      "verdict": "experimental",
+      "rationale": "External Blender port/inverse pipeline; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/blender/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/blender-inverse.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/blender-port.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 8,
+      "loc": 1412,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/blender/blend.ts",
+        "src/blender/bpy.ts",
+        "src/blender/bsp-inverse.ts",
+        "src/blender/glb.ts",
+        "src/blender/index.ts",
+        "src/blender/inverse.ts",
+        "src/blender/scene.ts",
+        "src/blender/unified.ts"
+      ]
+    },
+    {
+      "module": "blocks",
+      "verdict": "template",
+      "rationale": "Genre-block presets with typed ports; demoed, tested, used by gambit/rominverse, but unexported.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/blocks/index.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/blocks.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/blocks-runtime.test.ts",
+        "test/blocks.test.ts",
+        "test/learned-blocks.test.ts"
+      ],
+      "internalImporterModules": [
+        "gambit",
+        "rominverse"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 1,
+      "loc": 84,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported"
+      ],
+      "files": [
+        "src/blocks/index.ts"
+      ]
+    },
+    {
+      "module": "bridge",
+      "verdict": "core",
+      "rationale": "Provider/WASM/Python bridge; exported, used via index in demo, imported by input/render/xr. distill.ts not export-reachable.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "star",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/bridge/providers.ts",
+        "src/bridge/python.ts",
+        "src/bridge/wasm.ts"
+      ],
+      "unexportedFiles": [
+        "src/bridge/distill.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "FrameCallback",
+        "GenCore",
+        "RenderView",
+        "TsMlProvider",
+        "XRMode",
+        "XRSessionHandle",
+        "createGenCore",
+        "loadStyleWeights"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/inverse.test.ts",
+        "test/wasm.test.ts"
+      ],
+      "internalImporterModules": [
+        "input",
+        "render",
+        "xr"
+      ],
+      "internalImporterFileCount": 4,
+      "tsFileCount": 4,
+      "loc": 502,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/bridge/distill.ts",
+        "src/bridge/providers.ts",
+        "src/bridge/python.ts",
+        "src/bridge/wasm.ts"
+      ]
+    },
+    {
+      "module": "build",
+      "verdict": "orphan",
+      "rationale": "In-session build tools; tested only - no export, no demo, no internal importer. Reachable from nothing in product.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/build/brush.ts",
+        "src/build/compile.ts",
+        "src/build/entities.ts",
+        "src/build/index.ts",
+        "src/build/rhythm.ts",
+        "src/build/seal.ts",
+        "src/build/session.ts"
+      ],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/build.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 7,
+      "loc": 1123,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported",
+        "no-demo",
+        "no-internal-importer",
+        "orphan-tested-island"
+      ],
+      "files": [
+        "src/build/brush.ts",
+        "src/build/compile.ts",
+        "src/build/entities.ts",
+        "src/build/index.ts",
+        "src/build/rhythm.ts",
+        "src/build/seal.ts",
+        "src/build/session.ts"
+      ]
+    },
+    {
+      "module": "characters",
+      "verdict": "template",
+      "rationale": "Procedural character generator; namespace-exported, tested, used by dialoguegen/integrated/questgen; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/characters/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/characters.test.ts",
+        "test/dialoguegen.test.ts",
+        "test/questgen.test.ts"
+      ],
+      "internalImporterModules": [
+        "dialoguegen",
+        "integrated",
+        "questgen"
+      ],
+      "internalImporterFileCount": 3,
+      "tsFileCount": 1,
+      "loc": 119,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/characters/index.ts"
+      ]
+    },
+    {
+      "module": "companies",
+      "verdict": "experimental",
+      "rationale": "Game-company audit integration; tested and used by integrated, unexported, no demo.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/companies/index.ts"
+      ],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/companies.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 206,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported",
+        "no-demo"
+      ],
+      "files": [
+        "src/companies/index.ts"
+      ]
+    },
+    {
+      "module": "contract",
+      "verdict": "core",
+      "rationale": "Canonical world contract; star-exported and tested, but no demo imports it and only rominverse imports it internally. file/integrated/session not export-reachable.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "star"
+      ],
+      "exportedPaths": [
+        "src/contract/director.ts",
+        "src/contract/gambit.ts",
+        "src/contract/index.ts"
+      ],
+      "unexportedFiles": [
+        "src/contract/file.ts",
+        "src/contract/integrated.ts",
+        "src/contract/session.ts"
+      ],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/contract-integrated.test.ts",
+        "test/contract.test.ts",
+        "test/rominverse.test.ts"
+      ],
+      "internalImporterModules": [
+        "rominverse"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 6,
+      "loc": 834,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export",
+        "no-demo"
+      ],
+      "files": [
+        "src/contract/director.ts",
+        "src/contract/file.ts",
+        "src/contract/gambit.ts",
+        "src/contract/index.ts",
+        "src/contract/integrated.ts",
+        "src/contract/session.ts"
+      ]
+    },
+    {
+      "module": "dev",
+      "verdict": "template",
+      "rationale": "Write-once dev math surface; namespace-exported and tested, but no demo and no internal importer.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/dev/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/dev-flexibility.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 2,
+      "loc": 84,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo",
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/dev/index.ts",
+        "src/dev/math.ts"
+      ]
+    },
+    {
+      "module": "dialoguegen",
+      "verdict": "template",
+      "rationale": "Seeded dialogue generator; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/dialoguegen/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/dialoguegen.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 125,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/dialoguegen/index.ts"
+      ]
+    },
+    {
+      "module": "director",
+      "verdict": "core",
+      "rationale": "Director takes/replay; star-exported, used via index in director demo, tested, imported by contract.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "star"
+      ],
+      "exportedPaths": [
+        "src/director/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/director.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "DirectorChannel",
+        "DirectorState",
+        "Player",
+        "Recorder",
+        "Take",
+        "advance",
+        "createPlayer",
+        "createRecorder",
+        "finishTake",
+        "parseTakeJson",
+        "play",
+        "punchIn",
+        "recordCue",
+        "recorderFromTake",
+        "sampleAction",
+        "sampleCamera",
+        "sampleEmission",
+        "sampleLight",
+        "serializeTake"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/contract.test.ts",
+        "test/director.test.ts"
+      ],
+      "internalImporterModules": [
+        "contract"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 5,
+      "loc": 563,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/director/evaluate.ts",
+        "src/director/index.ts",
+        "src/director/player.ts",
+        "src/director/recorder.ts",
+        "src/director/take.ts"
+      ]
+    },
+    {
+      "module": "economy",
+      "verdict": "template",
+      "rationale": "District economy simulation; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/economy/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/economy.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 139,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/economy/index.ts"
+      ]
+    },
+    {
+      "module": "editor",
+      "verdict": "template",
+      "rationale": "Editor core kit; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/editor/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/quest.ts",
+        "demo/studio.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/quest-gaps.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 50,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/editor/index.ts"
+      ]
+    },
+    {
+      "module": "gambit",
+      "verdict": "template",
+      "rationale": "Gambit Vanguard game template; demoed, tested, imported by contract, but unexported.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/gambit/index.ts",
+        "src/gambit/theme.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/gambit.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/contract.test.ts",
+        "test/gambit.test.ts"
+      ],
+      "internalImporterModules": [
+        "contract"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 2,
+      "loc": 112,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported"
+      ],
+      "files": [
+        "src/gambit/index.ts",
+        "src/gambit/theme.ts"
+      ]
+    },
+    {
+      "module": "game",
+      "verdict": "core",
+      "rationale": "Fixed-timestep game-feel/loop/character/replay; star-exported, demoed direct and via index, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "star"
+      ],
+      "exportedPaths": [
+        "src/game/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/gambit.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/desktop.ts",
+        "demo/director.ts",
+        "demo/living.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "LoopState",
+        "TICK_DT",
+        "makeLoop",
+        "stepLoop"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/dimensional-layers.test.ts",
+        "test/gamefeel.test.ts",
+        "test/tick-parity.test.ts"
+      ],
+      "internalImporterModules": [
+        "scene"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 4,
+      "loc": 328,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/game/character.ts",
+        "src/game/index.ts",
+        "src/game/loop.ts",
+        "src/game/replay.ts"
+      ]
+    },
+    {
+      "module": "gameplay",
+      "verdict": "template",
+      "rationale": "Gameplay/dialogue runtime rules for guided templates; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/gameplay/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/quest.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/quest-gaps.test.ts"
+      ],
+      "internalImporterModules": [
+        "dialoguegen",
+        "integrated"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 1,
+      "loc": 64,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/gameplay/index.ts"
+      ]
+    },
+    {
+      "module": "geo",
+      "verdict": "core",
+      "rationale": "Parametric/terrain/sky geometry; fully exported, demoed via index, heavily imported internally.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "star"
+      ],
+      "exportedPaths": [
+        "src/geo/parametric.ts",
+        "src/geo/rng.ts",
+        "src/geo/rocks.ts",
+        "src/geo/sky.ts",
+        "src/geo/terrain-dist.ts",
+        "src/geo/terrain.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/integrated.ts",
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "box",
+        "mulberry32",
+        "rock",
+        "scatterRocks",
+        "skyDome",
+        "sphere",
+        "terrain",
+        "torus"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/core.test.ts",
+        "test/eskf-world.test.ts",
+        "test/sh-oracle.test.ts",
+        "test/state.test.ts",
+        "test/terrain-dist.test.ts",
+        "test/terrain-field.test.ts",
+        "test/world.test.ts"
+      ],
+      "internalImporterModules": [
+        "audio",
+        "bridge",
+        "build",
+        "quantum",
+        "script",
+        "world"
+      ],
+      "internalImporterFileCount": 11,
+      "tsFileCount": 6,
+      "loc": 421,
+      "hasIndexTs": false,
+      "flags": [],
+      "files": [
+        "src/geo/parametric.ts",
+        "src/geo/rng.ts",
+        "src/geo/rocks.ts",
+        "src/geo/sky.ts",
+        "src/geo/terrain-dist.ts",
+        "src/geo/terrain.ts"
+      ]
+    },
+    {
+      "module": "guide",
+      "verdict": "template",
+      "rationale": "Guide/quality surface; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/guide/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/guide.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/guide.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 3,
+      "loc": 152,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/guide/guide.ts",
+        "src/guide/index.ts",
+        "src/guide/quality.ts"
+      ]
+    },
+    {
+      "module": "innovators",
+      "verdict": "experimental",
+      "rationale": "Clean-room innovator capability studies; demoed, tested, used by integrated, unexported.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/innovators/index.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/studio.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/innovators.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 227,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported"
+      ],
+      "files": [
+        "src/innovators/index.ts"
+      ]
+    },
+    {
+      "module": "input",
+      "verdict": "core",
+      "rationale": "Unified input rig; star-exported, used via index in 7 demos, tested; no internal importer.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "star"
+      ],
+      "exportedPaths": [
+        "src/input/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/director.ts",
+        "demo/import.ts",
+        "demo/integrated.ts",
+        "demo/living.ts",
+        "demo/main.ts",
+        "demo/v10.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "CameraRig",
+        "CapEnv",
+        "DesktopScheme",
+        "InputScheme",
+        "SchemeId",
+        "SchemeOverride",
+        "TouchScheme",
+        "XRInputScheme",
+        "collectCaps",
+        "pickScheme"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/input-v9.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 4,
+      "loc": 357,
+      "hasIndexTs": true,
+      "flags": [
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/input/detect.ts",
+        "src/input/index.ts",
+        "src/input/rig.ts",
+        "src/input/schemes.ts"
+      ]
+    },
+    {
+      "module": "integrated",
+      "verdict": "template",
+      "rationale": "Reference integrated world wiring the template systems together; namespace-exported, demoed, 11 test files import it.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/integrated/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/integrated.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/characters.test.ts",
+        "test/dialoguegen.test.ts",
+        "test/economy.test.ts",
+        "test/integrated.test.ts",
+        "test/modpackages.test.ts",
+        "test/questgen.test.ts",
+        "test/replay.test.ts",
+        "test/savesync.test.ts",
+        "test/vehicles.test.ts",
+        "test/weatherfx.test.ts",
+        "test/worldgraph.test.ts"
+      ],
+      "internalImporterModules": [
+        "contract"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 673,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/integrated/index.ts"
+      ]
+    },
+    {
+      "module": "interop",
+      "verdict": "template",
+      "rationale": "Engine interop exporters; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/interop/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/studio.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/interop.test.ts",
+        "test/studio.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 126,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/interop/index.ts"
+      ]
+    },
+    {
+      "module": "inverse",
+      "verdict": "experimental",
+      "rationale": "Inverse-rendering/solver research layer; only solvers/geograd/varpro export-reachable of 14 files, heavily tested (17 files), one via-index demo use.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "star",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/inverse/geograd.ts",
+        "src/inverse/solvers.ts",
+        "src/inverse/varpro.ts"
+      ],
+      "unexportedFiles": [
+        "src/inverse/changedetect.ts",
+        "src/inverse/conditioning.ts",
+        "src/inverse/forward.ts",
+        "src/inverse/jit.ts",
+        "src/inverse/losses.ts",
+        "src/inverse/qrcond.ts",
+        "src/inverse/rdalloc.ts",
+        "src/inverse/reduction.ts",
+        "src/inverse/robust.ts",
+        "src/inverse/selection.ts",
+        "src/inverse/specmodel.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/v10.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "solveLightPosition"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/change-detect.test.ts",
+        "test/conditioning.test.ts",
+        "test/forward.test.ts",
+        "test/geograd.test.ts",
+        "test/ggx-oracle.test.ts",
+        "test/jit-inverse.test.ts",
+        "test/losses.test.ts",
+        "test/rdalloc.test.ts",
+        "test/reduction.test.ts",
+        "test/robust-estimation.test.ts",
+        "test/robust-followup.test.ts",
+        "test/robust.test.ts",
+        "test/selection.test.ts",
+        "test/sh-oracle.test.ts",
+        "test/solvers.test.ts",
+        "test/varpro.test.ts",
+        "test/wald-basin.test.ts"
+      ],
+      "internalImporterModules": [
+        "material",
+        "render",
+        "scene"
+      ],
+      "internalImporterFileCount": 4,
+      "tsFileCount": 14,
+      "loc": 3421,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/inverse/changedetect.ts",
+        "src/inverse/conditioning.ts",
+        "src/inverse/forward.ts",
+        "src/inverse/geograd.ts",
+        "src/inverse/jit.ts",
+        "src/inverse/losses.ts",
+        "src/inverse/qrcond.ts",
+        "src/inverse/rdalloc.ts",
+        "src/inverse/reduction.ts",
+        "src/inverse/robust.ts",
+        "src/inverse/selection.ts",
+        "src/inverse/solvers.ts",
+        "src/inverse/specmodel.ts",
+        "src/inverse/varpro.ts"
+      ]
+    },
+    {
+      "module": "material",
+      "verdict": "core",
+      "rationale": "Shader/material runtime; only shader.ts export-reachable, graph.ts and tev.ts are not; demoed and tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "star"
+      ],
+      "exportedPaths": [
+        "src/material/shader.ts"
+      ],
+      "unexportedFiles": [
+        "src/material/graph.ts",
+        "src/material/tev.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/studio.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/integrated.ts",
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "buildMaterial"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/core.test.ts",
+        "test/dimensional-layers.test.ts",
+        "test/inverse.test.ts",
+        "test/studio.test.ts",
+        "test/tev-compress.test.ts"
+      ],
+      "internalImporterModules": [
+        "bridge",
+        "integrated",
+        "render",
+        "script"
+      ],
+      "internalImporterFileCount": 4,
+      "tsFileCount": 3,
+      "loc": 590,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/material/graph.ts",
+        "src/material/shader.ts",
+        "src/material/tev.ts"
+      ]
+    },
+    {
+      "module": "math",
+      "verdict": "core",
+      "rationale": "Deterministic math/SDF foundation; 8 of 14 files export-reachable, 38 internal importer files, 37 test files.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "star",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/math/conservative.ts",
+        "src/math/interval-march.ts",
+        "src/math/mat.ts",
+        "src/math/noisegrad.ts",
+        "src/math/overrelax.ts",
+        "src/math/quat.ts",
+        "src/math/sdf.ts",
+        "src/math/vec.ts"
+      ],
+      "unexportedFiles": [
+        "src/math/bandlimit.ts",
+        "src/math/determinism.ts",
+        "src/math/fperror.ts",
+        "src/math/lipschitz.ts",
+        "src/math/normals.ts",
+        "src/math/rigid.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/desktop.ts",
+        "demo/director.ts",
+        "demo/import.ts",
+        "demo/integrated.ts",
+        "demo/living.ts",
+        "demo/main.ts",
+        "demo/v10.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "SdfNode",
+        "Uniforms",
+        "Vec3",
+        "fromAxisAngle",
+        "marchRay",
+        "quatMultiply"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/acoustics.test.ts",
+        "test/bandlimit.test.ts",
+        "test/conservative.test.ts",
+        "test/core.test.ts",
+        "test/desktop.test.ts",
+        "test/determinism.test.ts",
+        "test/dev-flexibility.test.ts",
+        "test/emission-field.test.ts",
+        "test/eskf-world.test.ts",
+        "test/forward.test.ts",
+        "test/foveation.test.ts",
+        "test/fperror.test.ts",
+        "test/gamefeel.test.ts",
+        "test/geograd.test.ts",
+        "test/ggx-oracle.test.ts",
+        "test/glsl-contract.test.ts",
+        "test/grid-heights.test.ts",
+        "test/interval-march.test.ts",
+        "test/lipschitz.test.ts",
+        "test/living-world.test.ts",
+        "test/losses.test.ts",
+        "test/noisegrad.test.ts",
+        "test/normals.test.ts",
+        "test/overrelax.test.ts",
+        "test/rdalloc.test.ts",
+        "test/rigid.test.ts",
+        "test/sdf.test.ts",
+        "test/semantic.test.ts",
+        "test/sh-oracle.test.ts",
+        "test/temporal.test.ts",
+        "test/terrain-dist.test.ts",
+        "test/terrain-field.test.ts",
+        "test/tick-parity.test.ts",
+        "test/varpro.test.ts",
+        "test/vecmath.test.ts",
+        "test/xpbd-contact.test.ts",
+        "test/xrcam.test.ts"
+      ],
+      "internalImporterModules": [
+        "audio",
+        "bridge",
+        "characters",
+        "dev",
+        "dialoguegen",
+        "director",
+        "economy",
+        "game",
+        "geo",
+        "input",
+        "inverse",
+        "physics",
+        "questgen",
+        "render",
+        "scene",
+        "weatherfx",
+        "world",
+        "xr"
+      ],
+      "internalImporterFileCount": 38,
+      "tsFileCount": 14,
+      "loc": 2408,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/math/bandlimit.ts",
+        "src/math/conservative.ts",
+        "src/math/determinism.ts",
+        "src/math/fperror.ts",
+        "src/math/interval-march.ts",
+        "src/math/lipschitz.ts",
+        "src/math/mat.ts",
+        "src/math/noisegrad.ts",
+        "src/math/normals.ts",
+        "src/math/overrelax.ts",
+        "src/math/quat.ts",
+        "src/math/rigid.ts",
+        "src/math/sdf.ts",
+        "src/math/vec.ts"
+      ]
+    },
+    {
+      "module": "modpackages",
+      "verdict": "template",
+      "rationale": "Declarative mod package format; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/modpackages/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/modpackages.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 217,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/modpackages/index.ts"
+      ]
+    },
+    {
+      "module": "net",
+      "verdict": "core",
+      "rationale": "Session/WebRTC/matchmaking/signaling; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/net/index.ts"
+      ],
+      "unexportedFiles": [
+        "src/net/matchmaking.ts",
+        "src/net/signaling.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/ceiling.ts",
+        "demo/complete.ts",
+        "demo/studio.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/completeness.test.ts",
+        "test/matchmaking.test.ts",
+        "test/quest-gaps.test.ts",
+        "test/studio.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated",
+        "publish"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 5,
+      "loc": 1223,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/net/index.ts",
+        "src/net/matchmaking.ts",
+        "src/net/session.ts",
+        "src/net/signaling.ts",
+        "src/net/webrtc.ts"
+      ]
+    },
+    {
+      "module": "own",
+      "verdict": "orphan",
+      "rationale": "Ownership/provenance module; 6 test files import it but no export, no demo, no internal importer. Tested island.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/own/chain.ts",
+        "src/own/ed25519.ts",
+        "src/own/evm.ts",
+        "src/own/flow.ts",
+        "src/own/index.ts",
+        "src/own/mint.ts",
+        "src/own/provenance.ts",
+        "src/own/registry.ts",
+        "src/own/rights.ts",
+        "src/own/sha512.ts"
+      ],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/own-ed25519.test.ts",
+        "test/own-evm.test.ts",
+        "test/own-flow.test.ts",
+        "test/own-mint.test.ts",
+        "test/own-provenance.test.ts",
+        "test/own-sha512.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 10,
+      "loc": 2299,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported",
+        "no-demo",
+        "no-internal-importer",
+        "orphan-tested-island"
+      ],
+      "files": [
+        "src/own/chain.ts",
+        "src/own/ed25519.ts",
+        "src/own/evm.ts",
+        "src/own/flow.ts",
+        "src/own/index.ts",
+        "src/own/mint.ts",
+        "src/own/provenance.ts",
+        "src/own/registry.ts",
+        "src/own/rights.ts",
+        "src/own/sha512.ts"
+      ]
+    },
+    {
+      "module": "physics",
+      "verdict": "core",
+      "rationale": "Particles plus SDF collision/depth; only particles/particleMesh export-reachable, collide.ts and depth.ts are not; demoed and tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/physics/particleMesh.ts",
+        "src/physics/particles.ts"
+      ],
+      "unexportedFiles": [
+        "src/physics/collide.ts",
+        "src/physics/depth.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/quest.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/integrated.ts",
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "Collider",
+        "ParticleSystem",
+        "particleGeometry",
+        "writeParticles"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/collide.test.ts",
+        "test/physics.test.ts",
+        "test/quest-gaps.test.ts",
+        "test/xpbd-contact.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated",
+        "scene"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 4,
+      "loc": 892,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/physics/collide.ts",
+        "src/physics/depth.ts",
+        "src/physics/particleMesh.ts",
+        "src/physics/particles.ts"
+      ]
+    },
+    {
+      "module": "publish",
+      "verdict": "template",
+      "rationale": "Publish bundle/store kit; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/publish/index.ts"
+      ],
+      "unexportedFiles": [
+        "src/publish/store.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/complete.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/completeness.test.ts",
+        "test/store.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 3,
+      "loc": 141,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/publish/bundle.ts",
+        "src/publish/index.ts",
+        "src/publish/store.ts"
+      ]
+    },
+    {
+      "module": "quantum",
+      "verdict": "experimental",
+      "rationale": "Quantum-inspired optimization; demoed (3), tested, used by ai/integrated, but unexported.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/quantum/index.ts",
+        "src/quantum/live.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/live-quality.ts",
+        "demo/quantum.ts",
+        "demo/self-improve.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/live-quality.test.ts",
+        "test/quantum.test.ts"
+      ],
+      "internalImporterModules": [
+        "ai",
+        "integrated"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 2,
+      "loc": 1083,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported"
+      ],
+      "files": [
+        "src/quantum/index.ts",
+        "src/quantum/live.ts"
+      ]
+    },
+    {
+      "module": "quest",
+      "verdict": "experimental",
+      "rationale": "Quest/Horizon platform targeting and APK; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/quest/index.ts"
+      ],
+      "unexportedFiles": [
+        "src/quest/apk.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/quest.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/quest-gaps.test.ts",
+        "test/studio.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 2,
+      "loc": 222,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/quest/apk.ts",
+        "src/quest/index.ts"
+      ]
+    },
+    {
+      "module": "questgen",
+      "verdict": "template",
+      "rationale": "Quest generator; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/questgen/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/questgen.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 148,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/questgen/index.ts"
+      ]
+    },
+    {
+      "module": "render",
+      "verdict": "core",
+      "rationale": "Renderer/raymarch/frame/quality stack; 6 of 12 files export-reachable, demoed direct and via index, 13 test files.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "star",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/render/frame.ts",
+        "src/render/quality-baselines.ts",
+        "src/render/raymarch.ts",
+        "src/render/renderer.ts",
+        "src/render/telemetry.ts",
+        "src/render/temporal.ts"
+      ],
+      "unexportedFiles": [
+        "src/render/ceiling.ts",
+        "src/render/foveation.ts",
+        "src/render/gbuffer.ts",
+        "src/render/probes.ts",
+        "src/render/reference.ts",
+        "src/render/webgpu.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/ceiling.ts",
+        "demo/studio.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/desktop.ts",
+        "demo/director.ts",
+        "demo/import.ts",
+        "demo/integrated.ts",
+        "demo/living.ts",
+        "demo/main.ts",
+        "demo/v10.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "RaymarchRenderer",
+        "Renderer",
+        "ScaleGovernor",
+        "cameraBasis",
+        "detectQualityTier",
+        "evaluateBudget",
+        "probeTierSignals"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/ceiling.test.ts",
+        "test/desktop.test.ts",
+        "test/dev-flexibility.test.ts",
+        "test/dimensional-layers.test.ts",
+        "test/foveation.test.ts",
+        "test/glsl-contract.test.ts",
+        "test/interval-march.test.ts",
+        "test/quality-baselines.test.ts",
+        "test/reference.test.ts",
+        "test/studio.test.ts",
+        "test/temporal.test.ts",
+        "test/terrain-field.test.ts",
+        "test/xrcam.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated",
+        "scene",
+        "xr"
+      ],
+      "internalImporterFileCount": 3,
+      "tsFileCount": 12,
+      "loc": 2794,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/render/ceiling.ts",
+        "src/render/foveation.ts",
+        "src/render/frame.ts",
+        "src/render/gbuffer.ts",
+        "src/render/probes.ts",
+        "src/render/quality-baselines.ts",
+        "src/render/raymarch.ts",
+        "src/render/reference.ts",
+        "src/render/renderer.ts",
+        "src/render/telemetry.ts",
+        "src/render/temporal.ts",
+        "src/render/webgpu.ts"
+      ]
+    },
+    {
+      "module": "replay",
+      "verdict": "template",
+      "rationale": "Replay/spectator format; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/replay/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/replay.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 136,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/replay/index.ts"
+      ]
+    },
+    {
+      "module": "rominverse",
+      "verdict": "experimental",
+      "rationale": "ROM-inverse research surface; index and catalog star-exported, genome and learned-blocks files not export-reachable; tested, no demo, no internal importer. File names only, no catalog/genome titles recorded.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "star"
+      ],
+      "exportedPaths": [
+        "src/rominverse/catalog.ts",
+        "src/rominverse/index.ts"
+      ],
+      "unexportedFiles": [
+        "src/rominverse/genome.ts",
+        "src/rominverse/learned-blocks.ts"
+      ],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/genome.test.ts",
+        "test/learned-blocks.test.ts",
+        "test/rominverse.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 4,
+      "loc": 1356,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export",
+        "no-demo",
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/rominverse/catalog.ts",
+        "src/rominverse/genome.ts",
+        "src/rominverse/index.ts",
+        "src/rominverse/learned-blocks.ts"
+      ]
+    },
+    {
+      "module": "savesync",
+      "verdict": "template",
+      "rationale": "Save sync format; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/savesync/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/savesync.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 130,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/savesync/index.ts"
+      ]
+    },
+    {
+      "module": "scene",
+      "verdict": "core",
+      "rationale": "Scene graph, grid, city, desktop, living world; all 10 files export-reachable (layers type-only), demoed, 16 test files, 16 internal importer files.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/scene/city.ts",
+        "src/scene/components.ts",
+        "src/scene/deadramp.ts",
+        "src/scene/desktop.ts",
+        "src/scene/emission-field.ts",
+        "src/scene/grid.ts",
+        "src/scene/layers.ts",
+        "src/scene/living.ts",
+        "src/scene/node.ts",
+        "src/scene/terrain-field.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/deadramp.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/deadramp.ts",
+        "demo/desktop.ts",
+        "demo/director.ts",
+        "demo/import.ts",
+        "demo/integrated.ts",
+        "demo/living.ts",
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "BuiltCity",
+        "CITY_DEFAULT_TOLERANCES",
+        "Camera",
+        "CitySpec",
+        "DESKTOP_PANELS",
+        "DESKTOP_TITLES",
+        "DesktopArrangement",
+        "DesktopCamera",
+        "DesktopEvent",
+        "DesktopFrameRect",
+        "DesktopPanelId",
+        "DesktopSheet",
+        "DesktopState",
+        "Geometry",
+        "GridTerrainField",
+        "HEADER_HEIGHT",
+        "Light",
+        "LivingWorld",
+        "Material",
+        "Mesh",
+        "PAINT_PALETTE",
+        "PANEL_DEPTH",
+        "PANEL_HEIGHT",
+        "SceneNode",
+        "Script",
+        "applyDesktopEvent",
+        "blendCitySpecs",
+        "buildCity",
+        "checkCityStats",
+        "cityDigest",
+        "cityToGrid",
+        "desktopArrangementForAspect",
+        "desktopCameraForAspect",
+        "desktopDigest",
+        "desktopLayout",
+        "desktopPanelTransform",
+        "desktopSdf",
+        "evaluateDesktopSheet",
+        "fitCitySpec",
+        "makeDesktopState",
+        "makeGridTerrain",
+        "makeLivingWorld",
+        "marchTerrain",
+        "measureCity",
+        "panelLocal",
+        "parseDesktopSheet",
+        "pickDesktopPanel",
+        "serializeDesktopSheet",
+        "shadeDesktop",
+        "specMean"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/city-import.test.ts",
+        "test/city-mesh-import.test.ts",
+        "test/core.test.ts",
+        "test/deadramp-import.test.ts",
+        "test/desktop.test.ts",
+        "test/dev-flexibility.test.ts",
+        "test/dimensional-layers.test.ts",
+        "test/director.test.ts",
+        "test/emission-field.test.ts",
+        "test/grid-heights.test.ts",
+        "test/input-v9.test.ts",
+        "test/interval-march.test.ts",
+        "test/living-world.test.ts",
+        "test/robust-estimation.test.ts",
+        "test/script.test.ts",
+        "test/terrain-field.test.ts"
+      ],
+      "internalImporterModules": [
+        "bridge",
+        "geo",
+        "input",
+        "material",
+        "math",
+        "physics",
+        "render",
+        "script",
+        "world",
+        "xr"
+      ],
+      "internalImporterFileCount": 16,
+      "tsFileCount": 10,
+      "loc": 6053,
+      "hasIndexTs": false,
+      "flags": [],
+      "files": [
+        "src/scene/city.ts",
+        "src/scene/components.ts",
+        "src/scene/deadramp.ts",
+        "src/scene/desktop.ts",
+        "src/scene/emission-field.ts",
+        "src/scene/grid.ts",
+        "src/scene/layers.ts",
+        "src/scene/living.ts",
+        "src/scene/node.ts",
+        "src/scene/terrain-field.ts"
+      ]
+    },
+    {
+      "module": "script",
+      "verdict": "core",
+      "rationale": "Scripting runtime; star-exported via its index, used via index in demo, tested, imported by audio/build/world.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "star"
+      ],
+      "exportedPaths": [
+        "src/script/index.ts"
+      ],
+      "unexportedFiles": [
+        "src/script/bodies.ts",
+        "src/script/sandbox.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "SceneEntityBackend",
+        "ScriptRuntime",
+        "floatScript"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/build.test.ts",
+        "test/first-light.test.ts",
+        "test/script.test.ts",
+        "test/world.test.ts"
+      ],
+      "internalImporterModules": [
+        "audio",
+        "build",
+        "world"
+      ],
+      "internalImporterFileCount": 7,
+      "tsFileCount": 6,
+      "loc": 1538,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/script/api.ts",
+        "src/script/bodies.ts",
+        "src/script/index.ts",
+        "src/script/refScripts.ts",
+        "src/script/runtime.ts",
+        "src/script/sandbox.ts"
+      ]
+    },
+    {
+      "module": "sensors",
+      "verdict": "experimental",
+      "rationale": "Sensor ingestion stub (50 LOC); demoed and tested, unexported, no internal importer.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/sensors/index.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/sensors.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/sensors.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 1,
+      "loc": 50,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported",
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/sensors/index.ts"
+      ]
+    },
+    {
+      "module": "state",
+      "verdict": "core",
+      "rationale": "Distributed state graph / order law; tested and imported by build/own, but unexported and no demo - core logic missing from public surface.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/state/hash.ts",
+        "src/state/index.ts",
+        "src/state/node.ts",
+        "src/state/ops.ts",
+        "src/state/reduce.ts",
+        "src/state/types.ts"
+      ],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/build.test.ts",
+        "test/own-flow.test.ts",
+        "test/own-mint.test.ts",
+        "test/own-provenance.test.ts",
+        "test/state.test.ts"
+      ],
+      "internalImporterModules": [
+        "build",
+        "own"
+      ],
+      "internalImporterFileCount": 5,
+      "tsFileCount": 6,
+      "loc": 755,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported",
+        "no-demo"
+      ],
+      "files": [
+        "src/state/hash.ts",
+        "src/state/index.ts",
+        "src/state/node.ts",
+        "src/state/ops.ts",
+        "src/state/reduce.ts",
+        "src/state/types.ts"
+      ]
+    },
+    {
+      "module": "synesthesia",
+      "verdict": "experimental",
+      "rationale": "Synesthesia horror sketch (17 LOC); demoed and tested, unexported, no internal importer.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/synesthesia/index.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/synesthesia.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/synesthesia.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 1,
+      "loc": 17,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported",
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/synesthesia/index.ts"
+      ]
+    },
+    {
+      "module": "tactics",
+      "verdict": "template",
+      "rationale": "Turn-based tactics template; demoed, tested, used by contract/gambit, but unexported.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/tactics/index.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/gambit.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/tactics.test.ts"
+      ],
+      "internalImporterModules": [
+        "contract",
+        "gambit"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 1,
+      "loc": 87,
+      "hasIndexTs": true,
+      "flags": [
+        "unexported"
+      ],
+      "files": [
+        "src/tactics/index.ts"
+      ]
+    },
+    {
+      "module": "ui",
+      "verdict": "core",
+      "rationale": "Tuning deck exported and demoed via index; accessibility.ts not export-reachable but demoed directly (2 demos).",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/ui/tuning.ts"
+      ],
+      "unexportedFiles": [
+        "src/ui/accessibility.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/batch.ts",
+        "demo/integrated.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/v10.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "ParamRegistry",
+        "TUNING_DECK_CSS",
+        "mountTuningDeck"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/director-accessibility.test.ts",
+        "test/tuning.test.ts"
+      ],
+      "internalImporterModules": [
+        "characters",
+        "integrated"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 2,
+      "loc": 500,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/ui/accessibility.ts",
+        "src/ui/tuning.ts"
+      ]
+    },
+    {
+      "module": "unified",
+      "verdict": "experimental",
+      "rationale": "New unified playthrough journey; untracked in working tree at audit time, demoed by demo/play.ts and tested, unexported, no internal importer.",
+      "exportedFromIndex": false,
+      "exportKinds": [],
+      "exportedPaths": [],
+      "unexportedFiles": [
+        "src/unified/journey.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/play.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/unified.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 1,
+      "loc": 65,
+      "hasIndexTs": false,
+      "flags": [
+        "unexported",
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/unified/journey.ts"
+      ]
+    },
+    {
+      "module": "vehicles",
+      "verdict": "template",
+      "rationale": "Vehicle/mount handling profiles; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/vehicles/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/vehicles.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 87,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/vehicles/index.ts"
+      ]
+    },
+    {
+      "module": "voice",
+      "verdict": "template",
+      "rationale": "Voice kit; namespace-exported, demoed, tested.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/voice/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/voice.ts"
+      ],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/voice.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 2,
+      "loc": 177,
+      "hasIndexTs": true,
+      "flags": [],
+      "files": [
+        "src/voice/index.ts",
+        "src/voice/voice.ts"
+      ]
+    },
+    {
+      "module": "weatherfx",
+      "verdict": "template",
+      "rationale": "Weather particle/fog/wind data; namespace-exported, tested, used by integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/weatherfx/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/weatherfx.test.ts"
+      ],
+      "internalImporterModules": [
+        "integrated"
+      ],
+      "internalImporterFileCount": 1,
+      "tsFileCount": 1,
+      "loc": 93,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/weatherfx/index.ts"
+      ]
+    },
+    {
+      "module": "world",
+      "verdict": "core",
+      "rationale": "World composition/climate/citygen/semantic; only semantic.ts export-reachable of 11 files, yet 10 internal importer files and 11 test files - largest partial-export gap.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named",
+        "type-only"
+      ],
+      "exportedPaths": [
+        "src/world/semantic.ts"
+      ],
+      "unexportedFiles": [
+        "src/world/citygen.ts",
+        "src/world/climate.ts",
+        "src/world/field.ts",
+        "src/world/index.ts",
+        "src/world/loader.ts",
+        "src/world/portals.ts",
+        "src/world/samples.ts",
+        "src/world/types.ts",
+        "src/world/wind.ts",
+        "src/world/zones.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [
+        "demo/batch.ts"
+      ],
+      "demoViaIndexFiles": [
+        "demo/v10.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "SEMANTIC_SLIDERS",
+        "demoUniforms",
+        "evalSemantics"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/citygen.test.ts",
+        "test/climate.test.ts",
+        "test/dialoguegen.test.ts",
+        "test/economy.test.ts",
+        "test/first-light.test.ts",
+        "test/questgen.test.ts",
+        "test/semantic.test.ts",
+        "test/vehicles.test.ts",
+        "test/weatherfx.test.ts",
+        "test/world.test.ts",
+        "test/worldgraph.test.ts"
+      ],
+      "internalImporterModules": [
+        "build",
+        "dialoguegen",
+        "economy",
+        "integrated",
+        "questgen",
+        "script",
+        "vehicles",
+        "weatherfx",
+        "worldgraph"
+      ],
+      "internalImporterFileCount": 10,
+      "tsFileCount": 11,
+      "loc": 3228,
+      "hasIndexTs": true,
+      "flags": [
+        "partial-export"
+      ],
+      "files": [
+        "src/world/citygen.ts",
+        "src/world/climate.ts",
+        "src/world/field.ts",
+        "src/world/index.ts",
+        "src/world/loader.ts",
+        "src/world/portals.ts",
+        "src/world/samples.ts",
+        "src/world/semantic.ts",
+        "src/world/types.ts",
+        "src/world/wind.ts",
+        "src/world/zones.ts"
+      ]
+    },
+    {
+      "module": "worldgraph",
+      "verdict": "template",
+      "rationale": "World graph linking city/landmarks/dungeon/portals; namespace-exported, tested, used by economy/integrated; no demo.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "namespace"
+      ],
+      "exportedPaths": [
+        "src/worldgraph/index.ts"
+      ],
+      "unexportedFiles": [],
+      "usedByDemo": false,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [],
+      "demoViaIndexSymbols": [],
+      "tested": true,
+      "testFiles": [
+        "test/economy.test.ts",
+        "test/worldgraph.test.ts"
+      ],
+      "internalImporterModules": [
+        "economy",
+        "integrated"
+      ],
+      "internalImporterFileCount": 2,
+      "tsFileCount": 1,
+      "loc": 144,
+      "hasIndexTs": true,
+      "flags": [
+        "no-demo"
+      ],
+      "files": [
+        "src/worldgraph/index.ts"
+      ]
+    },
+    {
+      "module": "xr",
+      "verdict": "core",
+      "rationale": "WebXR/inline providers exported and demoed via index; camera.ts not export-reachable; tested, no internal importer.",
+      "exportedFromIndex": true,
+      "exportKinds": [
+        "named"
+      ],
+      "exportedPaths": [
+        "src/xr/inline.ts",
+        "src/xr/webxr.ts"
+      ],
+      "unexportedFiles": [
+        "src/xr/camera.ts"
+      ],
+      "usedByDemo": true,
+      "demoDirectFiles": [],
+      "demoViaIndexFiles": [
+        "demo/batch.ts",
+        "demo/integrated.ts",
+        "demo/main.ts"
+      ],
+      "demoViaIndexSymbols": [
+        "InlineProvider",
+        "WebXRProvider"
+      ],
+      "tested": true,
+      "testFiles": [
+        "test/eskf-world.test.ts",
+        "test/xrcam.test.ts"
+      ],
+      "internalImporterModules": [],
+      "internalImporterFileCount": 0,
+      "tsFileCount": 3,
+      "loc": 592,
+      "hasIndexTs": false,
+      "flags": [
+        "partial-export",
+        "no-internal-importer"
+      ],
+      "files": [
+        "src/xr/camera.ts",
+        "src/xr/inline.ts",
+        "src/xr/webxr.ts"
+      ]
+    }
+  ]
+}

@@ -140,3 +140,16 @@ export * as savesync from './savesync/index.js';
 export * as modpackages from './modpackages/index.js';
 export * as replay from './replay/index.js';
 export * as integrated from './integrated/index.js';
+
+export * as aaa from './aaa/index.js';
+export * as biosignals from './biosignals/index.js';
+export * as genreBlocks from './blocks/index.js';
+export * as companies from './companies/index.js';
+export * as gambit from './gambit/index.js';
+export * as innovators from './innovators/index.js';
+export * as quantum from './quantum/index.js';
+export * as sensors from './sensors/index.js';
+export * as state from './state/index.js';
+export * as synesthesia from './synesthesia/index.js';
+export * as tactics from './tactics/index.js';
+export * as unified from './unified/journey.js';

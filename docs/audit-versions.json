@@ -1,0 +1,1518 @@
+[
+  {
+    "version": "3.41.0",
+    "entry_label": null,
+    "date": "2026-12-24",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Integrated world migrated onto canonical world contract; contract file load/save/replay; deterministic session recording/replay; golden-path qualification metrics",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/contract/integrated.ts",
+        "src/contract/file.ts",
+        "src/contract/session.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": "partial: contract/file.ts and contract/session.ts are test-only, not exported from src/index.ts and not imported by any demo",
+    "orphaned": true
+  },
+  {
+    "version": "3.40.0",
+    "entry_label": "tag-only",
+    "date": "2026-12-24",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Canonical world contract (seed + parameter sheet + op log) and golden path; contract hashing/serialization",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/contract/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html (via contract/integrated)"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.39.0",
+    "entry_label": null,
+    "date": "2026-12-20",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Direct mesh control: drag joints, grab/rotate/scale hotkey grammar, rig-to-mesh, skinned mesh in engine surface",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/anim/mesh-control.ts",
+        "src/anim/runtime.ts"
+      ],
+      "demo_surface": "demo/anim.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.38.2",
+    "entry_label": null,
+    "date": "2026-12-20",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Mobile aim joystick for the tactics-duel template",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/gambit/index.ts"
+      ],
+      "demo_surface": "demo/gambit.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.38.1",
+    "entry_label": null,
+    "date": "2026-12-20",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Mobile duel control fixes and per-side piece colors",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/gambit/index.ts",
+        "src/gambit/theme.ts"
+      ],
+      "demo_surface": "demo/gambit.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.38.0",
+    "entry_label": null,
+    "date": "2026-12-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Tactics-duel game rebuilt in-engine; also a genre-blocks preset; playable 3D board with picking and duels",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/gambit/index.ts",
+        "src/blocks/index.ts",
+        "src/contract/gambit.ts"
+      ],
+      "demo_surface": "demo/gambit.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.37.0",
+    "entry_label": null,
+    "date": "2026-12-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Tactics engine (board, units, duel, AI move choice); genre-blocks graph execution ordering",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/tactics/index.ts",
+        "src/blocks/index.ts"
+      ],
+      "demo_surface": "demo/gambit.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.36.0",
+    "entry_label": null,
+    "date": "2026-12-16",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Genre Blocks: predefined game-function blocks, presets, validation, code generation, graph execution",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/blocks/index.ts"
+      ],
+      "demo_surface": "demo/blocks.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.35.0",
+    "entry_label": null,
+    "date": "2026-12-15",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Synesthesia horror system: sound-revealed color field, procedural maze, hearing-driven threat",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/synesthesia/index.ts"
+      ],
+      "demo_surface": "demo/synesthesia.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.34.0",
+    "entry_label": null,
+    "date": "2026-12-15",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "EEG/EMG ingestion: canonical biosignal frames, CSV import, waveform/control mapping",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/biosignals/index.ts"
+      ],
+      "demo_surface": "demo/biosignals.html"
+    },
+    "gap": "not exported from src/index.ts; reachable only via its demo",
+    "orphaned": true
+  },
+  {
+    "version": "3.33.0",
+    "entry_label": null,
+    "date": "2026-12-14",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Device sensor ingestion: canonical metric frames, voxel downsampling, occupancy grid, dataset records",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/sensors/index.ts"
+      ],
+      "demo_surface": "demo/sensors.html"
+    },
+    "gap": "not exported from src/index.ts; reachable only via its demo",
+    "orphaned": true
+  },
+  {
+    "version": "3.32.1",
+    "entry_label": null,
+    "date": "2026-12-14",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Integrated-world menu open/close fix with persistent control",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.32.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Replay/spectator: input frames, deterministic re-simulation verification, ghost comparison, HUD checksums",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/replay/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.31.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Mod package format with permission sandbox for declarative actions; two integrated sample packages",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/modpackages/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.30.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Save-game cloud-sync format: flattened snapshot, delta encoding, integrated progression export/import",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/savesync/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.29.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Particle/weather rendering data generated deterministically from seed, climate, tick, player state",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/weatherfx/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.28.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Economy simulation: district markets, trade routes over world graph, shortages, HUD price index",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/economy/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.27.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Seeded dialogue generation bound to speaker, role, faction, reputation, season",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/dialoguegen/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.26.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Dungeon-to-city world graph with route finding, travel time, portal rings and fast travel",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/worldgraph/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.25.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Vehicle/mount handling profiles and integrated drive mode",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/vehicles/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.24.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Quest generation from world state with solvability validation over the road graph",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/questgen/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.23.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Procedural character generator; integrated six-NPC cast",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/characters/index.ts",
+        "src/integrated/index.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.22.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Integrated world runtime composing the 3.6-3.21 systems into third-person playable district; box geometry",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/integrated/index.ts",
+        "src/geo/parametric.ts"
+      ],
+      "demo_surface": "demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.21.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Behavior trees/utility AI, climate, city district generation, adaptive music director, accessibility profiles",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/ai/behavior.ts",
+        "src/world/climate.ts",
+        "src/world/citygen.ts",
+        "src/audio/director.ts",
+        "src/ui/accessibility.ts"
+      ],
+      "demo_surface": "demo/batch.html + demo/integrated.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.20.0",
+    "entry_label": "tag-only",
+    "date": "2026-12-13",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "NPC recursive self-improvement: bounded mutations, sandbox promotion gate, template variants",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/ai/self-improve.ts"
+      ],
+      "demo_surface": "demo/self-improve.html + src/integrated/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.19.0",
+    "entry_label": null,
+    "date": "2026-12-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Live world-quality optimization loop tuning parameters against measured quality",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/quantum/live.ts"
+      ],
+      "demo_surface": "demo/live-quality.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.18.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Quantum-inspired optimization (Bayesian/QUBO-style search) over world parameters",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/quantum/index.ts"
+      ],
+      "demo_surface": "demo/quantum.html + src/integrated/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.17.1",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "XR simulator proof-package fix",
+    "verdict": "superseded",
+    "carrier": {
+      "modules": [
+        "src/quest/index.ts",
+        "src/xr/webxr.ts"
+      ],
+      "demo_surface": "demo/quest.html"
+    },
+    "gap": "proof artifact only; no new runtime capability",
+    "orphaned": false
+  },
+  {
+    "version": "3.17.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Rendering ceiling (SDF-to-mesh, BVH, PBR shading), procedural content systems, matchmaking, store packaging",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/render/ceiling.ts",
+        "src/aaa/index.ts",
+        "src/net/matchmaking.ts",
+        "src/publish/store.ts"
+      ],
+      "demo_surface": "demo/ceiling.html + src/integrated/index.ts"
+    },
+    "gap": "aaa/matchmaking/store have no dedicated demo surface",
+    "orphaned": true
+  },
+  {
+    "version": "3.16.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Company/platform audit registry, platform manifest exporters, clean-room live-ops systems (seasons, experiments, ratings, splits, validators)",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/companies/index.ts"
+      ],
+      "demo_surface": "src/integrated/index.ts (no dedicated demo)"
+    },
+    "gap": "no demo surface; exercised only through integrated runtime and tests",
+    "orphaned": true
+  },
+  {
+    "version": "3.15.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Unified studio editor, material graph editor, WebGPU renderer path, paste-code signaling, headset package shell, interop exporters, probes",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/editor/index.ts",
+        "src/material/graph.ts",
+        "src/render/webgpu.ts",
+        "src/net/signaling.ts",
+        "src/quest/apk.ts",
+        "src/interop/index.ts",
+        "src/render/probes.ts"
+      ],
+      "demo_surface": "demo/studio.html"
+    },
+    "gap": "partial: quest/apk.ts is not imported by any demo or src module (test/generator only)",
+    "orphaned": true
+  },
+  {
+    "version": "3.14.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Innovator study plus clean-room systems: prefabs, modifiers, signal bus, logic graph, cluster LOD, adaptive resolution, NPC schedules, seed share codes, warped fields",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/innovators/index.ts"
+      ],
+      "demo_surface": "src/integrated/index.ts + demo/studio.html (seed codes only)"
+    },
+    "gap": "no dedicated demo for most innovator systems",
+    "orphaned": true
+  },
+  {
+    "version": "3.13.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Headset targeting/profile and session budget, OS classification study, unified editor core, gameplay/dialogue systems, WebRTC transport, physics depth",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/quest/index.ts",
+        "src/editor/index.ts",
+        "src/gameplay/index.ts",
+        "src/net/webrtc.ts",
+        "src/physics/depth.ts"
+      ],
+      "demo_surface": "demo/quest.html + demo/studio.html + demo/complete.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.12.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog-only",
+    "has_git_tag": false,
+    "added": "Completeness audit; navigation/AI, animation runtime, deterministic lockstep multiplayer, publishing bundle/save slots/playable export, guided steps",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/ai/index.ts",
+        "src/anim/index.ts",
+        "src/net/index.ts",
+        "src/publish/index.ts"
+      ],
+      "demo_surface": "demo/complete.html"
+    },
+    "gap": "changelog entry has no git tag (only such entry)",
+    "orphaned": false
+  },
+  {
+    "version": "3.11.0",
+    "entry_label": "tag-only",
+    "date": "2026-12-13",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Quality-gate infrastructure with measured claims in the guided builder",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/guide/quality.ts",
+        "src/guide/guide.ts"
+      ],
+      "demo_surface": "demo/guide.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.10.0",
+    "entry_label": "tag-only",
+    "date": "2026-12-13",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Guided order-of-operations builder with advanced toggle",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/guide/guide.ts",
+        "src/guide/index.ts"
+      ],
+      "demo_surface": "demo/guide.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.9.0",
+    "entry_label": "tag-only",
+    "date": "2026-12-13",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Procedural voice models, default voice plus uploadable per-character/world voices",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/voice/voice.ts",
+        "src/voice/index.ts"
+      ],
+      "demo_surface": "demo/voice.html + src/integrated/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.8.0",
+    "entry_label": "tag-only",
+    "date": "2026-12-13",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Unified inverse pipeline: inverse rendering plus BSP level export in one pipeline",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/blender/unified.ts",
+        "src/blender/bsp-inverse.ts"
+      ],
+      "demo_surface": "demo/blender-inverse.html + src/integrated/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.7.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "BSP/entity inverse level: occupancy to brushes/entities, playable export, player simulation with collision/triggers",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/blender/bsp-inverse.ts"
+      ],
+      "demo_surface": "demo/blender-inverse.html (via blender index/unified)"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.6.0",
+    "entry_label": null,
+    "date": "2026-12-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "3D-content port: blend-file parser, scene/keyframe model, GLB import/export, inverse-rendering scene export",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/blender/index.ts",
+        "src/blender/inverse.ts",
+        "src/blender/blend.ts",
+        "src/blender/glb.ts"
+      ],
+      "demo_surface": "demo/blender-inverse.html + src/integrated/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.5.1",
+    "entry_label": null,
+    "date": "2026-11-29",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Spatial web desktop responsive framing: aspect-dependent layout and camera fit",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/scene/desktop.ts"
+      ],
+      "demo_surface": "demo/desktop.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.5.0",
+    "entry_label": null,
+    "date": "2026-11-29",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Spatial web desktop: panels as raymarched rounded-box geometry, 3D window picking/management, sheet format",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/scene/desktop.ts",
+        "src/math/sdf.ts"
+      ],
+      "demo_surface": "demo/desktop.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.4.0",
+    "entry_label": null,
+    "date": "2026-11-23",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Director mode: seeded-world takes (record, evaluate, playhead, scoring of takes)",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/director/index.ts",
+        "src/contract/director.ts"
+      ],
+      "demo_surface": "demo/director.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.3.0",
+    "entry_label": null,
+    "date": "2026-10-24",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Canonical vecmath core (classic eight operations) consolidated, private copies rewired, Python oracle port",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/math/vec.ts",
+        "src/dev/math.ts",
+        "python/xrgen/vecmath.py"
+      ],
+      "demo_surface": "src/index.ts (all surfaces)"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.2.0",
+    "entry_label": null,
+    "date": "2026-10-23",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "OBJ and glTF city import normalized into the same footprint/height fit pipeline as GeoJSON",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/city.ts"
+      ],
+      "demo_surface": "demo/import.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.1.0",
+    "entry_label": null,
+    "date": "2026-10-23",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Inverse city import: GeoJSON/layout city fitted to compact CitySpec parameters, source file disposable",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/city.ts"
+      ],
+      "demo_surface": "demo/import.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "3.0.0",
+    "entry_label": null,
+    "date": "2026-10-22",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Living worlds integration: terrain field, XPBD bodies, emission, layers and change detection composed in one seeded world",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/living.ts"
+      ],
+      "demo_surface": "demo/living.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "2.0.8",
+    "entry_label": null,
+    "date": "2026-10-22",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Emission field layer: analytic toroidal emission profile composited in the layer march",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/emission-field.ts",
+        "src/scene/layers.ts"
+      ],
+      "demo_surface": "demo/living.html + src/index.ts"
+    },
+    "gap": "no volumetric emission pass in the main demo shader (noted at release)",
+    "orphaned": true
+  },
+  {
+    "version": "2.0.7",
+    "entry_label": null,
+    "date": "2026-10-22",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Cross-language tick parity: canonical scenario, golden trace, bit-identical TS/Python/C++ simulation tick",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/math/determinism.ts",
+        "parity/golden.tsv",
+        "python/xrgen/ticksim.py"
+      ],
+      "demo_surface": "test/tick-parity.test.ts (no demo)"
+    },
+    "gap": "harness/test surface only, no demo",
+    "orphaned": true
+  },
+  {
+    "version": "2.0.6",
+    "entry_label": null,
+    "date": "2026-10-22",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Interval-Lipschitz certified marching steps",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/math/interval-march.ts"
+      ],
+      "demo_surface": "src/index.ts (exported, no dedicated demo)"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "2.0.5",
+    "entry_label": null,
+    "date": "2026-10-22",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "XPBD contact solver: substeps, compliance, restitution, friction with spin, contact damping",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/physics/collide.ts",
+        "src/scene/living.ts"
+      ],
+      "demo_surface": "demo/living.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "2.0.4",
+    "entry_label": null,
+    "date": "2026-10-22",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Change-detector operating-basin re-map on harder scenes; Wald GM constant fix",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/inverse/changedetect.ts",
+        "src/scene/living.ts"
+      ],
+      "demo_surface": "demo/living.html (via living world)"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "2.0.3",
+    "entry_label": null,
+    "date": "2026-10-22",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Terrain distance field over per-cell grid heights with conservative signed distance and march policy",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/terrain-field.ts",
+        "src/geo/terrain-dist.ts"
+      ],
+      "demo_surface": "demo/living.html + src/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "2.0.2",
+    "entry_label": null,
+    "date": "2026-10-20",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Per-cell grid heights: variable-height wall boxes, exact grid distance",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/grid.ts"
+      ],
+      "demo_surface": "demo/living.html + src/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "2.0.1",
+    "entry_label": null,
+    "date": "2026-10-20",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Raymarch shader compile fix (duplicate uniforms, float literals) pinned with contract tests",
+    "verdict": "superseded",
+    "carrier": {
+      "modules": [
+        "src/render/raymarch.ts"
+      ],
+      "demo_surface": "demo/v10.html + demo/living.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "2.0.0",
+    "entry_label": null,
+    "date": "2026-10-20",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Dev flexibility: grid worlds as scene type, dimensional layers, dev math surface and other opt-in building features",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/grid.ts",
+        "src/scene/layers.ts",
+        "src/dev/index.ts"
+      ],
+      "demo_surface": "demo/living.html + src/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "1.9.2",
+    "entry_label": "tag-only",
+    "date": "2026-10-20",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Robust-estimation and dimensional-layer deltas (merge)",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/inverse/robust.ts",
+        "src/scene/layers.ts"
+      ],
+      "demo_surface": "demo/living.html (via layers)"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "1.9.1",
+    "entry_label": "tag-only",
+    "date": "2026-10-19",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Outlier-aware change detection for the inverse estimator",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/inverse/changedetect.ts",
+        "src/inverse/jit.ts"
+      ],
+      "demo_surface": "demo/living.html (via living world)"
+    },
+    "gap": "jit.ts itself has no demo/index surface",
+    "orphaned": true
+  },
+  {
+    "version": "1.9.0",
+    "entry_label": "tag-only",
+    "date": "2026-10-19",
+    "source": "tag-only",
+    "has_git_tag": true,
+    "added": "Completion pass: geometry-gradient and dimensional-layer hardening",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/inverse/geograd.ts",
+        "src/scene/layers.ts"
+      ],
+      "demo_surface": "src/index.ts (geograd) + demo/living.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "1.8.1",
+    "entry_label": null,
+    "date": "2026-10-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Robust-estimation follow-up: GM tightness/efficiency trade-off, NIS detector under outliers",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/inverse/robust.ts",
+        "src/inverse/changedetect.ts"
+      ],
+      "demo_surface": "src/scene/layers.ts + src/scene/living.ts"
+    },
+    "gap": "findings carried as constants/defaults; no dedicated surface",
+    "orphaned": true
+  },
+  {
+    "version": "1.8.0",
+    "entry_label": null,
+    "date": "2026-10-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Dimensional layering: 2D, 2.5D, 3D and time-varying fields composited in one raymarch loop; plane-stack depth layers",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/scene/layers.ts"
+      ],
+      "demo_surface": "demo/living.html + src/render/frame.ts"
+    },
+    "gap": "plane-stack has no character-controller coupling (noted at release)",
+    "orphaned": true
+  },
+  {
+    "version": "1.7.0",
+    "entry_label": null,
+    "date": "2026-10-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Robust estimation upgrades: Geman-McClure/Huber IRLS options, conditional QR safeguard",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/inverse/robust.ts",
+        "src/inverse/qrcond.ts"
+      ],
+      "demo_surface": "src/scene/layers.ts (robust only)"
+    },
+    "gap": "partial: qrcond.ts is test-only, not imported by src/demo",
+    "orphaned": true
+  },
+  {
+    "version": "1.6.0",
+    "entry_label": null,
+    "date": "2026-10-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "TEV functional materials: forward evaluator and inverse fit",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/material/tev.ts"
+      ],
+      "demo_surface": null
+    },
+    "gap": "orphan: not imported by any src/demo module and not exported from src/index.ts; test-only",
+    "orphaned": true
+  },
+  {
+    "version": "1.5.0",
+    "entry_label": null,
+    "date": "2026-10-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "JIT inverse rendering: per-frame MAP steps, warm starts, NIS change detection, SH solve, geometry parameters",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/inverse/jit.ts"
+      ],
+      "demo_surface": null
+    },
+    "gap": "orphan: no demo and not exported from src/index.ts; reached only via tests/changedetect lineage",
+    "orphaned": true
+  },
+  {
+    "version": "1.4.1",
+    "entry_label": null,
+    "date": "2026-10-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Spec deltas: error-state camera filter, SH irradiance clamp, GGX visibility audit",
+    "verdict": "superseded",
+    "carrier": {
+      "modules": [
+        "src/xr/camera.ts",
+        "src/inverse/forward.ts"
+      ],
+      "demo_surface": null
+    },
+    "gap": "partial orphan: xr/camera.ts is test-only, not imported by src/demo",
+    "orphaned": true
+  },
+  {
+    "version": "1.4.0",
+    "entry_label": null,
+    "date": "2026-10-19",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Game feel: fixed-timestep loop, capsule character controller, deterministic input replay",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/game/loop.ts",
+        "src/game/character.ts",
+        "src/game/replay.ts"
+      ],
+      "demo_surface": "demo/gambit.html (loop) + src/index.ts (game)"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "1.3.0",
+    "entry_label": null,
+    "date": "2026-10-18",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Integrate-all: noise derivatives, conservative bounds, terrain distance, over-relaxation, geometry gradients, varpro, temporal render, acoustics",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/math/noisegrad.ts",
+        "src/math/conservative.ts",
+        "src/geo/terrain-dist.ts",
+        "src/math/overrelax.ts",
+        "src/inverse/geograd.ts",
+        "src/inverse/varpro.ts",
+        "src/render/temporal.ts",
+        "src/audio/acoustics.ts"
+      ],
+      "demo_surface": "src/index.ts (exported set)"
+    },
+    "gap": "no dedicated demo; library surface only",
+    "orphaned": true
+  },
+  {
+    "version": "1.2.0",
+    "entry_label": null,
+    "date": "2026-10-18",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Add-all engine expansion: Lipschitz bookkeeping, normals, rigid bodies, SDF collision, XR cameras, audio theory, inverse reduction/robust/rate allocation, reference renderer",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/math/lipschitz.ts",
+        "src/math/normals.ts",
+        "src/math/rigid.ts",
+        "src/physics/collide.ts",
+        "src/xr/camera.ts",
+        "src/audio/theory.ts",
+        "src/inverse/robust.ts",
+        "src/render/reference.ts"
+      ],
+      "demo_surface": "demo/living.html (collision) + tests"
+    },
+    "gap": "partial orphan: normals.ts, rigid.ts, xr/camera.ts, audio/theory.ts, render/reference.ts, inverse/rdalloc.ts, inverse/reduction.ts are test-only",
+    "orphaned": true
+  },
+  {
+    "version": "1.1.0",
+    "entry_label": null,
+    "date": "2026-10-18",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Faithful forward model: Lipschitz step relaxation, band-limiting, inverse forward/losses/conditioning/selection, foveation",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/math/sdf.ts",
+        "src/math/bandlimit.ts",
+        "src/inverse/forward.ts",
+        "src/inverse/conditioning.ts",
+        "src/inverse/solvers.ts",
+        "src/render/foveation.ts"
+      ],
+      "demo_surface": "demo/v10.html + src/index.ts"
+    },
+    "gap": "partial: inverse/losses.ts and inverse/selection.ts are test-only",
+    "orphaned": true
+  },
+  {
+    "version": "1.0.1",
+    "entry_label": null,
+    "date": "2026-10-18",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Sphere-tracing safety, semantic slider monotonicity, solver upgrade path, framing/provenance docs",
+    "verdict": "superseded",
+    "carrier": {
+      "modules": [
+        "src/math/sdf.ts",
+        "src/world/semantic.ts",
+        "src/inverse/solvers.ts"
+      ],
+      "demo_surface": "demo/v10.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "1.0.0",
+    "entry_label": null,
+    "date": "2026-10-18",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Math-first MVP: SDF library, raymarch renderer, inverse solvers, tuning deck, semantic world building",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/math/sdf.ts",
+        "src/render/raymarch.ts",
+        "src/inverse/solvers.ts",
+        "src/ui/tuning.ts",
+        "src/world/semantic.ts"
+      ],
+      "demo_surface": "demo/v10.html"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "0.9.0",
+    "entry_label": null,
+    "date": "2026-10-15",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Unified input: camera rig plus desktop, touch and XR schemes with auto-detection",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/input/rig.ts",
+        "src/input/index.ts"
+      ],
+      "demo_surface": "demo/index.html + src/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "0.8.0",
+    "entry_label": null,
+    "date": "2026-10-13",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Polyglot audio: conductor/score/graph, spatial audio, per-language DSP/composition contributions, resonance moment",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/audio/score.ts",
+        "src/audio/graph.ts",
+        "src/audio/spatial.ts",
+        "native/gen/dsp/",
+        "python/xrgen/"
+      ],
+      "demo_surface": "demo/index.html + src/index.ts"
+    },
+    "gap": "non-TS language layers are parity/reference code, not in the current demo bundle except WASM/Python mirrors",
+    "orphaned": true
+  },
+  {
+    "version": "0.7.0",
+    "entry_label": null,
+    "date": "2026-10-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "EVM anchoring adapter and platform-easy anchoring flow over the ownership module",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/own/evm.ts",
+        "src/own/flow.ts"
+      ],
+      "demo_surface": null
+    },
+    "gap": "orphan: own/ is not exported from src/index.ts and no demo imports it; test-only",
+    "orphaned": true
+  },
+  {
+    "version": "0.6.0",
+    "entry_label": null,
+    "date": "2026-10-12",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Ownership: provenance graph over op log, signed minting, rights gate, public registry, chain adapter interface",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/own/index.ts",
+        "src/own/provenance.ts",
+        "src/own/mint.ts",
+        "src/own/rights.ts",
+        "src/own/registry.ts",
+        "registry/registry.json"
+      ],
+      "demo_surface": null
+    },
+    "gap": "orphan: own/ is not exported from src/index.ts and no demo imports it; test-only",
+    "orphaned": true
+  },
+  {
+    "version": "0.5.0",
+    "entry_label": null,
+    "date": "2026-10-11",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "In-session build tools (brush, rhythm, entity seeding, live scripting) and distributed state graph; workshop proof",
+    "verdict": "template",
+    "carrier": {
+      "modules": [
+        "src/build/index.ts",
+        "src/state/index.ts"
+      ],
+      "demo_surface": "games/workshop/"
+    },
+    "gap": "not in src/index.ts or demo/; carried only by games/workshop",
+    "orphaned": true
+  },
+  {
+    "version": "0.4.0",
+    "entry_label": "step 3 (final)",
+    "date": "2026-10-10",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "First playable game on the public API: composed zones/portals, script portals, body descriptors, terrain probe",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/world/index.ts",
+        "src/script/index.ts"
+      ],
+      "demo_surface": "games/first-light/ + demo/index.html"
+    },
+    "gap": "world/ is not re-exported from src/index.ts; game imports it directly",
+    "orphaned": true
+  },
+  {
+    "version": "0.4.0",
+    "entry_label": "step 2 in progress",
+    "date": "2026-10-10",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "World composition: zone descriptors, portals, composed loader, seeded wind/global field",
+    "verdict": "duplicate",
+    "carrier": {
+      "modules": [
+        "src/world/index.ts",
+        "src/world/loader.ts",
+        "src/world/wind.ts",
+        "src/world/field.ts"
+      ],
+      "demo_surface": "games/first-light/"
+    },
+    "gap": "duplicate changelog heading: same version as steps 1 and 3, one git tag for all three",
+    "orphaned": false
+  },
+  {
+    "version": "0.4.0",
+    "entry_label": "step 1",
+    "date": "2026-10-10",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Sandboxed script runtime, geometry-reconstruction prototype, G-buffer capture execution",
+    "verdict": "duplicate",
+    "carrier": {
+      "modules": [
+        "src/script/index.ts",
+        "src/render/gbuffer.ts",
+        "python/xrgen/geometry.py"
+      ],
+      "demo_surface": "src/index.ts (script) + games/first-light/"
+    },
+    "gap": "duplicate changelog heading: same version as steps 2 and 3, one git tag for all three",
+    "orphaned": false
+  },
+  {
+    "version": "0.3.0",
+    "entry_label": null,
+    "date": "2026-10-10",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Distillation foundry: inverse/distill bundle validation and application, G-buffer capture, distill material effect",
+    "verdict": "experimental",
+    "carrier": {
+      "modules": [
+        "src/bridge/distill.ts",
+        "src/render/gbuffer.ts",
+        "python/xrgen/inverse.py"
+      ],
+      "demo_surface": null
+    },
+    "gap": "orphan: bridge/distill.ts and render/gbuffer.ts are test-only, not imported by any src/demo/games module; Python foundry remains reference code",
+    "orphaned": true
+  },
+  {
+    "version": "0.2.0",
+    "entry_label": null,
+    "date": "2026-10-10",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Seeded particles with dynamic geometry, procedural sky dome, noise-displaced rocks",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/physics/particles.ts",
+        "src/geo/sky.ts",
+        "src/geo/rocks.ts"
+      ],
+      "demo_surface": "demo/index.html + src/index.ts"
+    },
+    "gap": null,
+    "orphaned": false
+  },
+  {
+    "version": "0.1.0",
+    "entry_label": null,
+    "date": "2026-10-10",
+    "source": "changelog+tag",
+    "has_git_tag": true,
+    "added": "Foundation: TS host (scene graph, materials, WebGL2, WebXR, spatial audio), WASM generation core, Python ML/score, C#/Swift/Kotlin providers, zero-asset demo",
+    "verdict": "core",
+    "carrier": {
+      "modules": [
+        "src/index.ts",
+        "src/scene/node.ts",
+        "src/render/renderer.ts",
+        "src/xr/webxr.ts",
+        "native/gen/",
+        "python/xrgen/",
+        "dotnet/",
+        "swift/",
+        "kotlin/"
+      ],
+      "demo_surface": "demo/index.html"
+    },
+    "gap": "partial: C#/Swift/Kotlin providers are interface/parity code outside the current demo bundle",
+    "orphaned": true
+  }
+]

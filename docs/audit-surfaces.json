@@ -1,0 +1,738 @@
+{
+  "audit": "Polyglot demo surfaces",
+  "generated_at": "2026-12-30",
+  "scope": {
+    "vite_config": "vite.config.ts",
+    "vite_html_inputs": 28,
+    "surfaces_html_links": 19,
+    "index_html_links": 4,
+    "demo_html_files_top_level": 28,
+    "private_pages_included": 0,
+    "method": "Static text audit of HTML/CSS/inline scripts and link graph only; no demo code executed, no runtime/browser proof."
+  },
+  "rubric": {
+    "playable_first": "yes=full-viewport scene/stage first; partial=scene/tool on first screen but header/card/controls precede it or it is not full-bleed; not_applicable=directory page.",
+    "menu_closed_default": "yes=backend panel/drawer closed at all widths; partial=closed only on narrow widths or only inside an embedded frame; no=panel/controls start open; not_applicable=no backend menu/panel (inline stats/gameplay controls noted in evidence).",
+    "orphan": "orphan_neither_index_nor_surfaces = no literal .html href from demo/index.html or demo/surfaces.html. Index/surfaces self-flags are literal, so index.html is not linked from itself and surfaces.html is not linked from itself."
+  },
+  "summary": {
+    "playable_first": {
+      "yes": 12,
+      "partial": 15,
+      "not_applicable": 1
+    },
+    "menu_closed_default": {
+      "yes": 2,
+      "no": 9,
+      "partial": 3,
+      "not_applicable": 14
+    },
+    "linked_from_surfaces": 19,
+    "linked_from_index": 4,
+    "orphans_neither_index_nor_surfaces": [
+      "v10.html",
+      "blender-inverse.html",
+      "voice.html",
+      "guide.html",
+      "complete.html",
+      "quest.html",
+      "studio.html",
+      "ceiling.html"
+    ],
+    "no_inbound_from_any_demo_html": [
+      "blender-inverse.html",
+      "voice.html",
+      "guide.html",
+      "complete.html",
+      "quest.html",
+      "studio.html",
+      "ceiling.html"
+    ],
+    "dead_ends_no_outbound_html_links": [
+      "blender-inverse.html",
+      "voice.html",
+      "guide.html",
+      "complete.html",
+      "quest.html",
+      "studio.html",
+      "ceiling.html",
+      "quantum.html",
+      "live-quality.html",
+      "self-improve.html",
+      "batch.html",
+      "integrated.html",
+      "sensors.html",
+      "biosignals.html",
+      "synesthesia.html",
+      "blocks.html",
+      "gambit.html",
+      "anim.html"
+    ],
+    "broken_links_in_scope": [],
+    "exact_duplicate_files": [],
+    "duplicate_titles": []
+  },
+  "surfaces": [
+    {
+      "file": "index.html",
+      "path": "demo/index.html",
+      "vite_key": "main",
+      "title": "First Light - Polyglot Procedural Runtime",
+      "playable_first": "yes",
+      "menu_closed_default": "yes",
+      "evidence": "Full-viewport #app/canvas first; inline setPanel(false) closes #hud on phone and desktop, Menu button shown.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "deadramp.html",
+        "desktop.html",
+        "director.html",
+        "import.html",
+        "living.html",
+        "surfaces.html",
+        "v10.html",
+        "versions.html"
+      ],
+      "outbound_html_links": [
+        "play.html",
+        "integrated.html",
+        "versions.html",
+        "surfaces.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "v10.html",
+      "path": "demo/v10.html",
+      "vite_key": "v10",
+      "title": "V10 Math-First MVP - Polyglot Procedural Engine demo",
+      "playable_first": "yes",
+      "menu_closed_default": "no",
+      "evidence": "Full-viewport canvas first, but #hud and #side panels start visible; Menu button starts hidden and no initial close call.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [
+        "deadramp.html",
+        "director.html",
+        "import.html",
+        "living.html"
+      ],
+      "outbound_html_links": [
+        "index.html"
+      ],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "living.html",
+      "path": "demo/living.html",
+      "vite_key": "living",
+      "title": "Living World - Polyglot Procedural Engine demo",
+      "playable_first": "yes",
+      "menu_closed_default": "no",
+      "evidence": "Full-viewport canvas first, but #hud and #side panels start visible; no initial close call.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "deadramp.html",
+        "desktop.html",
+        "director.html",
+        "import.html",
+        "surfaces.html"
+      ],
+      "outbound_html_links": [
+        "index.html",
+        "v10.html",
+        "desktop.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "director.html",
+      "path": "demo/director.html",
+      "vite_key": "director",
+      "title": "Director Mode - Polyglot Procedural Engine demo",
+      "playable_first": "yes",
+      "menu_closed_default": "no",
+      "evidence": "Full-viewport canvas first, but #hud and #side panels start visible; no initial close call.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "desktop.html",
+        "surfaces.html"
+      ],
+      "outbound_html_links": [
+        "index.html",
+        "v10.html",
+        "living.html",
+        "desktop.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "import.html",
+      "path": "demo/import.html",
+      "vite_key": "import",
+      "title": "Inverse City Import - Polyglot Procedural Engine demo",
+      "playable_first": "yes",
+      "menu_closed_default": "no",
+      "evidence": "Full-viewport canvas first, but #hud and #side panels start visible; no initial close call.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "deadramp.html",
+        "desktop.html",
+        "surfaces.html"
+      ],
+      "outbound_html_links": [
+        "index.html",
+        "v10.html",
+        "living.html",
+        "deadramp.html",
+        "desktop.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "deadramp.html",
+      "path": "demo/deadramp.html",
+      "vite_key": "deadramp",
+      "title": "DeadRamp Building - Polyglot Procedural Engine demo",
+      "playable_first": "yes",
+      "menu_closed_default": "no",
+      "evidence": "Fixed full-viewport canvas first, but #hud panel starts visible with no menu toggle.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "desktop.html",
+        "import.html",
+        "surfaces.html"
+      ],
+      "outbound_html_links": [
+        "index.html",
+        "v10.html",
+        "living.html",
+        "import.html",
+        "desktop.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "desktop.html",
+      "path": "demo/desktop.html",
+      "vite_key": "desktop",
+      "title": "Spatial Web Desktop - Polyglot Procedural Engine demo",
+      "playable_first": "yes",
+      "menu_closed_default": "partial",
+      "evidence": "Full-viewport canvas first; panels auto-close only at innerWidth<=760, open on desktop.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "deadramp.html",
+        "director.html",
+        "import.html",
+        "living.html",
+        "surfaces.html"
+      ],
+      "outbound_html_links": [
+        "index.html",
+        "living.html",
+        "director.html",
+        "import.html",
+        "deadramp.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "blender-inverse.html",
+      "path": "demo/blender-inverse.html",
+      "vite_key": "blenderInverse",
+      "title": "Blender Port + Inverse Rendering Export - PPE",
+      "playable_first": "yes",
+      "menu_closed_default": "no",
+      "evidence": "100vw/100vh canvas first, but #hud export panel starts visible with no menu toggle.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": true,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "voice.html",
+      "path": "demo/voice.html",
+      "vite_key": "voice",
+      "title": "Voice Models - PPE",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "No scene/canvas; centered card with explanatory text before voice controls. No menu/panel to close.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": true,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "guide.html",
+      "path": "demo/guide.html",
+      "vite_key": "guide",
+      "title": "Guided Game Builder - PPE",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "No scene/canvas; centered builder card, text before template/step controls. No menu/panel to close.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": true,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "complete.html",
+      "path": "demo/complete.html",
+      "vite_key": "complete",
+      "title": "Playable Completeness - PPE",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Canvas inside centered card after heading and explanatory paragraph; not full-bleed. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": true,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "quest.html",
+      "path": "demo/quest.html",
+      "vite_key": "quest",
+      "title": "Polyglot Procedural Quest",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Heading, text, VR button and status precede in-flow canvas. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": true,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "studio.html",
+      "path": "demo/studio.html",
+      "vite_key": "studio",
+      "title": "Polyglot Procedural Studio",
+      "playable_first": "partial",
+      "menu_closed_default": "no",
+      "evidence": "Heading/status and editor grid precede/beside canvas; seven .panel sections start open, no menu toggle.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": true,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "ceiling.html",
+      "path": "demo/ceiling.html",
+      "vite_key": "ceiling",
+      "title": "Polyglot Procedural Rendering Ceiling",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Heading precedes in-flow full-width canvas; stats below. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": true,
+      "no_inbound_from_any_demo_html": true,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "quantum.html",
+      "path": "demo/quantum.html",
+      "vite_key": "quantum",
+      "title": "Polyglot Procedural Quantum-Inspired Optimization",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Heading and explanatory paragraph precede in-flow canvas; stats below. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "live-quality.html",
+      "path": "demo/live-quality.html",
+      "vite_key": "liveQuality",
+      "title": "Polyglot Procedural Live World Quality Optimization",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Heading and explanatory paragraph precede in-flow canvas; stats below. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "self-improve.html",
+      "path": "demo/self-improve.html",
+      "vite_key": "selfImprove",
+      "title": "Polyglot Procedural NPC Recursive Self-Improvement",
+      "playable_first": "partial",
+      "menu_closed_default": "no",
+      "evidence": "Heading and long paragraph precede canvas; controls, chart and stats start visible, no menu toggle.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "batch.html",
+      "path": "demo/batch.html",
+      "vite_key": "batch",
+      "title": "Polyglot Procedural Batch 3D: City, Climate, NPCs, Music, Accessibility",
+      "playable_first": "yes",
+      "menu_closed_default": "no",
+      "evidence": "Fixed full-viewport canvas first, but .hud, music panel and .controls start visible with no menu toggle.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "integrated.html",
+      "path": "demo/integrated.html",
+      "vite_key": "integrated",
+      "title": "Polyglot Procedural Integrated World v3.32.1",
+      "playable_first": "yes",
+      "menu_closed_default": "partial",
+      "evidence": "Fixed full-viewport canvas first; setMenu closes hud/controls only at max-width 760px, open on desktop (aria-expanded starts true).",
+      "linked_from_index": true,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "index.html",
+        "surfaces.html",
+        "versions.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "sensors.html",
+      "path": "demo/sensors.html",
+      "vite_key": "sensors",
+      "title": "Polyglot Procedural Sensor Ingestion v3.33",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Main column: heading, paragraph, file/export controls precede 52vh canvas. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "biosignals.html",
+      "path": "demo/biosignals.html",
+      "vite_key": "biosignals",
+      "title": "Polyglot Procedural EEG and EMG v3.34",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Main column: heading, paragraph, select/file/export controls precede canvas. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "synesthesia.html",
+      "path": "demo/synesthesia.html",
+      "vite_key": "synesthesia",
+      "title": "Polyglot Synesthesia Horror v3.35",
+      "playable_first": "yes",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Canvas first at 100vw/78vh with gameplay controls/instructions in #hud below; no backend menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "blocks.html",
+      "path": "demo/blocks.html",
+      "vite_key": "blocks",
+      "title": "Polyglot Genre Blocks v3.37",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Header, presets and Play/Export precede palette/block-canvas grid; generated code below. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "gambit.html",
+      "path": "demo/gambit.html",
+      "vite_key": "gambit",
+      "title": "Gambit Vanguard in Polyglot Procedural Engine",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Header, description, chapters, music/restart/status precede max-980px canvas; not full-bleed. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "anim.html",
+      "path": "demo/anim.html",
+      "vite_key": "anim",
+      "title": "Direct Mesh Control in Polyglot Procedural Engine",
+      "playable_first": "partial",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Header, description and five buttons/status precede max-980px canvas; not full-bleed. No menu.",
+      "linked_from_index": false,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "surfaces.html"
+      ],
+      "outbound_html_links": [],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": true
+    },
+    {
+      "file": "surfaces.html",
+      "path": "demo/surfaces.html",
+      "vite_key": "surfaces",
+      "title": "Surfaces - Polyglot Procedural Runtime",
+      "playable_first": "not_applicable",
+      "menu_closed_default": "not_applicable",
+      "evidence": "Directory/index page itself; link list is the product. No scene or menu.",
+      "linked_from_index": true,
+      "linked_from_surfaces": false,
+      "inbound_from_demo_html": [
+        "index.html",
+        "play.html",
+        "versions.html"
+      ],
+      "outbound_html_links": [
+        "play.html",
+        "gambit.html",
+        "director.html",
+        "versions.html",
+        "index.html",
+        "blocks.html",
+        "integrated.html",
+        "synesthesia.html",
+        "anim.html",
+        "desktop.html",
+        "sensors.html",
+        "biosignals.html",
+        "living.html",
+        "batch.html",
+        "import.html",
+        "quantum.html",
+        "live-quality.html",
+        "self-improve.html",
+        "deadramp.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "versions.html",
+      "path": "demo/versions.html",
+      "vite_key": "versions",
+      "title": "Version History - Polyglot Procedural Runtime",
+      "playable_first": "partial",
+      "menu_closed_default": "partial",
+      "evidence": "Header, explanation, search/bar precede 72dvh iframe; embedded demo #hud is hidden on frame load, page list/search remain open.",
+      "linked_from_index": true,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "index.html",
+        "surfaces.html"
+      ],
+      "outbound_html_links": [
+        "index.html",
+        "integrated.html",
+        "surfaces.html",
+        "index.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    },
+    {
+      "file": "play.html",
+      "path": "demo/play.html",
+      "vite_key": "play",
+      "title": "Play Polyglot Procedural — one journey, every system",
+      "playable_first": "yes",
+      "menu_closed_default": "yes",
+      "evidence": "Fixed full-viewport iframe stage first; journey #drawer is display:none until .open. Slim top journey bar remains visible.",
+      "linked_from_index": true,
+      "linked_from_surfaces": true,
+      "inbound_from_demo_html": [
+        "index.html",
+        "surfaces.html"
+      ],
+      "outbound_html_links": [
+        "surfaces.html"
+      ],
+      "orphan_neither_index_nor_surfaces": false,
+      "no_inbound_from_any_demo_html": false,
+      "dead_end_no_outbound_html_links": false
+    }
+  ],
+  "findings": {
+    "broken_links": [],
+    "duplicate_hrefs_within_page": [
+      {
+        "page": "versions.html",
+        "href": "./index.html",
+        "count": 2
+      }
+    ],
+    "duplicate_surfaces": [
+      {
+        "type": "near_duplicate_successor",
+        "pages": [
+          "batch.html",
+          "integrated.html"
+        ],
+        "evidence": "Highest control overlap after panel family: visible-word Jaccard 0.39, id Jaccard 0.62; shared calm/danger/reduced/sound/stats/subtitle/view/vision. Integrated adds menu toggle and broader world; batch remains listed as experimental."
+      },
+      {
+        "type": "shared_shell_not_exact_duplicate",
+        "pages": [
+          "index.html",
+          "v10.html",
+          "living.html",
+          "director.html",
+          "import.html",
+          "desktop.html",
+          "deadramp.html"
+        ],
+        "evidence": "Same full-viewport canvas + hud/side panel shell and cross-links. Director~living id Jaccard 0.72, visible-word Jaccard 0.47. Distinct systems, duplicate presentation/nav shell; only index closes panel by default at all widths, desktop only narrow."
+      },
+      {
+        "type": "aggregators_intentional_overlap",
+        "pages": [
+          "play.html",
+          "versions.html"
+        ],
+        "evidence": "Both embed other demos in an iframe: play is a journey, versions is release history. Overlap is intentional, not an exact duplicate."
+      },
+      {
+        "type": "template_overlap",
+        "pages": [
+          "quantum.html",
+          "live-quality.html"
+        ],
+        "evidence": "Both are heading + paragraph + canvas + stats optimizer pages with distinct subjects."
+      },
+      {
+        "type": "template_overlap",
+        "pages": [
+          "sensors.html",
+          "biosignals.html"
+        ],
+        "evidence": "Both are main-column ingestion pages: explanation, import/export controls, canvas, stats; distinct inputs."
+      },
+      {
+        "type": "template_overlap",
+        "pages": [
+          "guide.html",
+          "blocks.html",
+          "complete.html"
+        ],
+        "evidence": "Builder/completeness overlap: guided steps vs drag-drop blocks vs completeness/publish card; distinct workflows."
+      },
+      {
+        "type": "out_of_scope_nested_duplicate_basename",
+        "pages": [
+          "demo/v10.html",
+          "demo/fx-live/v10.html"
+        ],
+        "evidence": "Nested fx-live/v10.html is not a vite input and not linked from index/surfaces; different bytes/title from demo/v10.html, its JS assets exist, but its ./index.html href resolves to missing demo/fx-live/index.html."
+      }
+    ],
+    "notes": [
+      "Repo changed during audit: final snapshot includes play.html as a vite input linked from both index.html and surfaces.html (28 vite HTML inputs, 19 surfaces links, 4 index links).",
+      "No broken href/src/fetch refs found among the 28 in-scope pages; versions.json resolves via demo/public/versions.json.",
+      "versions.html repeats ./index.html href twice (header link and open-direct default); surfaces.html and index.html have no duplicate .html hrefs.",
+      "18 of 28 pages have no outbound .html link (dead ends with no nav back to index/surfaces).",
+      "Static audit only: playable/menu verdicts are from markup/CSS/inline script defaults, not a live browser run."
+    ]
+  }
+}
