@@ -39,6 +39,7 @@ export default defineConfig({
         versions: 'demo/versions.html',
         romInverse: 'demo/***REMOVED***',
         genome: 'demo/***REMOVED***',
+        genomeEditor: '***REMOVED***.html',
       },
     },
   },
