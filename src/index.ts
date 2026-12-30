@@ -60,6 +60,8 @@ export * from './director/index.js';
 export * from './contract/index.js';
 export * from './contract/director.js';
 export * from './contract/gambit.js';
+export * from './rominverse/index.js';
+export * from './rominverse/catalog.js';
 export * from './math/sdf.js';
 export { RaymarchRenderer, buildRaymarchFragment, cameraBasis } from './render/raymarch.js';
 export type { RaymarchCamera, RaymarchOpts, RaymarchMaterial } from './render/raymarch.js';

@@ -37,6 +37,7 @@ export default defineConfig({
         anim: 'demo/anim.html',
         surfaces: 'demo/surfaces.html',
         versions: 'demo/versions.html',
+        romInverse: 'demo/***REMOVED***',
       },
     },
   },
