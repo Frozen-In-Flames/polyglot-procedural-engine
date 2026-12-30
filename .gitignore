@@ -17,3 +17,4 @@ native/android-app/*.apk
 proof/frames-ceiling/
 native/android-app/*.idsig
 dist-versions/
+hidden_files/

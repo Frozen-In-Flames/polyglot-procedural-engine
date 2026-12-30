@@ -73,12 +73,47 @@ tile byte moves the seed.
 
 ## Game genome checklist (gameplay-video observation)
 
-`src/rominverse/genome.ts`: 37 systems, per-system seeded game list
-(well-known titles, status `unobserved`), gameplay observation schema
+`src/rominverse/genome.ts`: 37 systems with public per-system game
+counts. The title checklist itself is private and local only
+(`hidden_files/private/`, gitignored); public pages and this repo
+show systems, counts, and progress only, no trademarked game
+titles. Gameplay observation schema
 (video source/full playthrough, mechanics, levels, sprites, palette,
 physics, music, rules), validation with negative controls, and
 inverse-render profile generation (`polyglot-game-genome/1`: seed +
 parameter sheet + op log) from complete observations only. Checklist
-progress per system and overall. Demo: `***REMOVED***`. No ROM downloads;
-titles are checklist entries, observations come from watching full
-gameplay video.
+progress per system and overall. Demo: `***REMOVED***` (systems,
+counts, progress only). No ROM downloads; observations come from
+watching full gameplay video.
+
+## Learned blocks: profiles teach genre + editor blocks
+
+`src/rominverse/learned-blocks.ts`: observed profiles fold into the
+genre blocks and the drag-and-drop editor palette automatically.
+Genre is inferred from observed mechanics/rules, never the title.
+Block parameters become measured means across observed games, each
+carrying sample count, min/max, unit, and exact source titles
+(e.g. player-jump gravity measured across observed
+NES and SNES platformers). Unknown mechanics mint new learned blocks.
+`GenomeBlockRegistry.addProfile` re-derives blocks on every new
+observation; `editorPalette`/`instantiate` carry measured params
+into editor nodes; `applyToGraph` re-measures existing editor
+graphs and returns the diff. Learned blocks register with the block
+runtime, so validation, code generation, and execution resolve them
+like built-ins. Demo: `***REMOVED***` — playable platformer
+first, running on learned physics; drag learned blocks into the
+editor; observing another game updates blocks, nodes, and the live
+game. Provenance behind the closed Menu.
+
+
+## Patent-method layer
+
+Beside full gameplay video, each private checklist entry carries a
+patent search record: queries, sources, searched date, and patent
+methods found (patent number, assignee, filing/publication/expiry
+dates, method claims, and mapping from each claim method to the
+observed mechanic it explains). Profiles carry `genome.patentMethod`
+ops and a mechanic-to-patent map, so genre blocks learn the method
+behind a mechanic and whether the patent is expired. Patent records
+live on the private checklist with the titles; public surfaces show
+systems, counts, and progress only, with no trademarked game titles.
