@@ -38,6 +38,7 @@ export default defineConfig({
         surfaces: 'demo/surfaces.html',
         versions: 'demo/versions.html',
         play: 'demo/play.html',
+        creation: 'demo/creation.html',
       },
     },
   },
