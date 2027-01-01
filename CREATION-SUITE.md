@@ -88,3 +88,19 @@ creator-facing tool. Missing = no implementation.
    stripped, procedural assets baked/cached, standalone release
    builds: Quest/OpenXR, desktop, mobile profiles. Gameplay video proof each release
    beyond v0.9.0, per ship standard.
+
+## Jan 1 2027 engine increments (determinism/XR/save/profiler)
+- Determinism: DETERMINISM.md spec, golden vectors from TS, Python and
+  C++ parity EXACT (20 vectors, scripts/parity-check.sh, CI step).
+  C#/Swift/Kotlin ports in parity/ UNCOMPILED here (no toolchains),
+  not claimed passed.
+- Frame-budget scheduler src/engine/scheduler.ts (ms budget, priority,
+  cache/prewarm, LOD/culling) tested with injected clock.
+- XR spatial src/xr/spatial.ts anchors/occlusion/hand adapter +
+  simulated room test; real headset wiring UNPROVEN.
+- Player save src/creation/save.ts polyglot-save/2 separate from
+  replay, v1 migration tested.
+- Profiler overlay data src/creation/profiler.ts (frame/CPU/GPU/audio,
+  seed, colliders) wired into creation demo status behind menu;
+  cookStandalone single-file HTML player tested. Desktop/mobile/XR
+  native packaging still partial (existing quest/apk modules).

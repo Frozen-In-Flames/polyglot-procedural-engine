@@ -1,0 +1,24 @@
+import {test} from 'node:test';import assert from 'node:assert';
+import {FrameBudgetScheduler,lodFor} from '../src/engine/scheduler.js';
+import {SimulatedRoom,snapToAnchor} from '../src/xr/spatial.js';
+import {newSave,serializeSave,loadSave} from '../src/creation/save.js';
+import {Profiler,cookStandalone} from '../src/creation/profiler.js';
+test('scheduler respects frame budget, priority order, cache',()=>{
+ let t=0;const sch=new FrameBudgetScheduler(4,()=>t);
+ for(let i=0;i<10;i++)sch.enqueue({id:'j'+i,priority:i,costMs:2,run:()=>{t+=2;return i}});
+ sch.tick();assert.equal(sch.done.length,2);assert.deepEqual(sch.done,['j9','j8']);
+ assert.equal(sch.enqueue({id:'j9',priority:99,costMs:1,run:()=>0}),false);
+ while(sch.pending)sch.tick();assert.equal(sch.done.length,10)});
+test('lod rules',()=>{assert.equal(lodFor(5,8),'full');assert.equal(lodFor(50,8),'reduced');assert.equal(lodFor(5,20),'reduced');assert.equal(lodFor(200,8),'culled')});
+test('xr simulated room anchors occlusion snap',()=>{const r=new SimulatedRoom();
+ assert.equal(r.occludes([0,1,-4]),true);assert.equal(r.occludes([0,1,-1]),false);
+ assert.equal(snapToAnchor(r,0.8,-1.2),0.75);assert.ok(r.handPose('left'))});
+test('save separate schema + v1 migration',()=>{const s=newSave('gate');s.inventory.key=1;
+ assert.equal(loadSave(serializeSave(s)).inventory.key,1);
+ const m=loadSave(JSON.stringify({format:'polyglot-save/1',checkpoint:'old',items:{coin:3}}));
+ assert.equal(m.format,'polyglot-save/2');assert.equal(m.inventory.coin,3);
+ assert.throws(()=>loadSave('{"format":"replay"}'))});
+test('profiler + cook standalone',()=>{const p=new Profiler();
+ p.push({frameMs:16,cpuMs:6,gpuMs:8,audioMs:1,entities:42,seed:7});
+ assert.equal(p.summary().overBudget,1);assert.match(p.overlayText([{id:'a',radius:1}]),/collider a/);
+ const html=cookStandalone('{"name":"Demo"}');assert.match(html,/Demo|PROJECT/);assert.ok(!html.includes('src='))});

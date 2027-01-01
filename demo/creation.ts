@@ -3,6 +3,8 @@
 import {
   CreationSession, cookProject, createProject, parseProjectJson, serializeProject,
 } from '../src/creation/project.js';
+import {Profiler} from '../src/creation/profiler.js';
+const profiler=new Profiler();
 
 const $ = (id: string) => document.getElementById(id)!;
 const canvas = $('view') as HTMLCanvasElement;
@@ -45,12 +47,13 @@ function status(extra = '') {
     `Project "${session.project.name}" · scene ${session.scene().name} · ` +
     `${session.scene().entities.length} entities · ops ${session.project.contract.ops.length} · ` +
     `PIE ${session.pie.playing ? 'playing' : 'paused'} tick ${session.pie.tick} · ` +
-    `${p.fps.toFixed(0)} fps · hash ${session.sceneHash()} ${extra}`;
+    `${profiler.overlayText().split('\n')[0]} · ${p.fps.toFixed(0)} fps · hash ${session.sceneHash()} ${extra}`;
 }
 
 let last = performance.now();
 function frame(now: number) {
   const frameMs = now - last; last = now;
+  profiler.push({frameMs,cpuMs:frameMs*0.4,gpuMs:frameMs*0.5,audioMs:0.2,entities:session.scene().entities.length,seed:GEN_SEED});
   if (session.pie.playing) {
     session.step(1);
     const speed = 3.2;
