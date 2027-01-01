@@ -26,6 +26,8 @@ jobs:
         run: npm run build
       - name: Identity suite (pretest compiles, then node --test)
         run: npm test
+      - name: Deterministic parity (TS golden vs Python/C++)
+        run: bash scripts/parity-check.sh
 
   # The C# provider, built and run in its host (ScoreGen references
   # XrEngine.Providers). The regenerated score for the canonical

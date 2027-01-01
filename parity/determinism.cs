@@ -1,0 +1,3 @@
+// UNCOMPILED in this environment; verified against golden vectors in CI dotnet job when wired. Spec: DETERMINISM.md
+using System;class P{static double SinPoly(double x){double T=6.283185307179586,r=x-Math.Round(x/T)*T;if(r>Math.PI)r-=T;else if(r<-Math.PI)r+=T;double H=1.5707963267948966;if(r>H)r=Math.PI-r;else if(r<-H)r=-Math.PI-r;double x2=r*r;return r*(1+x2*(-1.0/6+x2*(1.0/120+x2*(-1.0/5040+x2*(1.0/362880+x2*(-1.0/39916800+x2*(1.0/6227020800)))))));}
+static void Main(){uint s=12345;for(int i=0;i<8;i++){unchecked{s=s*747796405u+2891336453u;uint w=((s>>((int)(s>>28)+4))^s)*277803737u;Console.WriteLine($"pcg {i} {(w>>22)^w}");}}Console.WriteLine($"sin 1 {SinPoly(1):R}");}}
