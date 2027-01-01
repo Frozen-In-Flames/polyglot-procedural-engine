@@ -189,3 +189,91 @@ $('scatter').onclick = () => {
 refreshInspector();
 
 inspectorReady = true; refreshInspector();
+
+// ---- Authoring panels (behind closed menu): material, animation,
+// audio, HUD. Each Apply writes manual overrides over generated
+// values on the selected entity; HUD also drives the live score.
+import {
+  materialPreview, materialOverrides, animTimeline, animOverrides,
+  audioOverrides, hudLayout, hudOverrides, GENERATED_AUDIO, GENERATED_HUD,
+} from '../src/creation/panels.js';
+import type { HudWidget } from '../src/creation/panels.js';
+const num = (id: string) => Number(($(id) as HTMLInputElement).value);
+const hudWidgets: HudWidget[] = structuredClone(GENERATED_HUD);
+function applyEdits(edits: [string, unknown][], note: string) {
+  if (!selectedId) { status('· select an entity first'); return; }
+  for (const [field, value] of edits) {
+    session.setOverride(selectedId, field as `params.${string}`, value as never);
+  }
+  refreshInspector(); status(note);
+}
+function drawMaterial() {
+  const t = { roughness: num('mat-rough'), metalness: num('mat-metal'),
+    noiseScale: num('mat-noise'), emission: num('mat-emit') };
+  const prev = materialPreview(t, 24);
+  const c = $('mat-preview') as HTMLCanvasElement;
+  const g = c.getContext('2d')!;
+  const cell = c.width / prev.n;
+  prev.pixels.forEach((p, i) => {
+    g.fillStyle = `rgb(${p.map((v) => Math.round(v * 255)).join(',')})`;
+    g.fillRect((i % prev.n) * cell, Math.floor(i / prev.n) * cell, cell + 1, cell + 1);
+  });
+  return t;
+}
+for (const id of ['mat-rough', 'mat-metal', 'mat-noise', 'mat-emit']) {
+  $(id).addEventListener('input', drawMaterial);
+}
+$('apply-material').onclick = () =>
+  applyEdits(materialOverrides(drawMaterial()), '· material override applied');
+function drawAnim() {
+  const t = { stride: num('anim-stride'), speed: num('anim-speed'),
+    blend: num('anim-blend'), fadeSeconds: num('anim-fade') };
+  const strip = animTimeline(t, 48);
+  const c = $('anim-strip') as HTMLCanvasElement;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#0b1220'; g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = '#59bfff'; g.lineWidth = 2; g.beginPath();
+  strip.forEach((v, i) => {
+    const x = (i / (strip.length - 1)) * c.width;
+    const y = c.height - 6 - (v - 0.9) * 300;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  });
+  g.stroke();
+  return t;
+}
+for (const id of ['anim-stride', 'anim-speed', 'anim-blend', 'anim-fade']) {
+  $(id).addEventListener('input', drawAnim);
+}
+$('apply-anim').onclick = () =>
+  applyEdits(animOverrides(drawAnim()), '· animation override applied');
+const busRows = GENERATED_AUDIO.buses.map((b) => {
+  const row = document.createElement('div');
+  row.innerHTML = `<label>${b.name} dB <input id="bus-${b.name}-gain" type="range" min="-24" max="6" step="1" value="${b.gainDb}"></label>
+    <label>pan <input id="bus-${b.name}-pan" type="range" min="-1" max="1" step="0.1" value="${b.pan}"></label>
+    <label><input id="bus-${b.name}-mute" type="checkbox"> mute</label>`;
+  $('aud-buses').appendChild(row);
+  return b.name;
+});
+$('apply-audio').onclick = () => applyEdits(audioOverrides({
+  eventName: ($('aud-event') as HTMLInputElement).value || 'collect',
+  pitch: num('aud-pitch'), attenuation: num('aud-atten'),
+  buses: busRows.map((name) => ({
+    name, gainDb: num(`bus-${name}-gain`), pan: num(`bus-${name}-pan`),
+    muted: ($(`bus-${name}-mute`) as HTMLInputElement).checked,
+  })),
+}), '· audio override applied');
+$('apply-hud').onclick = () => {
+  const score = hudWidgets[0];
+  score.text = ($('hud-text') as HTMLInputElement).value || 'Score {score}';
+  score.anchor = ($('hud-anchor') as HTMLSelectElement).value as HudWidget['anchor'];
+  score.scale = num('hud-scale'); score.opacity = num('hud-opacity');
+  const layout = hudLayout(score, canvas.width, canvas.height);
+  const hud = $('hud');
+  hud.textContent = score.text.replace('{score}', String(player.score));
+  hud.style.left = `${Math.max(10, layout.x - (score.anchor.includes('right') ? 180 : score.anchor.includes('center') ? 90 : 0))}px`;
+  hud.style.top = `${Math.max(10, layout.y - layout.fontPx)}px`;
+  hud.style.fontSize = `${layout.fontPx}px`;
+  hud.style.opacity = String(score.opacity);
+  applyEdits(hudOverrides(hudWidgets), '· HUD override applied');
+};
+drawMaterial(); drawAnim();

@@ -34,14 +34,20 @@ creator-facing tool. Missing = no implementation.
   ops over generated output, surviving regeneration by stable id;
   inspector + outliner, snap/duplicate/scatter placement in the
   creation demo. Mesh/terrain sculpt brushes still missing.
-- Materials/shaders: PARTIAL. Material graph editor core
-  (`src/material/graph.ts`) with compile; studio demo surface.
-  No live-preview creator UI in the playable demo.
-- Animation/audio: PARTIAL. Anim runtime/keyframes
-  (`src/anim/`, editor timeline), procedural audio/score/spatial
-  (`src/audio/`). No timeline/mixer creator UI.
-- UI/HUD tools: MISSING as authoring; HUDs are hand-built per demo.
-  Accessibility/tuning modules exist (`src/ui/`).
+- Materials/shaders: SHIPPED Jan 1 increment 3 panel
+  (`src/creation/panels.ts`): roughness/metalness/noise/emission
+  tuning over the material graph, CPU live-preview grid, GLSL
+  compile, edits as manual overrides. Node-graph canvas editing
+  in the creation demo still missing.
+- Animation/audio: SHIPPED Jan 1 increment 3 panels: timeline
+  strip + stride/speed/blend/fade state-blending tuning over the
+  anim runtime; audio event name/pitch/attenuation + music/sfx/
+  voice mixer buses (gain dB, pan, mute, falloff). Arbitrary-clip
+  keyframe editing and live WebAudio audition still missing.
+- UI/HUD tools: SHIPPED Jan 1 increment 3 panel: score widget
+  text/anchor/scale/opacity authoring, responsive anchor layout,
+  live HUD update, overrides recorded. Multi-widget canvas
+  designer still missing.
 
 ## 3. Gameplay logic and simulation
 - Entities/components: PARTIAL (`src/scene/components.ts`,
@@ -77,8 +83,9 @@ creator-facing tool. Missing = no implementation.
 1. Project/scene/template/undo/PIE foundation. DONE Jan 1.
 2. Inspector + outliner, snap/duplicate/scatter, manual override
    layer over procedural output. DONE Jan 1 increment 2.
-3. Material/shader live preview panel; animation timeline panel;
-   audio event/mixer panel. All behind the closed menu.
+3. Material/shader live preview, animation timeline/state blend,
+   audio event/mixer, UI/HUD authoring panels behind the closed
+   menu, each writing manual overrides. DONE Jan 1 increment 3.
 4. Scripting wired into projects (logic ops on the contract);
    physics bodies from templates; navigation grid from scene.
 5. Debugger overlays (colliders, paths, spatial bounds, state) and
@@ -92,8 +99,10 @@ creator-facing tool. Missing = no implementation.
 ## Jan 1 2027 engine increments (determinism/XR/save/profiler)
 - Determinism: DETERMINISM.md spec, golden vectors from TS, Python and
   C++ parity EXACT (20 vectors, scripts/parity-check.sh, CI step).
-  C#/Swift/Kotlin ports in parity/ UNCOMPILED here (no toolchains),
-  not claimed passed.
+  C#/Swift/Kotlin ports compiled and run Jan 1 via Compiler
+  Explorer (no-signup online route; no local toolchains): all
+  three PCG outputs EXACT vs golden, C# sin(1) matches. Kotlin
+  port fixed to UInt after first compile error.
 - Frame-budget scheduler src/engine/scheduler.ts (ms budget, priority,
   cache/prewarm, LOD/culling) tested with injected clock.
 - XR spatial src/xr/spatial.ts anchors/occlusion/hand adapter +
