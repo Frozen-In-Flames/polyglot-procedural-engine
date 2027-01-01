@@ -6,7 +6,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,sans-serif;color:#e2e8f0}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #hud{position:fixed;top:10px;left:10px;background:rgba(10,14,24,.82);border:1px solid #1e293b;border-radius:10px;padding:8px 12px;font-size:13px}
-#menu{position:fixed;top:10px;right:10px;background:rgba(10,14,24,.92);border:1px solid #1e293b;border-radius:10px;padding:8px 12px;font-size:13px;max-width:min(320px,86vw)}
+#menu{position:fixed;top:10px;right:10px;background:rgba(10,14,24,.92);border:1px solid #1e293b;border-radius:10px;padding:8px 12px;font-size:13px;max-width:min(340px,88vw);max-height:92vh;overflow:auto}
 #menu summary{cursor:pointer;font-weight:700}
 #menu button{background:#0e7490;color:#fff;border:0;border-radius:8px;padding:7px 10px;margin:4px 4px 0 0;font-weight:700;cursor:pointer}
 #menu button.secondary{background:#1e293b}
@@ -21,6 +21,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 <button id="play" class="secondary">Pause</button>
 <button id="save">Save project</button><button id="load" class="secondary">Load</button>
 <button id="cook">Cook package</button>
+<div style="margin-top:8px;font-weight:700">Outliner</div>
+<select id="outliner" size="6" style="width:100%;background:#0b1220;color:#e2e8f0;border:1px solid #1e293b;border-radius:8px"></select>
+<div style="margin-top:8px;font-weight:700">Inspector <span id="insp-id" style="color:#94a3b8;font-weight:400"></span></div>
+<label>X <input id="insp-x" type="number" style="width:64px"></label>
+<label>Y <input id="insp-y" type="number" style="width:64px"></label>
+<label>Color <input id="insp-color" type="color"></label>
+<label><input id="snap" type="checkbox" checked> Snap 20</label>
+<div>
+<button id="apply-override">Apply override</button>
+<button id="duplicate" class="secondary">Duplicate</button>
+<button id="generate">Generate layer</button>
+<button id="regenerate" class="secondary">Regenerate</button>
+<button id="scatter">Scatter orbs</button>
+</div>
+<div id="override-note" style="color:#94a3b8;font-size:12px;margin-top:6px">Manual overrides survive regeneration.</div>
 </div><div id="status"></div></details>
 <script type="module" src="./creation.ts"></script>
 </body></html>

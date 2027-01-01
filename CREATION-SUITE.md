@@ -28,7 +28,12 @@ creator-facing tool. Missing = no implementation.
 ## 2. Native in-engine asset authoring
 - Geometry/world tools: PARTIAL. Procedural terrain/city/scene
   generators (`src/scene/`, `src/geo/`), build brush
-  (`src/build/brush.ts`). No creator mesh/terrain sculpt UI.
+  (`src/build/brush.ts`). Manual override layer SHIPPED Jan 1
+  increment 2 (`src/creation/overrides.ts`): per-entity transform/
+  material/visibility/scale/rotation overrides recorded as contract
+  ops over generated output, surviving regeneration by stable id;
+  inspector + outliner, snap/duplicate/scatter placement in the
+  creation demo. Mesh/terrain sculpt brushes still missing.
 - Materials/shaders: PARTIAL. Material graph editor core
   (`src/material/graph.ts`) with compile; studio demo surface.
   No live-preview creator UI in the playable demo.
@@ -70,14 +75,16 @@ creator-facing tool. Missing = no implementation.
 
 ## Build order (cheap validation before heavy content)
 1. Project/scene/template/undo/PIE foundation. DONE Jan 1.
-2. Inspector + outliner in creation demo over creation entities;
-   geometry placement tools (snap, duplicate, scatter) as ops.
+2. Inspector + outliner, snap/duplicate/scatter, manual override
+   layer over procedural output. DONE Jan 1 increment 2.
 3. Material/shader live preview panel; animation timeline panel;
    audio event/mixer panel. All behind the closed menu.
 4. Scripting wired into projects (logic ops on the contract);
    physics bodies from templates; navigation grid from scene.
-5. Debugger overlays (colliders, paths, logs) and profiler panel
-   with frame budget gates in tests.
-6. Cook to standalone package (single-file HTML player first),
-   then platform profiles. Gameplay video proof each release
+5. Debugger overlays (colliders, paths, spatial bounds, state) and
+   profiler panel with frame budget gates in tests; XR frame-time/
+   memory/GPU/latency profiling.
+6. Cook with dependency gathering, editor/generation overhead
+   stripped, procedural assets baked/cached, standalone release
+   builds: Quest/OpenXR, desktop, mobile profiles. Gameplay video proof each release
    beyond v0.9.0, per ship standard.

@@ -18,12 +18,20 @@ session.place(block.templateId, [320, 220, 0]);
 session.place(block.templateId, [540, 360, 0]);
 session.play();
 
+let selectedId: string | null = null;
+let inspectorReady = false;
+const GEN_SEED = 99;
 const player = { x: 120, y: 320, r: 16, score: 0 };
 const keys = new Set<string>();
 let drag: { x: number; y: number } | null = null;
 addEventListener('keydown', (e) => keys.add(e.key.toLowerCase()));
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
-canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointerdown', (e) => {
+  drag = { x: e.clientX, y: e.clientY };
+  const hit = session.scene().entities.find((en) =>
+    Math.hypot(en.position[0] - e.clientX, en.position[1] - e.clientY) < 26);
+  if (hit) { selectedId = hit.id; refreshInspector(); }
+});
 canvas.addEventListener('pointermove', (e) => { if (drag) drag = { x: e.clientX, y: e.clientY }; });
 addEventListener('pointerup', () => { drag = null; });
 
@@ -31,6 +39,7 @@ function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
 addEventListener('resize', resize); resize();
 
 function status(extra = '') {
+  if (document.getElementById('outliner')) refreshInspectorSafe();
   const p = session.profileSummary();
   $('status').textContent =
     `Project "${session.project.name}" · scene ${session.scene().name} · ` +
@@ -77,6 +86,14 @@ function frame(now: number) {
       ctx.fillRect(e.position[0] - 17, e.position[1] - 17, 34, 34);
     }
     ctx.restore();
+    if (e.id === selectedId) {
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(e.position[0], e.position[1], 24, 0, 7); ctx.stroke();
+    }
+    if (session.project.overrides.some((o) => o.entityId === e.id)) {
+      ctx.fillStyle = '#ffd54f';
+      ctx.beginPath(); ctx.arc(e.position[0] + 18, e.position[1] - 18, 5, 0, 7); ctx.fill();
+    }
   }
   ctx.save(); ctx.shadowColor = '#ffd54f'; ctx.shadowBlur = 30; ctx.fillStyle = '#ffd54f';
   ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, 7); ctx.fill(); ctx.restore();
@@ -113,3 +130,59 @@ $('cook').onclick = () => {
   const cooked = cookProject(session.project);
   status(`· cooked ${cooked.templates.length} templates, package hash ${cooked.hash}`);
 };
+
+function refreshInspectorSafe() { if (inspectorReady) refreshInspector(); }
+// Inspector + outliner over creation entities (behind the closed menu).
+function refreshInspector() {
+  const outliner = $('outliner') as HTMLSelectElement;
+  const resolved = session.resolvedEntities();
+  outliner.innerHTML = resolved.map((e) => {
+    const kind = session.project.templates.find((t) => t.templateId === e.templateId)?.kind ?? '?';
+    const mark = e.overridden.length ? ' *override' : '';
+    return `<option value="${e.id}"${e.id === selectedId ? ' selected' : ''}>${e.id} · ${kind} · ${Math.round(e.position[0])},${Math.round(e.position[1])}${mark}</option>`;
+  }).join('');
+  const sel = resolved.find((e) => e.id === selectedId) ?? resolved[0];
+  if (sel) {
+    selectedId = sel.id;
+    $('insp-id').textContent = sel.id + (sel.overridden.length ? ` (${sel.overridden.join(', ')})` : '');
+    ($('insp-x') as HTMLInputElement).value = String(Math.round(sel.position[0]));
+    ($('insp-y') as HTMLInputElement).value = String(Math.round(sel.position[1]));
+    const color = String(sel.params.color ?? '#59bfff');
+    if (/^#[0-9a-f]{6}$/i.test(color)) ($('insp-color') as HTMLInputElement).value = color;
+  }
+}
+($('outliner') as HTMLSelectElement).onchange = (e) => {
+  selectedId = (e.target as HTMLSelectElement).value; refreshInspector();
+};
+$('apply-override').onclick = () => {
+  if (!selectedId) return;
+  const grid = ($('snap') as HTMLInputElement).checked ? 20 : 0;
+  const x = Number(($('insp-x') as HTMLInputElement).value);
+  const y = Number(($('insp-y') as HTMLInputElement).value);
+  const snapped = grid ? [Math.round(x / grid) * grid, Math.round(y / grid) * grid, 0] : [x, y, 0];
+  session.setOverride(selectedId, 'position', snapped);
+  session.setOverride(selectedId, 'params.color', ($('insp-color') as HTMLInputElement).value);
+  refreshInspector(); status('· override applied');
+};
+$('duplicate').onclick = () => {
+  if (!selectedId) return;
+  const copy = session.duplicate(selectedId, [40, 40, 0],
+    ($('snap') as HTMLInputElement).checked ? 20 : 0);
+  selectedId = copy.id; refreshInspector(); status('· duplicated');
+};
+$('generate').onclick = () => {
+  session.generate(orb.templateId, GEN_SEED, 8, { width: Math.max(400, canvas.width - 80), height: Math.max(300, canvas.height - 160) });
+  refreshInspector(); status('· generated layer');
+};
+$('regenerate').onclick = () => {
+  session.generate(orb.templateId, GEN_SEED, 8, { width: Math.max(400, canvas.width - 80), height: Math.max(300, canvas.height - 160) });
+  refreshInspector(); status('· regenerated, overrides kept');
+};
+$('scatter').onclick = () => {
+  session.scatter(orb.templateId, 1234 + placed, 6,
+    { width: Math.max(400, canvas.width - 80), height: Math.max(300, canvas.height - 160) }, 90);
+  placed++; refreshInspector(); status('· scattered');
+};
+refreshInspector();
+
+inspectorReady = true; refreshInspector();
