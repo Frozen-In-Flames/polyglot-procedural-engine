@@ -18,6 +18,8 @@ import {
   type ManualOverride, type OverrideField, type ResolvedEntity,
 } from './overrides.js';
 export type { ManualOverride, OverrideField, ResolvedEntity } from './overrides.js';
+import { validateLogic, type LogicDef } from './logic.js';
+export type { LogicDef, TriggerDef, StateMachineDef, QuestDef } from './logic.js';
 
 export const PROJECT_FORMAT = 'polyglot-project/1';
 
@@ -51,6 +53,8 @@ export interface Project {
   activeSceneId: string;
   /** Manual overrides over generated entities; survive regeneration. */
   overrides: ManualOverride[];
+  /** Authored gameplay logic (triggers/state machines/quests). */
+  logic: LogicDef[];
   contract: WorldContract;
 }
 
@@ -64,7 +68,7 @@ export function createProject(name: string, seed: number): Project {
   return {
     format: PROJECT_FORMAT, name, seed,
     templates: [], scenes: [{ sceneId: 'scene-1', name: 'Scene 1', entities: [] }],
-    activeSceneId: 'scene-1', overrides: [], contract,
+    activeSceneId: 'scene-1', overrides: [], logic: [], contract,
   };
 }
 
@@ -166,6 +170,24 @@ export class CreationSession {
     entity.params[field] = clone(value);
   }
 
+
+  /** Author gameplay logic as a contract op; survives regeneration. */
+  addLogic(def: LogicDef): LogicDef {
+    const clean = validateLogic(def);
+    if (this.project.logic.some((d) => d.id === clean.id)) {
+      throw new Error(`creation: duplicate logic ${clean.id}`);
+    }
+    this.commit('creation.logic-add', { id: clean.id, kind: clean.kind,
+      def: clean as unknown as JsonValue });
+    this.project.logic.push(clean);
+    return clone(clean);
+  }
+  removeLogic(id: string): boolean {
+    if (!this.project.logic.some((d) => d.id === id)) return false;
+    this.commit('creation.logic-remove', { id });
+    this.project.logic = this.project.logic.filter((d) => d.id !== id);
+    return true;
+  }
 
   /** Resolved scene: generated base with manual overrides applied. */
   resolvedEntities(): ResolvedEntity[] {
@@ -287,6 +309,12 @@ export function parseProject(data: unknown): Project {
   project.contract = contract;
   if (project.overrides === undefined) project.overrides = [];
   if (!Array.isArray(project.overrides)) throw new Error('creation: overrides must be an array');
+  if (project.logic === undefined) project.logic = [];
+  if (!Array.isArray(project.logic)) throw new Error('creation: logic must be an array');
+  project.logic = project.logic.map(validateLogic);
+  if (new Set(project.logic.map((d) => d.id)).size !== project.logic.length) {
+    throw new Error('creation: duplicate logic id');
+  }
   for (const o of project.overrides) {
     if (!o.entityId || !o.field || o.source !== 'manual') {
       throw new Error('creation: override needs entityId, field, source manual');
@@ -328,7 +356,7 @@ export function parseProjectJson(text: string): Project {
  */
 export function cookProject(project: Project): {
   format: 'polyglot-package/1'; name: string; seed: number;
-  templates: EntityTemplate[]; scenes: Scene[]; activeSceneId: string; overrides: ManualOverride[];
+  templates: EntityTemplate[]; scenes: Scene[]; activeSceneId: string; overrides: ManualOverride[]; logic: LogicDef[];
   contract: WorldContract; hash: string;
 } {
   const p = parseProject(project);
@@ -337,7 +365,7 @@ export function cookProject(project: Project): {
   const cooked = {
     format: 'polyglot-package/1' as const, name: p.name, seed: p.seed,
     templates: p.templates.filter((t) => used.has(t.templateId)),
-    scenes: p.scenes, activeSceneId: p.activeSceneId, overrides: p.overrides, contract: p.contract,
+    scenes: p.scenes, activeSceneId: p.activeSceneId, overrides: p.overrides, logic: p.logic, contract: p.contract,
     hash: '',
   };
   const { hash: _hash, ...unsigned } = cooked;

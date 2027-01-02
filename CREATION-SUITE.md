@@ -51,13 +51,22 @@ creator-facing tool. Missing = no implementation.
 
 ## 3. Gameplay logic and simulation
 - Entities/components: PARTIAL (`src/scene/components.ts`,
-  `src/build/entities.ts`, creation entities). No unified ECS
-  inspector over all systems.
-- Scripting/logic: PARTIAL (`src/script/` runtime, sandbox, API).
-  No visual logic graph; not wired into creation projects yet.
-- Physics/collision/navigation: PARTIAL (`src/physics/` collide,
-  particles; character controller `src/game/character.ts`).
-  Navigation/pathfinding authoring: missing.
+  `src/build/entities.ts`, creation entities). Live entity/state
+  inspection SHIPPED Jan 1 increment 4 (`inspectLines` in
+  `src/creation/logic.ts`, PIE panel in creation demo). Unified
+  ECS inspector over all systems still missing.
+- Scripting/logic: SHIPPED Jan 1 increment 4 wired into projects:
+  authored triggers, state machines, quests/progression stored in
+  the project document as contract ops (`creation.logic-add`),
+  deterministic `LogicRuntime`, survive regeneration/save/load,
+  quest authoring panel in demo. Visual logic graph still missing;
+  `src/script/` code scripting not yet bound to logic defs.
+- Physics/collision/navigation: SHIPPED Jan 1 increment 4:
+  physics bodies derived from templates (static blocks, dynamic
+  orbs, params override), deterministic fixed-step collision,
+  player collides with static bodies in demo; navigation grid
+  baked from static bodies + A* pathfinding, path overlay in demo.
+  3D/XR navmesh and joints/constraints still missing.
 - Input and save/load: EXISTS in parts (input rig/schemes
   `src/input/`, contract file save/load, savesync). Project
   save/load shipped Jan 1. Rebind UI: missing.
@@ -65,8 +74,11 @@ creator-facing tool. Missing = no implementation.
 ## 4. Playtesting, debugging, profiling
 - Play-in-editor: SHIPPED Jan 1 shell (play/pause/step, live edit
   while playing, creation demo playable first, menu closed).
-- Visual/runtime debuggers: PARTIAL (render telemetry, quality
-  baselines, director recorder). Collider/nav overlays: missing.
+- Visual/runtime debuggers: SHIPPED Jan 1 increment 4 overlays
+  (`debugOverlay` pure draw data: collider circles/boxes with
+  labels, blocked nav cells, A* path) + event log panel, toggles
+  behind the closed menu, off by default. SDF bounds/AI-state
+  overlays still missing.
 - Profiler: PARTIAL. Frame counters in creation session; render
   telemetry exists. CPU/GPU breakdown UI: missing.
 
@@ -88,9 +100,12 @@ creator-facing tool. Missing = no implementation.
    menu, each writing manual overrides. DONE Jan 1 increment 3.
 4. Scripting wired into projects (logic ops on the contract);
    physics bodies from templates; navigation grid from scene.
+   DONE Jan 1 increment 4.
 5. Debugger overlays (colliders, paths, spatial bounds, state) and
    profiler panel with frame budget gates in tests; XR frame-time/
-   memory/GPU/latency profiling.
+   memory/GPU/latency profiling. Overlays + live inspection +
+   event log DONE Jan 1 increment 4; profiler panel/frame gates
+   and XR profiling remain.
 6. Cook with dependency gathering, editor/generation overhead
    stripped, procedural assets baked/cached, standalone release
    builds: Quest/OpenXR, desktop, mobile profiles. Gameplay video proof each release

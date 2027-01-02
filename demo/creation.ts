@@ -4,6 +4,9 @@ import {
   CreationSession, cookProject, createProject, parseProjectJson, serializeProject,
 } from '../src/creation/project.js';
 import {Profiler} from '../src/creation/profiler.js';
+import {
+  LogicRuntime, bodiesFromScene, buildNavGrid, debugOverlay, findPath, inspectLines,
+} from '../src/creation/logic.js';
 const profiler=new Profiler();
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -18,12 +21,25 @@ session.place(orb.templateId, [420, 300, 0]);
 session.place(orb.templateId, [640, 160, 0]);
 session.place(block.templateId, [320, 220, 0]);
 session.place(block.templateId, [540, 360, 0]);
+session.addLogic({ kind: 'quest', id: 'collect-quest', title: 'Collect orbs', target: 3 });
+session.addLogic({ kind: 'trigger', id: 'on-collect', event: 'collect', once: false,
+  actions: [{ type: 'add-score', amount: 10 },
+    { type: 'advance-quest', questId: 'collect-quest', amount: 1 }] });
+session.addLogic({ kind: 'state-machine', id: 'player', initial: 'idle',
+  transitions: [{ from: 'idle', event: 'move', to: 'moving' },
+    { from: 'moving', event: 'stop', to: 'idle' },
+    { from: 'moving', event: 'collect', to: 'collecting' },
+    { from: 'collecting', event: 'move', to: 'moving' },
+    { from: 'idle', event: 'collect', to: 'collecting' }] });
 session.play();
 
 let selectedId: string | null = null;
 let inspectorReady = false;
 const GEN_SEED = 99;
 const player = { x: 120, y: 320, r: 16, score: 0 };
+const runtime = new LogicRuntime(session.project.logic);
+let navPath: [number, number][] = [];
+let wasMoving = false;
 const keys = new Set<string>();
 let drag: { x: number; y: number } | null = null;
 addEventListener('keydown', (e) => keys.add(e.key.toLowerCase()));
@@ -48,6 +64,12 @@ function status(extra = '') {
     `${session.scene().entities.length} entities · ops ${session.project.contract.ops.length} · ` +
     `PIE ${session.pie.playing ? 'playing' : 'paused'} tick ${session.pie.tick} · ` +
     `${profiler.overlayText().split('\n')[0]} · ${p.fps.toFixed(0)} fps · hash ${session.sceneHash()} ${extra}`;
+  const live = document.getElementById('live-state');
+  if (live) live.textContent = inspectLines({ entities: session.scene().entities,
+    templates: session.project.templates, runtime, tick: session.pie.tick,
+    playing: session.pie.playing, selectedId }).join('\n');
+  const logEl = document.getElementById('event-log');
+  if (logEl) logEl.textContent = runtime.snapshot().logTail.join('\n') || '(no events yet)';
 }
 
 let last = performance.now();
@@ -68,11 +90,42 @@ function frame(now: number) {
     }
     player.x = Math.max(player.r, Math.min(canvas.width - player.r, player.x));
     player.y = Math.max(player.r, Math.min(canvas.height - player.r, player.y));
+    const moving = keys.size > 0 || !!drag;
+    if (moving && !wasMoving) runtime.fire('move');
+    if (!moving && wasMoving) runtime.fire('stop');
+    wasMoving = moving;
+    // Physics: player circle collides with static template bodies.
+    for (const b of bodiesFromScene(session.scene().entities, session.project.templates)) {
+      if (!b.isStatic) continue;
+      const cx = Math.max(b.x - b.halfW, Math.min(b.x + b.halfW, player.x));
+      const cy = Math.max(b.y - b.halfH, Math.min(b.y + b.halfH, player.y));
+      const dx = player.x - cx, dy = player.y - cy;
+      const d = Math.hypot(dx, dy);
+      if (d > 0 && d < player.r) {
+        player.x = cx + (dx / d) * player.r;
+        player.y = cy + (dy / d) * player.r;
+      } else if (d === 0) { player.y = b.y - b.halfH - player.r; }
+    }
+    // Navigation: A* over grid baked from static bodies, to nearest orb.
+    if (session.pie.tick % 20 === 0) {
+      const orbs = session.scene().entities.filter((e) =>
+        session.project.templates.find((t) => t.templateId === e.templateId)?.kind === 'orb');
+      const target = orbs.sort((a, b2) =>
+        Math.hypot(a.position[0] - player.x, a.position[1] - player.y) -
+        Math.hypot(b2.position[0] - player.x, b2.position[1] - player.y))[0];
+      if (target) {
+        const nav = buildNavGrid(
+          bodiesFromScene(session.scene().entities, session.project.templates),
+          { width: canvas.width, height: canvas.height }, 40);
+        navPath = findPath(nav, [player.x, player.y],
+          [target.position[0], target.position[1]]);
+      } else navPath = [];
+    }
     for (const e of [...session.scene().entities]) {
       const template = session.project.templates.find((t) => t.templateId === e.templateId);
       if (template?.kind === 'orb' &&
           Math.hypot(e.position[0] - player.x, e.position[1] - player.y) < player.r + 16) {
-        session.remove(e.id); player.score++;
+        session.remove(e.id); player.score++; runtime.fire('collect', e.id);
       }
     }
   }
@@ -98,6 +151,25 @@ function frame(now: number) {
       ctx.beginPath(); ctx.arc(e.position[0] + 18, e.position[1] - 18, 5, 0, 7); ctx.fill();
     }
   }
+  const showColliders = ($('dbg-colliders') as HTMLInputElement)?.checked;
+  const showNav = ($('dbg-nav') as HTMLInputElement)?.checked;
+  const showPath = ($('dbg-path') as HTMLInputElement)?.checked;
+  if (showColliders || showNav || showPath) {
+    const bodies = bodiesFromScene(session.scene().entities, session.project.templates);
+    const nav = buildNavGrid(bodies, { width: canvas.width, height: canvas.height }, 40);
+    for (const c of debugOverlay({ bodies, nav, path: showPath ? navPath : [],
+      showColliders, showNav })) {
+      if (c.type === 'cell') { ctx.fillStyle = 'rgba(248,113,113,.18)'; ctx.fillRect(c.x, c.y, c.size, c.size); }
+      else if (c.type === 'circle') { ctx.strokeStyle = c.color; ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.stroke(); }
+      else if (c.type === 'box') { ctx.strokeStyle = c.color; ctx.strokeRect(c.x, c.y, c.w, c.h); }
+      else if (c.type === 'label') { ctx.fillStyle = '#e2e8f0'; ctx.font = '11px system-ui'; ctx.fillText(c.text, c.x - 24, c.y); }
+      else if (c.type === 'path') {
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 3; ctx.beginPath();
+        c.points.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+        ctx.stroke(); ctx.lineWidth = 1;
+      }
+    }
+  }
   ctx.save(); ctx.shadowColor = '#ffd54f'; ctx.shadowBlur = 30; ctx.fillStyle = '#ffd54f';
   ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, 7); ctx.fill(); ctx.restore();
   ctx.fillStyle = '#e5e7eb'; ctx.font = '700 16px system-ui';
@@ -117,7 +189,17 @@ $('undo').onclick = () => { session.undo(); status(); };
 $('redo').onclick = () => { session.redo(); status(); };
 $('play').onclick = () => {
   if (session.pie.playing) { session.pause(); $('play').textContent = 'Play'; }
-  else { session.play(); $('play').textContent = 'Pause'; }
+  else { session.addLogic({ kind: 'quest', id: 'collect-quest', title: 'Collect orbs', target: 3 });
+session.addLogic({ kind: 'trigger', id: 'on-collect', event: 'collect', once: false,
+  actions: [{ type: 'add-score', amount: 10 },
+    { type: 'advance-quest', questId: 'collect-quest', amount: 1 }] });
+session.addLogic({ kind: 'state-machine', id: 'player', initial: 'idle',
+  transitions: [{ from: 'idle', event: 'move', to: 'moving' },
+    { from: 'moving', event: 'stop', to: 'idle' },
+    { from: 'moving', event: 'collect', to: 'collecting' },
+    { from: 'collecting', event: 'move', to: 'moving' },
+    { from: 'idle', event: 'collect', to: 'collecting' }] });
+session.play(); $('play').textContent = 'Pause'; }
   status();
 };
 $('save').onclick = () => {
@@ -277,3 +359,11 @@ $('apply-hud').onclick = () => {
   applyEdits(hudOverrides(hudWidgets), '· HUD override applied');
 };
 drawMaterial(); drawAnim();
+
+$('apply-logic').onclick = () => {
+  const target = Math.max(1, Math.round(num('quest-target')));
+  session.removeLogic('collect-quest');
+  session.addLogic({ kind: 'quest', id: 'collect-quest', title: 'Collect orbs', target });
+  runtime.setDefs(session.project.logic);
+  status(`· quest authored: collect ${target}`);
+};
